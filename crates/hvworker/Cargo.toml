@@ -1,0 +1,22 @@
+[package]
+name = "hvworker"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "hvworker: a user-mode virtual machine monitor on the Windows Hypervisor Platform (plan only)"
+readme = "../../README.md"
+publish = false # remove once the name is confirmed free: python names.py --crates hvworker
+
+[lints]
+workspace = true
+
+[dependencies]
+hvworker-sys = { path = "../hvworker-sys" }
+hvworker-vm = { path = "../hvworker-vm" }
+hvworker-netport = { path = "../hvworker-netport" }
+hvworker-netpeer = { path = "../hvworker-netpeer" }
+
+[dev-dependencies]
+# The device-combination test plans a boot (with the framebuffer reservation) without starting a partition.
+hvworker-boot = { path = "../hvworker-boot" }
