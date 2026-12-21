@@ -15,6 +15,48 @@ names are not renamed yet; that pass and the monorepo reorganisation are the nex
 The rest of this file is the upstream hvworker README, unchanged, kept as the record of what the
 copy is built on.
 
+## Download and run the Hurd
+
+GNU Mach (the Hurd kernel) is already run by `hvworker`, verified 2026-12-20
+(`docs/hurd-r6-gnumach-boot-2026-12-20.md`): the Debian ports build prints its banner and start-up
+log on COM1, then goes quiet with the clock ticking, which is the expected end with no root device.
+
+Three files from the Debian ports directory are needed (they stay outside every repository; on the
+development host they are in `D:\temp\hvworker-hurd-files`):
+
+| File | Size (bytes) | What it is |
+|---|---|---|
+| `gnumach.gz` (inflated to `gnumach`) | 1,247,192 | the GNU Mach kernel, ELF32, Multiboot |
+| `ext2fs.static` | 2,111,596 | the ext2 filesystem server (a Hurd module) |
+| `exec.static` | 1,401,076 | the exec server (a Hurd module) |
+
+They are read in place, never copied into a tree. Build the release CLI first
+(`cargo build --release -p hvworker`), then:
+
+    hvworker run --multiboot-kernel <gnumach>
+      --multiboot-module "<ext2fs.static>=ext2fs --readonly --multiboot-command-line='${kernel-command-line}' --host-priv-port='${host-port}' --device-master-port='${device-port}' --exec-server-task='${exec-task}' -T typed '${root}' '$(task-create)' '$(task-resume)'"
+      --multiboot-module "<exec.static>=exec '$(exec-task=task-create)'"
+      --multiboot-cmdline "root=device:hd0s1 console=com0"
+      --legacy-irq --mem-mib 256 --cpus 1 --timeout-secs 120 --verbose
+
+Notes from the verified run:
+
+- `console=com0` is what puts the console on COM1; without it the kernel boots but prints nothing
+  on the serial, because its console is then the VGA text screen, which `hvworker` does not model.
+  Add `--follow` for a live console.
+- The module strings follow the Debian Hurd boot convention (first word is the program's `argv[0]`,
+  the `${...}` and `$(...)` words are boot-script symbols gnumach substitutes). `exec-task` **must**
+  be defined on the second module, or the kernel panics with
+  `bootstrap script missing symbol 'exec-task'`.
+- `root=device:hd0s1` matters only once a disk exists (`--ide-disk`, R7 of `docs/hurd-plan.md`);
+  with no disk the run ends at the 120 s deadline with the tick still ticking, which is success at
+  this rung.
+- A PowerShell user must pass the module strings in single quotes, or PowerShell will expand the
+  `$(...)` words itself.
+- The full Debian GNU/Hurd image (`D:\hurd\debian-hurd.vhd`, 4 GiB, or the extracted
+  `debian-hurd-i386-20260314.img`) is the next rung: boot it from its own `gnumach` and modules with
+  `--ide-disk`, following `docs/hurd-plan.md` R7.
+
 ---
 
 hvworker: a user-mode virtual machine monitor on the Windows Hypervisor Platform (WHP), written in Rust.
