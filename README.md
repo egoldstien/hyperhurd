@@ -1,4 +1,21 @@
-# hvworker
+# hyperhurd
+
+**hyperhurd** is the Hurd-side copy of the **hvworker** project: a duplicate of `D:\code\hvworker`
+(working tree at `1afb0de`, copied 2026-12-21) re-founded here as its own repository and named for
+its target — booting the GNU Hurd (Debian GNU/Hurd i386, gnumach + Multiboot) in a user-mode Windows
+Hypervisor Platform partition. The upstream `hvworker` repository stays the monitor's home; changes
+land here first and are carried back deliberately.
+
+This copy is the place where the Hurd boot chain is assembled and extended without disturbing the
+monitor's own repository, and where the surrounding **kits** — the read-only, sans-I/O Rust
+libraries under `D:\code` (`bootkit`, `elfobjkit`, `diskkit`, `fatkit`, `isokit`, `vhdkit`, ...)
+that match the boot chain — are brought in as workspace crates (the kit monorepo step). The crate
+names are not renamed yet; that pass and the monorepo reorganisation are the next steps.
+
+The rest of this file is the upstream hvworker README, unchanged, kept as the record of what the
+copy is built on.
+
+---
 
 hvworker: a user-mode virtual machine monitor on the Windows Hypervisor Platform (WHP), written in Rust.
 
