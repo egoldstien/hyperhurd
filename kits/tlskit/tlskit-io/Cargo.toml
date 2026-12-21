@@ -1,0 +1,25 @@
+[package]
+name = "tlskit-io"
+version = "0.2.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "Operating-system entropy, a monotonic clock and blocking TCP/UDP drivers for the sans-I/O tlskit engines."
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["tls", "dtls", "tcp", "udp", "entropy"]
+categories = ["cryptography", "network-programming"]
+include = ["/src/**/*", "/README.md", "/LICENSE"]
+
+[dependencies]
+tlskit = { version = "0.2.0", path = ".." }
+
+# The same tables as `[workspace.lints]`, except `unsafe_code`: `deny` here so the single module `os` (the OS entropy
+# source) can carry `#[allow(unsafe_code)]`. tests/smoke.rs keeps the two in step and keeps `unsafe` inside os.rs.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

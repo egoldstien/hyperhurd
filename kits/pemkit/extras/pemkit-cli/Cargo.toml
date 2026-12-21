@@ -1,0 +1,37 @@
+[package]
+name = "pemkit-cli"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "The pemkit command line: inspect, convert, decrypt, fingerprint and check PEM files and private keys, with no password on the command line."
+license = "Apache-2.0"
+repository = "https://github.com/b1tninja-labs/pemkit"
+publish = false
+# The package ships its source and manifest only: no fixture, no key, no test.
+include = ["src/**/*.rs", "Cargo.toml"]
+
+[lib]
+name = "pemkit_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pemkit"
+path = "src/main.rs"
+
+# First-party sibling path dependencies only, no crates.io dependency of any kind. This package is at
+# pemkit/extras/pemkit-cli: pemkit is `../..`, pemkit-crypt is `../pemkit-crypt` and tlskit is `../../../tlskit`
+# (used for SHA-256 only, the fingerprint). `[workspace]` below detaches the package from any workspace above it.
+[dependencies]
+pemkit = { path = "../.." }
+pemkit-crypt = { path = "../pemkit-crypt" }
+tlskit = { path = "../../../tlskit" }
+
+[workspace]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

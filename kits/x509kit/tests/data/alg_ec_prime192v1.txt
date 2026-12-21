@@ -1,0 +1,34 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            2f:67:84:9b:27:d4:df:ff:ba:cb:8e:09:cf:ca:40:70:58:2b:c6:4b
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: CN=ec prime192v1
+        Validity
+            Not Before: Dec  5 01:16:07 2026 GMT
+            Not After : Nov 11 01:16:07 2126 GMT
+        Subject: CN=ec prime192v1
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (192 bit)
+                pub:
+                    04:10:5c:48:91:6a:79:fd:98:aa:4c:1d:27:83:09:
+                    71:01:8f:1d:a4:44:12:88:d5:f0:62:af:f4:17:b5:
+                    e2:ee:d7:97:61:ea:9c:7f:8e:33:89:78:f1:09:09:
+                    5f:b4:ac:ce
+                ASN1 OID: prime192v1
+                NIST CURVE: P-192
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                06:53:27:83:EB:88:D6:0C:92:5D:A7:D4:68:50:68:45:51:A6:CC:0C
+            X509v3 Authority Key Identifier: 
+                06:53:27:83:EB:88:D6:0C:92:5D:A7:D4:68:50:68:45:51:A6:CC:0C
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:35:02:18:50:3c:2b:cc:6d:ae:ce:df:db:04:0a:ca:9a:f0:
+        43:f6:0c:be:d6:42:70:98:c4:f0:02:19:00:b2:41:bb:d9:a3:
+        92:b8:46:ca:7e:5f:0e:6e:29:1e:ef:32:1d:19:4f:33:c8:4b:
+        98

@@ -1,0 +1,22 @@
+Certificate Revocation List (CRL):
+        Version 2 (0x1)
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: C=US, O=Oracle CA, CN=CRL Oracle Root
+        Last Update: Dec  1 00:00:00 2026 GMT
+        Next Update: Dec 31 00:00:00 2026 GMT
+        CRL extensions:
+            X509v3 Authority Key Identifier: 
+                47:90:C0:30:9A:04:15:95:29:7F:52:D0:1B:DE:12:A0:F1:63:11:2D
+            X509v3 Issuing Distribution Point: critical
+                Only CA Certificates
+                Indirect CRL
+
+            X509v3 CRL Number: 
+                4
+No Revoked Certificates.
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:45:02:20:38:8d:65:41:78:40:10:ee:80:4c:90:a6:0f:ba:
+        25:01:32:ca:24:07:6c:68:c6:2a:6a:02:32:4b:80:41:c7:7d:
+        02:21:00:e4:8f:51:11:ac:76:dd:83:45:35:9d:8b:7f:11:05:
+        06:2e:b9:b5:f8:70:06:9d:00:ec:65:d4:f3:c1:66:78:89

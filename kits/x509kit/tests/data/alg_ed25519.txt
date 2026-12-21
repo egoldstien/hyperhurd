@@ -1,0 +1,31 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            5d:ca:b2:bc:ed:28:05:fd:0b:50:26:67:c1:c1:9e:6f:f4:51:4f:7a
+        Signature Algorithm: ED25519
+        Issuer: CN=ed25519
+        Validity
+            Not Before: Dec  5 01:16:29 2026 GMT
+            Not After : Nov 11 01:16:29 2126 GMT
+        Subject: CN=ed25519
+        Subject Public Key Info:
+            Public Key Algorithm: ED25519
+                ED25519 Public-Key:
+                pub:
+                    ce:c7:e4:40:41:cc:98:9e:13:b4:84:1b:07:c6:7b:
+                    1f:1e:2a:86:a2:cc:b4:07:13:07:a2:dd:e7:46:68:
+                    8b:3f
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                F2:F0:06:5B:F1:DC:23:9B:FC:B8:E7:43:89:45:F6:B3:46:09:52:19
+            X509v3 Authority Key Identifier: 
+                F2:F0:06:5B:F1:DC:23:9B:FC:B8:E7:43:89:45:F6:B3:46:09:52:19
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+    Signature Algorithm: ED25519
+    Signature Value:
+        dd:21:47:2a:c2:a3:45:73:f6:0e:45:5d:4c:ee:de:aa:8d:cd:
+        46:1b:a6:bd:80:2d:5e:40:7b:87:d8:71:27:51:ae:0d:dd:4b:
+        be:72:76:2d:e1:8e:1a:59:ad:b1:fd:d3:08:67:5a:3b:01:fb:
+        e9:45:32:9b:ed:4f:ed:ca:85:00

@@ -1,0 +1,5 @@
+subject=CN=Gen Time
+issuer=CN=Gen Time
+notBefore=Dec  4 21:55:20 2026 GMT
+notAfter=Jul 26 21:55:20 2051 GMT
+serial=0A

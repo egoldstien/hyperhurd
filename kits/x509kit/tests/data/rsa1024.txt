@@ -1,0 +1,41 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number: 9 (0x9)
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: CN=RSA Test, O=Example, "Q" Inc
+        Validity
+            Not Before: Dec  4 21:55:19 2026 GMT
+            Not After : Dec  1 21:55:19 2036 GMT
+        Subject: CN=RSA Test, O=Example, "Q" Inc
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (1024 bit)
+                Modulus:
+                    00:b0:c6:07:40:96:d3:eb:44:94:54:25:0a:42:90:
+                    43:9e:a4:dc:bd:ea:c7:29:5b:0c:a2:1e:30:48:08:
+                    61:6a:5f:98:08:b2:34:a2:d9:dc:df:0c:c1:ec:7c:
+                    dd:a6:b2:b8:a7:85:ad:8c:c9:6a:e2:9d:51:cb:50:
+                    3c:63:61:f1:0c:49:b7:ee:aa:57:4e:9c:dc:6e:7e:
+                    40:e6:97:9e:fc:36:93:de:b0:8e:4e:29:74:65:28:
+                    02:4f:78:86:9d:65:c9:fc:ed:de:99:0f:f5:63:38:
+                    39:bd:9e:51:d4:48:a6:36:04:a3:0d:1b:04:c6:ff:
+                    41:6d:e5:bd:d2:63:dd:b1:37
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                81:9C:FE:91:42:47:03:6B:2C:D0:D2:91:A1:EC:5D:A8:31:F6:AB:F3
+            X509v3 Authority Key Identifier: 
+                81:9C:FE:91:42:47:03:6B:2C:D0:D2:91:A1:EC:5D:A8:31:F6:AB:F3
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        a2:e6:19:6a:bf:c3:11:0f:56:a1:87:7b:84:f0:c0:8a:fa:84:
+        55:a6:94:f7:41:ce:b4:8d:cd:82:2d:4b:64:7a:98:27:37:e2:
+        43:60:5c:d7:01:5c:1e:bd:68:64:0a:70:af:15:19:fa:28:4b:
+        fd:da:58:b0:6c:8b:16:82:2d:65:5b:59:3e:51:e9:f0:c9:02:
+        a2:6e:9f:70:3a:96:42:67:06:e2:51:f8:af:38:fe:5f:77:f9:
+        b9:f7:f7:0c:a0:4b:ab:69:5b:3b:51:1b:94:a0:cc:a3:11:55:
+        6d:d1:35:56:a8:5f:74:c6:1f:57:2e:ab:b4:4b:71:ce:a3:b8:
+        ce:dc

@@ -1,0 +1,40 @@
+name: wycheproof-drift
+# The vectors are committed, so `ci` needs no network. This weekly job asks only whether upstream Project Wycheproof
+# differs from the pinned commit c0cfeee0654850a5f407628a00381e6e685227cd, so that a person re-pins. A failure is a
+# prompt to look, not a defect in the crate.
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: fetch upstream Wycheproof (data only, never built or executed)
+        run: git clone --depth 1 https://github.com/C2SP/wycheproof "$RUNNER_TEMP/wycheproof"
+      - name: compare every file with the pinned list
+        run: |
+          set -u
+          up="$RUNNER_TEMP/wycheproof/testvectors_v1"
+          list=tests/data/wycheproof/UPSTREAM.tsv
+          echo "upstream HEAD: $(git -C "$RUNNER_TEMP/wycheproof" rev-parse HEAD)"
+          test "$(grep -c '\.json' "$list")" -ge 359 || { echo "too few pins read"; exit 2; }
+          bad=0
+          while IFS=$'\t' read -r name pin _; do
+            case "$name" in *.json) ;; *) continue ;; esac
+            # CRLF form of the upstream file (see the header); an absent file yields no hash
+            have=$(sed 's/\r$//; s/$/\r/' "$up/$name" 2>/dev/null | sha256sum | cut -d' ' -f1)
+            [ -f "$up/$name" ] || have=""
+
+            if [ "$have" != "$pin" ]; then
+              echo "::warning::$name changed or missing upstream (pinned $pin, now ${have:-absent})"
+              bad=1
+            fi
+          done < "$list"
+          for f in "$up"/*.json; do
+            grep -q "^$(basename "$f")$(printf '\t')" "$list" || { echo "::warning::new upstream file $(basename "$f")"; bad=1; }
+          done
+          exit $bad

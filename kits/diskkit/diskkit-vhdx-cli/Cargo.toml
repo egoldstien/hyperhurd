@@ -1,0 +1,33 @@
+[package]
+name = "diskkit-vhdx-cli"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Partition table of the virtual disk inside one VHDX file: diskkit-cli's inspection over a vhdkit image."
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/b1tninja-labs/diskkit"
+keywords = ["vhdx", "gpt", "mbr", "partition", "cli"]
+categories = ["command-line-utilities", "filesystem"]
+
+[[bin]]
+name = "diskkit-vhdx"
+path = "src/main.rs"
+
+# `vhdkit` must be checked out as a sibling of the `diskkit` directory (`../../vhdkit` from here). A clone without it
+# builds only the root crate and `diskkit-cli`; see README.md.
+[dependencies]
+diskkit = { version = "0.1.0", path = ".." }
+diskkit-cli = { version = "0.1.0", path = "../diskkit-cli" }
+vhdkit = { version = "0.1.0", path = "../../vhdkit" }
+
+# Its own workspace: not a member of the root package and not part of the default gates.
+[workspace]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

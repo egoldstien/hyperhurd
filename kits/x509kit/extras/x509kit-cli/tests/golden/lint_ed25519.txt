@@ -1,0 +1,1 @@
+certificate 1/1: ca-without-key-usage MUST RFC 5280 4.2.1.3 paragraph 2: A certificate with cA asserted has no keyUsage extension.

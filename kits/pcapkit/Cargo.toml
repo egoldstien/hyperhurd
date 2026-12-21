@@ -1,0 +1,11 @@
+# The kit repository is imported into the hyperhurd workspace; its crates live in
+# crates/* and are listed explicitly in the hyperhurd root Cargo.toml. This file is
+# a placeholder so the kits/* glob resolves.
+[package]
+name = "pcapkit-import-placeholder"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "src/lib.rs"

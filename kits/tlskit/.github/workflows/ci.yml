@@ -1,0 +1,646 @@
+name: ci
+# Only the checks a change can affect are run; the design, the decision table and the fail-safes are in
+# docs/notes/ci-affected.md. Make `ci-ok` the one required status check.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+env:
+  CARGO_TERM_COLOR: always
+# Sibling layout (docs/notes/workspace.md, "CI"): `tlskit-pki` depends on the public first-party repositories pemkit and
+# x509kit by relative path (and they on berkit, which is therefore checked out too), and cargo loads every member's path dependencies
+# even for `-p tlskit`, so EVERY job that runs cargo
+# checks the four repositories out side by side (actions/checkout refuses a `path` outside $GITHUB_WORKSPACE): this repository into
+# $GITHUB_WORKSPACE/tlskit, the siblings into /berkit, /pemkit and /x509kit, and `defaults.run.working-directory` is tlskit. The
+# siblings are public repositories (2026-12-04), so checkout needs no token and no secret. The `changes` selector runs no cargo and needs only this repository. tests/smoke.rs reads every workflow.
+defaults:
+  run:
+    working-directory: tlskit
+jobs:
+  # Decides what the other jobs do. Anything it cannot decide becomes "run everything".
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.select.outputs.mode }}
+      reason: ${{ steps.select.outputs.reason }}
+      rust: ${{ steps.select.outputs.rust }}
+      src: ${{ steps.select.outputs.src }}
+      test_run: ${{ steps.select.outputs.test_run }}
+      test_args: ${{ steps.select.outputs.test_args }}
+      test_doc: ${{ steps.select.outputs.test_doc }}
+      members: ${{ steps.select.outputs.members }}
+      release_vectors: ${{ steps.select.outputs.release_vectors }}
+    steps:
+      # The whole history (about 150 commits, a few MB): `git diff base...head` needs both ends and their merge base.
+      - uses: actions/checkout@v4
+        with:
+          path: tlskit
+          fetch-depth: 0
+      - id: select
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+          # A push to main runs every check unless this is "true": the selector then cannot let a mistake reach main.
+          SELECT_ON_PUSH: "false"
+        run: |
+          # --- selector begin
+          set -Eeuo pipefail
+          out_file="${GITHUB_OUTPUT:-/dev/stdout}"
+          summary_file="${GITHUB_STEP_SUMMARY:-/dev/null}"
+
+          # Fail safe: whatever goes wrong, every check runs.
+          emit_all() {
+            {
+              echo "mode=all"
+              echo "reason=$1"
+              echo "rust=true"
+              echo "src=true"
+              echo "test_run=true"
+              echo "test_args="
+              echo "test_doc=false"
+              echo "release_vectors=true"
+            } >>"$out_file"
+            published=1
+            echo "ci-affected: running everything ($1)" >>"$summary_file"
+            echo "ci-affected: running everything ($1)"
+            exit 0
+          }
+          trap 'emit_all "selector error near line $LINENO"' ERR
+          # `set -u` and other fatal errors do not raise ERR: a non-zero exit before the outputs are written also
+          # means "run everything".
+          published=0
+          trap 'rc=$?; [ "$rc" = 0 ] || [ "$published" = 1 ] || emit_all "selector exited with status $rc"' EXIT
+
+          # ---- 1. The diff, or everything.
+          event="${EVENT_NAME:-}"
+          head="${HEAD_SHA:-HEAD}"
+          base=""
+          case "$event" in
+            pull_request | pull_request_target) base="${BASE_SHA:-}" ;;
+            push)
+              [ "${SELECT_ON_PUSH:-false}" = "true" ] || emit_all "push: full run on the main line"
+              base="${BEFORE_SHA:-}"
+              ;;
+            *) emit_all "event '$event': full run" ;;
+          esac
+          [ -n "$base" ] && [ "$base" != "0000000000000000000000000000000000000000" ] || emit_all "no base commit"
+          git cat-file -e "$base^{commit}" 2>/dev/null || emit_all "base commit not in the clone (force push?)"
+          git cat-file -e "$head^{commit}" 2>/dev/null || emit_all "head commit not in the clone"
+          git merge-base "$base" "$head" >/dev/null 2>&1 || emit_all "no merge base"
+          files=$(git diff --name-only --no-renames "$base...$head")
+          [ -n "$files" ] || emit_all "empty diff"
+
+          # ---- 2. What the sources and the tests refer to, read by one perl pass each (no per-file process).
+          # src mode:  DECL m | PATHATTR x | REEXPORT mod word | USE file word      (word: `word::` or in a `use ...;`)
+          # test mode: USES t word | META t | DATA t token | SUPPORT t path | UNRESOLVED t name
+          read -r -d '' PL <<'PERL' || true
+          use strict; use warnings; use File::Find;
+          sub slurp { my ($f) = @_; open(my $h, "<", $f) or return undef; local $/; my $t = <$h>; close $h; return $t; }
+          sub nocomment { my ($t) = @_; $t =~ s{^[ \t]*//[^\n]*\n}{\n}mg; return $t; }
+          sub nodecl { my ($t) = @_; $t =~ s/^[ \t]*(?:pub(?:\([a-z]+\))?[ \t]+)?mod[ \t]+\w+[ \t]*;[ \t\r]*$//mg; return $t; }
+          my $mode = shift @ARGV;
+          if ($mode eq "src") {
+            for my $f (@ARGV) {
+              my $t = slurp($f); next unless defined $t;
+              (my $n = $f) =~ s{^.*/}{}; $n =~ s/\.rs$//;
+              $t = nocomment($t);
+              if ($n eq "lib") {
+                print "DECL $1\n" while $t =~ /^[ \t]*(?:pub(?:\([a-z]+\))?[ \t]+)?mod[ \t]+(\w+)[ \t]*;/mg;
+                while ($t =~ /pub use (\w+)::([^;]*);/g) { my ($m, $g) = ($1, $2); print "REEXPORT $m $_\n" for $g =~ /[A-Za-z_]\w*/g; }
+              }
+              print "PATHATTR $n $1\n" while $t =~ /#\[path\s*=\s*"([^"]*)"\]/g;
+              print "USE $n $1\n" while $t =~ /\b([A-Za-z_]\w*)::/g;
+              while ($t =~ /(?:^|[^\w])use\s+([^;]*);/g) { print "USE $n $_\n" for $1 =~ /[A-Za-z_]\w*/g; }
+            }
+          } else {
+            my $dir = shift @ARGV;
+            for my $f (@ARGV) {
+              (my $t = $f) =~ s{^.*/}{}; $t =~ s/\.rs$//;
+              my $body = slurp($f); next unless defined $body;
+              my $own = $body;
+              $body = nocomment($body);
+              my @files = ($f);
+              # a file attached with #[path = "..."] always counts
+              while ($own =~ /#\[path\s*=\s*"([^"]+)"\]/g) {
+                my $x = slurp("$dir/$1"); $body .= "\n" . nocomment($x) if defined $x;
+              }
+              while ($own =~ /^[ \t]*mod[ \t]+([a-z0-9_]+)[ \t]*;/mg) {
+                my $m = $1;
+                if (-d "$dir/$m") {
+                  print "SUPPORT $t $dir/$m\n";
+                  # The root file (mod.rs) always counts; another file of the directory counts only when its
+                  # name is mentioned outside its own `mod x;` line, by the test or by a file already counted.
+                  my %files; find(sub { $files{$File::Find::name} = 1 if /\.rs$/ }, "$dir/$m");
+                  my $root = "$dir/$m/mod.rs";
+                  if (-f $root) { my $x = slurp($root); $body .= "\n" . nocomment($x) if defined $x; delete $files{$root}; }
+                  my $more = 1;
+                  while ($more) {
+                    $more = 0;
+                    my $seen = nodecl($body);
+                    for my $s (sort keys %files) {
+                      (my $stem = $s) =~ s{^.*/}{}; $stem =~ s/\.rs$//;
+                      next unless $seen =~ /\b\Q$stem\E\b/;
+                      my $x = slurp($s); $body .= "\n" . nocomment($x) if defined $x;
+                      delete $files{$s}; $more = 1;
+                    }
+                  }
+                } elsif (-f "$dir/$m.rs") {
+                  print "SUPPORT $t $dir/$m.rs\n";
+                  my $x = slurp("$dir/$m.rs"); $body .= "\n" . nocomment($x) if defined $x;
+                } elsif ($own !~ /#\[path\s*=\s*"[^"]*\b\Q$m\E\.rs"\]/) {
+                  print "UNRESOLVED $t $m\n";
+                }
+              }
+              # what the test file itself names (not its support code): the release_vectors job follows this
+              my $ownbody = nocomment($own);
+              while ($ownbody =~ /tlskit::(\{[^;]*|\w+|\*)/g) {
+                my $g = $1;
+                print "RUSES $t *\n" if $g =~ /\*/;
+                print "RUSES $t $_\n" for $g =~ /[A-Za-z_]\w*/g;
+              }
+              print "META $t\n" if $body =~ /read_to_string|read_dir|CARGO_MANIFEST_DIR|include_str!\("\.\.\//;
+              print "DATA $t $1\n" while $body =~ /data\/([A-Za-z0-9_.\-]+)/g;
+              while ($body =~ /tlskit::(\{[^;]*|\w+|\*)/g) {
+                my $g = $1;
+                print "USES $t *\n" if $g =~ /\*/;
+                print "USES $t $_\n" for $g =~ /[A-Za-z_]\w*/g;
+              }
+            }
+          }
+          PERL
+
+          mods=""
+          for p in src/*.rs; do b=${p#src/}; b=${b%.rs}; [ "$b" = lib ] || mods="$mods $b"; done
+          [ "$(wc -w <<<"$mods")" -ge 10 ] || emit_all "fewer than 10 source modules found"
+          declare -A declared=() pathattr=() reexport=() isnode=() owner=() usedby=()
+          while read -r kind a b; do
+            case "$kind" in
+              DECL) declared[$a]=1 ;;
+              PATHATTR) pathattr[${b%.rs}]=$a ;;
+              REEXPORT) reexport[$b]=$a ;;
+              USE) usedby["$a $b"]=1 ;;
+            esac
+          done < <(perl -e "$PL" src src/*.rs)
+          # A file attached with #[path] (tls12_resume.rs) belongs to its parent's node.
+          for f in $mods; do
+            if [ -n "${declared[$f]:-}" ]; then owner[$f]=$f
+            elif [ -n "${pathattr[$f]:-}" ] && [ -n "${declared[${pathattr[$f]}]:-}" ]; then owner[$f]=${pathattr[$f]}
+            else emit_all "src/$f.rs is not declared in src/lib.rs"; fi
+            isnode[${owner[$f]}]=1
+          done
+          declare -A deps=()
+          edges=0
+          for key in "${!usedby[@]}"; do
+            n=${key%% *}; w=${key#* }
+            [ -n "${owner[$n]:-}" ] || continue
+            n=${owner[$n]}
+            if [ -n "${isnode[$w]:-}" ] && [ "$w" != "$n" ]; then
+              case " ${deps[$n]:-} " in *" $w "*) ;; *) deps[$n]="${deps[$n]:-} $w"; edges=$((edges + 1)) ;; esac
+            fi
+          done
+          [ "$edges" -ge 20 ] || emit_all "module graph looks empty ($edges edges)"
+
+          # closure NODE... : the nodes and everything they use, directly or not
+          closure() {
+            local seen=" " todo="$*" x y
+            while [ -n "${todo// /}" ]; do
+              x=${todo%% *}
+              todo=${todo#"$x"}
+              todo=${todo# }
+              [ -n "$x" ] || continue
+              case "$seen" in *" $x "*) continue ;; esac
+              seen="$seen$x "
+              for y in ${deps[$x]:-}; do todo="$todo $y"; done
+            done
+            echo "$seen"
+          }
+
+          # ---- 3. The integration tests: what each one reaches.
+          tests=""
+          for p in tests/*.rs; do
+            b=${p#tests/}; b=${b%.rs}
+            [[ "$b" =~ ^[A-Za-z0-9_]+$ ]] || emit_all "test file name '$b' is not a plain identifier"
+            tests="$tests $b"
+          done
+          declare -A meta=() tall=() tsupport=() tdata=() tused=() tcl=() trused=() trall=()
+          while read -r kind t a; do
+            case "$kind" in
+              META) meta[$t]=1 ;;
+              SUPPORT) tsupport[$t]="${tsupport[$t]:-} $a " ;;
+              DATA) tdata["$t $a"]=1 ;;
+              UNRESOLVED) emit_all "tests/$t.rs declares 'mod $a;' which has no file" ;;
+              RUSES)
+                if [ "$a" = "*" ]; then trused[$t]=""; trall[$t]=1
+                elif [ -n "${owner[$a]:-}" ] && [ -z "${trall[$t]:-}" ]; then trused[$t]="${trused[$t]:-} ${owner[$a]}"; fi ;;
+              USES)
+                if [ "$a" = "*" ]; then tall[$t]=1
+                elif [ -n "${reexport[$a]:-}" ] && [ -n "${owner[${reexport[$a]}]:-}" ]; then tused[$t]="${tused[$t]:-} ${owner[${reexport[$a]}]}"
+                elif [ -n "${owner[$a]:-}" ]; then tused[$t]="${tused[$t]:-} ${owner[$a]}"; fi ;;
+            esac
+          done < <(perl -e "$PL" tests tests tests/*.rs)
+          for t in $tests; do
+            # reaches no module we can name: assume it reaches everything
+            [ -n "${tused[$t]:-}" ] || tall[$t]=1
+            tcl[$t]=$(closure ${tused[$t]:-})
+          done
+
+          # ---- 4. Classify the changed files.
+          all=0 core=0 rust=0 src=0 docs=0 usage=0 data=0 corechg=0
+          declare -A changed_members=()
+          declare -A pick=() changed_nodes=()
+          changed_support=""
+          changed_data=""
+          while IFS= read -r p; do
+            case "$p" in
+              Cargo.toml | Cargo.lock | rust-toolchain.toml | clippy.toml | rustfmt.toml | build.rs | .cargo/* | .github/workflows/ci.yml)
+                core=1 ;;
+              LICENSE | .gitignore | .github/*) : ;;
+              src/lib.rs | src/error.rs | src/wire.rs) core=1; rust=1; src=1; corechg=1 ;;
+              src/*.rs)
+                b=${p#src/}; b=${b%.rs}
+                if [[ "$b" != */* && -n "${owner[$b]:-}" ]]; then
+                  changed_nodes[${owner[$b]}]=1; rust=1; src=1; corechg=1
+                else
+                  all=1
+                fi ;;
+              tests/data/*)
+                data=1
+                rest=${p#tests/data/}; changed_data="$changed_data ${rest%%/*}" ;;
+              tests/*/*)
+                changed_support="$changed_support ${p#tests/}"; rust=1 ;;
+              tests/*.rs)
+                b=${p#tests/}
+                if [ -f "$p" ]; then pick[${b%.rs}]=1; rust=1; else all=1; fi ;;
+              *.md | docs/*) docs=1 ;;
+              # a workspace member (a directory with its own Cargo.toml): its own tests, and its dependents'
+              */*)
+                if [ -f "${p%%/*}/Cargo.toml" ] && [ "${p%%/*}" != tests ] && [ "${p%%/*}" != src ]; then
+                  changed_members[${p%%/*}]=1; rust=1; src=1
+                else all=1; fi ;;
+              *) all=1 ;;
+            esac
+            [ "$p" != docs/usage.md ] || usage=1   # the doctests of src/lib.rs include it
+          done <<<"$files"
+          [ "$core" = 0 ] || all=1
+
+          # ---- 4b. The members to test: a change in the core crate reaches every member (they depend on it);
+          # a change in a member reaches that member and the members that depend on it by `path`.
+          members=""
+          if [ "$corechg" = 1 ] || [ "$core" = 1 ]; then
+            members=all
+          elif [ "${#changed_members[@]}" -gt 0 ]; then
+            declare -A mdeps=()
+            for c in tlskit-*/Cargo.toml; do
+              d=${c%%/*}
+              mdeps[$d]=$(sed -n 's/^[A-Za-z0-9_-]* *= *{ *path *= *"\.\.\/\([A-Za-z0-9_-]*\)".*/\1/p' "$c" | tr '\n' ' ')
+            done
+            declare -A mhit=()
+            for d in "${!changed_members[@]}"; do mhit[$d]=1; done
+            grew=1
+            while [ "$grew" = 1 ]; do
+              grew=0
+              for d in "${!mdeps[@]}"; do
+                [ -z "${mhit[$d]:-}" ] || continue
+                for x in ${mdeps[$d]}; do [ -z "${mhit[$x]:-}" ] || { mhit[$d]=1; grew=1; break; }; done
+              done
+            done
+            for d in $(printf '%s\n' "${!mhit[@]}" | sort); do members="$members -p $d"; done
+          fi
+
+          # ---- 5. The tests to run.
+          test_args=""
+          test_doc=false
+          test_run=false
+          mode=selected
+          reason="selected by the diff"
+          release=false
+          if [ "$all" = 1 ]; then
+            mode=all; reason="core or unclassified file in the diff"
+            rust=true; src=true; test_run=true; release=true
+          else
+            # a changed source module runs every test that reaches it
+            # (the release_vectors job runs one vector of ec_x25519, so it follows what that file itself names)
+            rel_test=ec_x25519
+            relcl=$(closure ${trused[$rel_test]:-})
+            [ -n "${trused[$rel_test]:-}" ] || release=true
+            [ -z "${pick[$rel_test]:-}" ] || release=true   # the test file itself changed (nothing is picked yet)
+            for c in "${!changed_nodes[@]}"; do
+              case "$relcl" in *" $c "*) release=true ;; esac
+              for t in $tests; do
+                if [ -n "${tall[$t]:-}" ]; then pick[$t]=1
+                else case "${tcl[$t]}" in *" $c "*) pick[$t]=1 ;; esac; fi
+              done
+              [ ! -f "tests/$c.rs" ] || pick[$c]=1
+            done
+            # a changed support directory runs every test that declares it
+            for s in $changed_support; do
+              d=${s%%/*}
+              for t in $tests; do
+                case " ${tsupport[$t]:-} " in
+                  *" tests/$d "* | *" tests/$d.rs "*) pick[$t]=1; [ "$t" != "$rel_test" ] || release=true ;;
+                esac
+              done
+            done
+            # changed data runs every test that names it
+            for d in $changed_data; do
+              found=0
+              for t in $tests; do
+                if [ -n "${tdata["$t $d"]:-}" ]; then pick[$t]=1; found=1; [ "$t" != "$rel_test" ] || release=true; fi
+              done
+              if [ "$found" = 0 ]; then
+                mode=all; reason="no test names tests/data/$d"; all=1
+              fi
+            done
+            # meta tests read the manifest, the docs, the sources and the tests: run them on any such change
+            if [ "$src" = 1 ] || [ "$docs" = 1 ] || [ "$rust" = 1 ]; then
+              for t in $tests; do [ -z "${meta[$t]:-}" ] || pick[$t]=1; done
+            fi
+            if [ "$all" = 1 ]; then
+              rust=true; src=true; test_run=true; release=true
+            else
+              [ "$src" = 1 ] && src=true || src=false
+              [ "$rust" = 1 ] && rust=true || rust=false
+              set -- $tests
+              if [ "${#pick[@]}" -ge "$#" ]; then
+                test_run=true   # every test file is selected: a plain `cargo test`
+              elif [ "${#pick[@]}" -gt 0 ] || [ "$usage" = 1 ] || [ "$src" = true ]; then
+                test_run=true
+                test_args="--lib"
+                # not in test_args: cargo refuses `--doc` beside any other target selector
+                [ "$src" = true ] || [ "$usage" = 1 ] && test_doc=true
+                for t in $(printf '%s\n' "${!pick[@]}" | sort); do test_args="$test_args --test $t"; done
+              fi
+              if [ "$mode" = selected ] && [ "$src" = false ] && [ "$rust" = false ] && [ "$test_run" = false ]; then
+                mode=none; reason="nothing in the diff is checked by this workflow"
+              fi
+            fi
+          fi
+          if [ "$mode" = all ]; then
+            rust=true; src=true; test_run=true; test_args=""; test_doc=false; release=true; members=all
+          fi
+
+          # ---- 6. Publish.
+          {
+            echo "mode=$mode"
+            echo "reason=$reason"
+            echo "rust=$rust"
+            echo "src=$src"
+            echo "test_run=$test_run"
+            echo "test_args=$test_args"
+            echo "test_doc=$test_doc"
+            echo "members=$members"
+            echo "release_vectors=$release"
+          } >>"$out_file"
+          {
+            echo "### ci-affected"
+            echo "mode: $mode ($reason); rust=$rust src=$src test_run=$test_run release_vectors=$release"
+            echo "cargo test args: ${test_args:-(all)}; core doc tests apart: $test_doc; members: ${members:-(none)}"
+            echo '```'
+            echo "$files"
+            echo '```'
+          } >>"$summary_file"
+          published=1
+          echo "mode=$mode reason=$reason rust=$rust src=$src test_run=$test_run test_args='$test_args' test_doc=$test_doc members='$members' release_vectors=$release"
+          # --- selector end
+
+  # The four gates in AGENTS.md, plus a plain build; each step runs only when the diff can affect it.
+  check:
+    needs: changes
+    if: needs.changes.outputs.mode != 'none'
+    runs-on: ubuntu-latest
+    env:
+      TEST_ARGS: ${{ needs.changes.outputs.test_args }}
+      TEST_DOC: ${{ needs.changes.outputs.test_doc }}
+      MEMBERS: ${{ needs.changes.outputs.members }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tlskit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/berkit
+          path: berkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/pemkit
+          path: pemkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/x509kit
+          path: x509kit
+      - name: toolchain (stable)
+        run: rustup toolchain install stable --profile minimal --component rustfmt --component clippy --no-self-update && rustup default stable
+      - if: needs.changes.outputs.rust == 'true'
+        run: cargo fmt --all --check
+      - if: needs.changes.outputs.rust == 'true'
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      # The workspace turns the core's `pki` feature on; `-p tlskit` checks the core in both states.
+      - if: needs.changes.outputs.rust == 'true'
+        run: cargo clippy -p tlskit --all-targets -- -D warnings
+      - if: needs.changes.outputs.rust == 'true'
+        run: cargo clippy -p tlskit --all-targets --features pki -- -D warnings
+      - if: needs.changes.outputs.test_run == 'true'
+        run: |
+          # The selected test files belong to the core package; the members run when the diff reaches them.
+          if [ -n "$TEST_ARGS" ]; then
+            cargo test -p tlskit $TEST_ARGS
+            cargo test -p tlskit --features pki $TEST_ARGS
+            if [ "$TEST_DOC" = true ]; then
+              cargo test -p tlskit --doc
+              cargo test -p tlskit --features pki --doc
+            fi
+            case "$MEMBERS" in
+              all) cargo test --workspace --exclude tlskit ;;
+              "") ;;
+              *) cargo test $MEMBERS ;;
+            esac
+          else
+            # `--workspace` turns the core's `pki` on (tlskit-pki asks for it); `-p tlskit` is the core without it.
+            cargo test --workspace
+            cargo test -p tlskit
+          fi
+      - if: needs.changes.outputs.src == 'true'
+        run: cargo doc --workspace --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - if: needs.changes.outputs.src == 'true'
+        run: cargo doc -p tlskit --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - if: needs.changes.outputs.src == 'true'
+        run: cargo build --workspace
+      - if: needs.changes.outputs.src == 'true'
+        run: cargo build -p tlskit
+      - if: needs.changes.outputs.src == 'true'
+        run: cargo build -p tlskit --features pki
+  # The RFC 7748 section 5.2 one-million-iteration X25519 vector is skipped in debug builds
+  # (#[cfg_attr(debug_assertions, ignore)]), so only a release build runs it. The ignored
+  # timing smoke test is deliberately not run in CI.
+  release_vectors:
+    needs: changes
+    if: needs.changes.outputs.release_vectors == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tlskit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/berkit
+          path: berkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/pemkit
+          path: pemkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/x509kit
+          path: x509kit
+      - run: rustup toolchain install stable --profile minimal --no-self-update && rustup default stable
+      - run: cargo test --release -p tlskit --test ec_x25519 rfc7748_5_2_iterated_1000000 -- --exact --nocapture
+  # The library must build for a target with no operating system, so an accidental `std` use fails here. This build
+  # is the whole check: the former `grep` of src for `std::` also matched the `extern crate std` and `std::thread_local!` of the
+  # `#[cfg(test)]` module in src/record_tls12.rs, and `cargo build` does not compile test code, so a `std` use in
+  # non-test code cannot get past the bare-metal target (docs/notes/workspace.md).
+  no_std:
+    needs: changes
+    if: needs.changes.outputs.src == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tlskit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/berkit
+          path: berkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/pemkit
+          path: pemkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/x509kit
+          path: x509kit
+      - run: >-
+          rustup toolchain install stable --profile minimal --no-self-update
+          --target thumbv7em-none-eabi --target x86_64-unknown-none && rustup default stable
+      - run: cargo build -p tlskit --lib --target thumbv7em-none-eabi
+      - run: cargo build -p tlskit --lib --target thumbv7em-none-eabi --features pki
+      - run: cargo build -p tlskit --target x86_64-unknown-none
+      - run: cargo build -p tlskit --target x86_64-unknown-none --features pki
+  # Third-party vectors (Project Wycheproof) in release mode, as a status of their own; also run by `check` and `msrv`
+  # through `cargo test`. Data is committed, no network. `wycheproof-drift` looks for upstream changes weekly.
+  vectors:
+    needs: changes
+    if: needs.changes.outputs.test_run == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tlskit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/berkit
+          path: berkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/pemkit
+          path: pemkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/x509kit
+          path: x509kit
+      - run: rustup toolchain install stable --profile minimal --no-self-update && rustup default stable
+      - name: every transcribed file names one and the same upstream commit
+        run: |
+          n=$(grep -h -m1 -o 'commit [0-9a-f]\{40\}' tests/data/wycheproof_extra/*.txt | sort -u | wc -l)
+          test "$n" -eq 1 || { echo "data files disagree on the Wycheproof commit"; exit 1; }
+      - run: cargo test --release -p tlskit --test wycheproof --test wycheproof_extra
+  # The declared minimum supported Rust version (no let-chains and nothing newer than 1.85). RUSTUP_TOOLCHAIN
+  # beats rust-toolchain.toml (which says "stable"), and the version is asserted so a silent fallback fails.
+  msrv:
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
+    runs-on: ubuntu-latest
+    env:
+      RUSTUP_TOOLCHAIN: "1.85"
+      TEST_ARGS: ${{ needs.changes.outputs.test_args }}
+      TEST_DOC: ${{ needs.changes.outputs.test_doc }}
+      MEMBERS: ${{ needs.changes.outputs.members }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tlskit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/berkit
+          path: berkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/pemkit
+          path: pemkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/x509kit
+          path: x509kit
+      - run: rustup toolchain install 1.85 --profile minimal --no-self-update
+      - run: rustc --version | grep -q '^rustc 1\.85\.'
+      - if: needs.changes.outputs.src == 'true'
+        run: cargo build --workspace
+      - if: needs.changes.outputs.src == 'true'
+        run: cargo build -p tlskit
+      - if: needs.changes.outputs.src == 'true'
+        run: cargo build -p tlskit --features pki
+      - if: needs.changes.outputs.test_run == 'true'
+        run: |
+          # The selected test files belong to the core package; the members run when the diff reaches them.
+          if [ -n "$TEST_ARGS" ]; then
+            cargo test -p tlskit $TEST_ARGS
+            cargo test -p tlskit --features pki $TEST_ARGS
+            if [ "$TEST_DOC" = true ]; then
+              cargo test -p tlskit --doc
+              cargo test -p tlskit --features pki --doc
+            fi
+            case "$MEMBERS" in
+              all) cargo test --workspace --exclude tlskit ;;
+              "") ;;
+              *) cargo test $MEMBERS ;;
+            esac
+          else
+            # `--workspace` turns the core's `pki` on (tlskit-pki asks for it); `-p tlskit` is the core without it.
+            cargo test --workspace
+            cargo test -p tlskit
+          fi
+  # The one required status check. A job skipped by the selection counts as passing here; a failed or cancelled
+  # job, or a failed `changes` job (whose dependents are then skipped), does not.
+  ci-ok:
+    if: always()
+    needs: [changes, check, release_vectors, vectors, no_std, msrv]
+    runs-on: ubuntu-latest
+    # No checkout here, so no tlskit directory: the repository-wide working-directory default does not apply.
+    defaults:
+      run:
+        working-directory: .
+    env:
+      CHANGES: ${{ needs.changes.result }}
+      CHECK: ${{ needs.check.result }}
+      RELEASE_VECTORS: ${{ needs.release_vectors.result }}
+      VECTORS: ${{ needs.vectors.result }}
+      NO_STD: ${{ needs.no_std.result }}
+      MSRV: ${{ needs.msrv.result }}
+    steps:
+      - run: |
+          echo "changes=$CHANGES check=$CHECK release_vectors=$RELEASE_VECTORS no_std=$NO_STD msrv=$MSRV"
+          [ "$CHANGES" = success ] || { echo "the change detection did not succeed"; exit 1; }
+          for r in "$CHECK" "$RELEASE_VECTORS" "$VECTORS" "$NO_STD" "$MSRV"; do
+            case "$r" in success | skipped) ;; *) echo "a needed job ended as '$r'"; exit 1 ;; esac
+          done

@@ -1,0 +1,25 @@
+[package]
+name = "sbkit"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Secure Boot checks without firmware access: image-digest lookup in db and dbx hash entries and SBAT generation comparison; verifies no signature or certificate"
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/b1tninja-labs/sbkit"
+keywords = ["secure-boot", "uefi", "dbx", "sbat", "no-std"]
+categories = ["os", "parser-implementations", "no-std"]
+# An allow-list: only these ship. No workflow, no AGENTS.md; sbkit-cli/ is a separate package (own Cargo.toml).
+include = [
+    "src/**", "tests/**", "README.md", "CHANGELOG.md", "LICENSE", "PLAN.md", "ROADMAP.md",
+    "docs/layout.md", "docs/msrv.md", "docs/sources.md", "docs/publishing.md",
+    "clippy.toml", "rustfmt.toml", "rust-toolchain.toml",
+]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

@@ -1,0 +1,33 @@
+[package]
+name = "bootkit-cli"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Command-line front end of bootkit: examines one boot artifact (boot sector, boot entry, SBAT text or a PE image's .sbat section, a PE image's Machine and Subsystem, loader.conf, grub.cfg) and prints JSON or a human view. Examines only; never boots, runs or installs anything."
+license = "Apache-2.0"
+# The repository was created on 2026-12-05 (docs/publishing.md).
+repository = "https://github.com/b1tninja-labs/bootkit"
+keywords = ["boot", "bootloader", "sbat", "grub", "cli"]
+categories = ["command-line-utilities"]
+readme = "README.md"
+include = ["src/**", "tests/**", "README.md", "LICENSE"]
+# Published to crates.io on the owner's decision of 2026-12-05.
+
+[[bin]]
+name = "bootkit-cli"
+path = "src/main.rs"
+
+[features]
+# Off by default: forwards `bootkit/mbr-records`, which brings in `diskkit`, so `sector` can report a hybrid MBR.
+mbr-records = ["bootkit/mbr-records"]
+
+[dependencies]
+bootkit = { path = "..", version = "0.1.0" }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

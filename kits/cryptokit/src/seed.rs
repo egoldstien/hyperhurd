@@ -1,0 +1,258 @@
+//! SEED (RFC 4269), the Korean 128-bit block cipher with a 128-bit key and sixteen Feistel rounds.
+//!
+//! It is the cipher of the SEED suites of TLS, of IPsec, S/MIME and of Korean standards. The type implements
+//! [`BlockCipher`], so CBC, CTR, CMAC, CCM and GCM of this crate run over it. A deployment's refusal is `Alg::Seed` of
+//! [`crate::policy`].
+//!
+//! # Constant time
+//!
+//! The two 8x8 S-boxes S0 and S1 are indexed by key-dependent octets in the function G. Every lookup scans the whole
+//! table and selects by mask (`crate::sbox`); the four extended "SS-boxes" of RFC 4269 section 2.2 are not built, G is
+//! computed from S0, S1 and the masks `m0..m3` as the first formulation of that section gives it. Additions, subtractions
+//! and rotations of the key schedule are word operations. See `docs/notes/constant-time.md`.
+//!
+//! # FIPS mode
+//!
+//! SEED is not an approved algorithm: in the `fips-mode` feature the key is refused.
+
+#![allow(
+    clippy::many_single_char_names,
+    clippy::cast_possible_truncation,
+    clippy::doc_markdown,
+    clippy::similar_names,
+    clippy::too_many_lines,
+    reason = "the specifications' own names (L, R, K, S, x0..x15, a_1, a_0) and 8-, 16-, 32- and 64-bit word splits of the algorithms"
+)]
+
+use crate::{blockcipher::BlockCipher, ct, error::Error, sbox};
+use alloc::boxed::Box;
+
+/// The block length in octets.
+pub const BLOCK_LEN: usize = 16;
+
+/// The key length in octets.
+pub const KEY_LEN: usize = 16;
+
+/// S0 of RFC 4269 appendix A.1.
+const S0: [u8; 256] = [
+    0xa9, 0x85, 0xd6, 0xd3, 0x54, 0x1d, 0xac, 0x25, 0x5d, 0x43, 0x18, 0x1e, 0x51, 0xfc, 0xca, 0x63,
+    0x28, 0x44, 0x20, 0x9d, 0xe0, 0xe2, 0xc8, 0x17, 0xa5, 0x8f, 0x03, 0x7b, 0xbb, 0x13, 0xd2, 0xee,
+    0x70, 0x8c, 0x3f, 0xa8, 0x32, 0xdd, 0xf6, 0x74, 0xec, 0x95, 0x0b, 0x57, 0x5c, 0x5b, 0xbd, 0x01,
+    0x24, 0x1c, 0x73, 0x98, 0x10, 0xcc, 0xf2, 0xd9, 0x2c, 0xe7, 0x72, 0x83, 0x9b, 0xd1, 0x86, 0xc9,
+    0x60, 0x50, 0xa3, 0xeb, 0x0d, 0xb6, 0x9e, 0x4f, 0xb7, 0x5a, 0xc6, 0x78, 0xa6, 0x12, 0xaf, 0xd5,
+    0x61, 0xc3, 0xb4, 0x41, 0x52, 0x7d, 0x8d, 0x08, 0x1f, 0x99, 0x00, 0x19, 0x04, 0x53, 0xf7, 0xe1,
+    0xfd, 0x76, 0x2f, 0x27, 0xb0, 0x8b, 0x0e, 0xab, 0xa2, 0x6e, 0x93, 0x4d, 0x69, 0x7c, 0x09, 0x0a,
+    0xbf, 0xef, 0xf3, 0xc5, 0x87, 0x14, 0xfe, 0x64, 0xde, 0x2e, 0x4b, 0x1a, 0x06, 0x21, 0x6b, 0x66,
+    0x02, 0xf5, 0x92, 0x8a, 0x0c, 0xb3, 0x7e, 0xd0, 0x7a, 0x47, 0x96, 0xe5, 0x26, 0x80, 0xad, 0xdf,
+    0xa1, 0x30, 0x37, 0xae, 0x36, 0x15, 0x22, 0x38, 0xf4, 0xa7, 0x45, 0x4c, 0x81, 0xe9, 0x84, 0x97,
+    0x35, 0xcb, 0xce, 0x3c, 0x71, 0x11, 0xc7, 0x89, 0x75, 0xfb, 0xda, 0xf8, 0x94, 0x59, 0x82, 0xc4,
+    0xff, 0x49, 0x39, 0x67, 0xc0, 0xcf, 0xd7, 0xb8, 0x0f, 0x8e, 0x42, 0x23, 0x91, 0x6c, 0xdb, 0xa4,
+    0x34, 0xf1, 0x48, 0xc2, 0x6f, 0x3d, 0x2d, 0x40, 0xbe, 0x3e, 0xbc, 0xc1, 0xaa, 0xba, 0x4e, 0x55,
+    0x3b, 0xdc, 0x68, 0x7f, 0x9c, 0xd8, 0x4a, 0x56, 0x77, 0xa0, 0xed, 0x46, 0xb5, 0x2b, 0x65, 0xfa,
+    0xe3, 0xb9, 0xb1, 0x9f, 0x5e, 0xf9, 0xe6, 0xb2, 0x31, 0xea, 0x6d, 0x5f, 0xe4, 0xf0, 0xcd, 0x88,
+    0x16, 0x3a, 0x58, 0xd4, 0x62, 0x29, 0x07, 0x33, 0xe8, 0x1b, 0x05, 0x79, 0x90, 0x6a, 0x2a, 0x9a,
+];
+
+/// S1 of RFC 4269 appendix A.1.
+const S1: [u8; 256] = [
+    0x38, 0xe8, 0x2d, 0xa6, 0xcf, 0xde, 0xb3, 0xb8, 0xaf, 0x60, 0x55, 0xc7, 0x44, 0x6f, 0x6b, 0x5b,
+    0xc3, 0x62, 0x33, 0xb5, 0x29, 0xa0, 0xe2, 0xa7, 0xd3, 0x91, 0x11, 0x06, 0x1c, 0xbc, 0x36, 0x4b,
+    0xef, 0x88, 0x6c, 0xa8, 0x17, 0xc4, 0x16, 0xf4, 0xc2, 0x45, 0xe1, 0xd6, 0x3f, 0x3d, 0x8e, 0x98,
+    0x28, 0x4e, 0xf6, 0x3e, 0xa5, 0xf9, 0x0d, 0xdf, 0xd8, 0x2b, 0x66, 0x7a, 0x27, 0x2f, 0xf1, 0x72,
+    0x42, 0xd4, 0x41, 0xc0, 0x73, 0x67, 0xac, 0x8b, 0xf7, 0xad, 0x80, 0x1f, 0xca, 0x2c, 0xaa, 0x34,
+    0xd2, 0x0b, 0xee, 0xe9, 0x5d, 0x94, 0x18, 0xf8, 0x57, 0xae, 0x08, 0xc5, 0x13, 0xcd, 0x86, 0xb9,
+    0xff, 0x7d, 0xc1, 0x31, 0xf5, 0x8a, 0x6a, 0xb1, 0xd1, 0x20, 0xd7, 0x02, 0x22, 0x04, 0x68, 0x71,
+    0x07, 0xdb, 0x9d, 0x99, 0x61, 0xbe, 0xe6, 0x59, 0xdd, 0x51, 0x90, 0xdc, 0x9a, 0xa3, 0xab, 0xd0,
+    0x81, 0x0f, 0x47, 0x1a, 0xe3, 0xec, 0x8d, 0xbf, 0x96, 0x7b, 0x5c, 0xa2, 0xa1, 0x63, 0x23, 0x4d,
+    0xc8, 0x9e, 0x9c, 0x3a, 0x0c, 0x2e, 0xba, 0x6e, 0x9f, 0x5a, 0xf2, 0x92, 0xf3, 0x49, 0x78, 0xcc,
+    0x15, 0xfb, 0x70, 0x75, 0x7f, 0x35, 0x10, 0x03, 0x64, 0x6d, 0xc6, 0x74, 0xd5, 0xb4, 0xea, 0x09,
+    0x76, 0x19, 0xfe, 0x40, 0x12, 0xe0, 0xbd, 0x05, 0xfa, 0x01, 0xf0, 0x2a, 0x5e, 0xa9, 0x56, 0x43,
+    0x85, 0x14, 0x89, 0x9b, 0xb0, 0xe5, 0x48, 0x79, 0x97, 0xfc, 0x1e, 0x82, 0x21, 0x8c, 0x1b, 0x5f,
+    0x77, 0x54, 0xb2, 0x1d, 0x25, 0x4f, 0x00, 0x46, 0xed, 0x58, 0x52, 0xeb, 0x7e, 0xda, 0xc9, 0xfd,
+    0x30, 0x95, 0x65, 0x3c, 0xb6, 0xe4, 0xbb, 0x7c, 0x0e, 0x50, 0x39, 0x26, 0x32, 0x84, 0x69, 0x93,
+    0x37, 0xe7, 0x24, 0xa4, 0xcb, 0x53, 0x0a, 0x87, 0xd9, 0x4c, 0x83, 0x8f, 0xce, 0x3b, 0x4a, 0xb7,
+];
+
+/// KC1 to KC16 of RFC 4269 section 2.3.
+const KC: [u32; 16] = [
+    0x9E37_79B9,
+    0x3C6E_F373,
+    0x78DD_E6E6,
+    0xF1BB_CDCC,
+    0xE377_9B99,
+    0xC6EF_3733,
+    0x8DDE_6E67,
+    0x1BBC_DCCF,
+    0x3779_B99E,
+    0x6EF3_733C,
+    0xDDE6_E678,
+    0xBBCD_CCF1,
+    0x779B_99E3,
+    0xEF37_33C6,
+    0xDE6E_678D,
+    0xBCDC_CF1B,
+];
+
+/// The masks m0 to m3 of RFC 4269 section 2.2.
+const M: [u8; 4] = [0xFC, 0xF3, 0xCF, 0x3F];
+
+/// The function G (RFC 4269 section 2.2) on `X3 || X2 || X1 || X0`.
+fn g(x: u32) -> u32 {
+    let [x3, x2, x1, x0] = x.to_be_bytes();
+    let a = sbox::lookup8(&S0, x0);
+    let b = sbox::lookup8(&S1, x1);
+    let c = sbox::lookup8(&S0, x2);
+    let d = sbox::lookup8(&S1, x3);
+    let z = |k: usize| {
+        (a & M[k % 4]) ^ (b & M[(k + 1) % 4]) ^ (c & M[(k + 2) % 4]) ^ (d & M[(k + 3) % 4])
+    };
+    u32::from_be_bytes([z(3), z(2), z(1), z(0)])
+}
+
+/// The round function F of RFC 4269 section 2.1 on the 64-bit `r` and subkey halves `(k0, k1)`.
+fn ff(k0: u32, k1: u32, r: u64) -> u64 {
+    let a = (r >> 32) as u32 ^ k0;
+    let b = r as u32 ^ k1;
+    let c = g(a ^ b);
+    let d = g(c.wrapping_add(a));
+    let e = g(d.wrapping_add(c));
+    (u64::from(e.wrapping_add(d)) << 32) | u64::from(e)
+}
+
+/// SEED with a key set.
+pub struct Seed {
+    /// `Ki0, Ki1` for rounds 1 to 16, boxed and wiped on drop.
+    keys: ct::Secret<Box<[u32; 32]>>,
+}
+
+impl core::fmt::Debug for Seed {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        f.write_str("Seed{ key: <redacted> }")
+    }
+}
+
+#[cfg(feature = "fips-mode")]
+const NOT_APPROVED: &str = "FIPS mode: SEED is not an approved algorithm (SP 800-131A Rev. 2)";
+
+impl Seed {
+    /// Sets the key from 16 octets.
+    ///
+    /// # Errors
+    ///
+    /// [`Error::Invalid`] unless `key` is 16 octets; [`Error::Fips`] in the FIPS mode.
+    pub fn new(key: &[u8]) -> Result<Self, Error> {
+        #[cfg(feature = "fips-mode")]
+        crate::fips::restrict(false, NOT_APPROVED)?;
+        let key: &[u8; 16] = key
+            .try_into()
+            .map_err(|_| Error::Invalid("SEED key length"))?;
+        let w = |i: usize| {
+            u32::from_be_bytes([key[4 * i], key[4 * i + 1], key[4 * i + 2], key[4 * i + 3]])
+        };
+        let (mut k0, mut k1, mut k2, mut k3) = (w(0), w(1), w(2), w(3));
+        let mut keys = ct::Secret::new(Box::new([0u32; 32]));
+        for (i, &kc) in KC.iter().enumerate() {
+            keys[2 * i] = g(k0.wrapping_add(k2).wrapping_sub(kc));
+            keys[2 * i + 1] = g(k1.wrapping_sub(k3).wrapping_add(kc));
+            if i % 2 == 0 {
+                // Key0 || Key1 = (Key0 || Key1) >> 8
+                let v = ((u64::from(k0) << 32) | u64::from(k1)).rotate_right(8);
+                (k0, k1) = ((v >> 32) as u32, v as u32);
+            } else {
+                // Key2 || Key3 = (Key2 || Key3) << 8
+                let v = ((u64::from(k2) << 32) | u64::from(k3)).rotate_left(8);
+                (k2, k3) = ((v >> 32) as u32, v as u32);
+            }
+        }
+        for v in [&mut k0, &mut k1, &mut k2, &mut k3] {
+            *v = 0;
+        }
+        core::hint::black_box((&k0, &k1, &k2, &k3));
+        Ok(Self { keys })
+    }
+
+    fn crypt(&self, block: &mut [u8; 16], decrypt: bool) {
+        let mut l = u64::from_be_bytes([
+            block[0], block[1], block[2], block[3], block[4], block[5], block[6], block[7],
+        ]);
+        let mut r = u64::from_be_bytes([
+            block[8], block[9], block[10], block[11], block[12], block[13], block[14], block[15],
+        ]);
+        let rk = |round: usize| {
+            let i = if decrypt { 15 - round } else { round };
+            (self.keys[2 * i], self.keys[2 * i + 1])
+        };
+        for round in 0..15 {
+            let (k0, k1) = rk(round);
+            let t = r;
+            r = l ^ ff(k0, k1, r);
+            l = t;
+        }
+        let (k0, k1) = rk(15);
+        l ^= ff(k0, k1, r);
+        block[..8].copy_from_slice(&l.to_be_bytes());
+        block[8..].copy_from_slice(&r.to_be_bytes());
+        l = 0;
+        r = 0;
+        core::hint::black_box((&l, &r));
+    }
+
+    /// The subkeys `Ki0, Ki1` of round `i` (1 to 16), for the tests that compare them with the RFC's tables.
+    #[cfg(test)]
+    pub(crate) fn round_key(&self, i: usize) -> (u32, u32) {
+        (self.keys[2 * (i - 1)], self.keys[2 * (i - 1) + 1])
+    }
+}
+
+impl Seed {
+    /// [`Seed::new`] after the rules of `policy`: the algorithm must be allowed (`Alg::Seed`).
+    ///
+    /// # Errors
+    ///
+    /// [`Error::Policy`] for a refusal; otherwise as [`Seed::new`].
+    pub fn new_under_policy(key: &[u8], policy: &crate::policy::Policy) -> Result<Self, Error> {
+        policy.check_alg(crate::policy::Alg::Seed)?;
+        Self::new(key)
+    }
+}
+
+impl BlockCipher for Seed {
+    const BLOCK_LEN: usize = BLOCK_LEN;
+    type Block = [u8; 16];
+
+    fn encrypt_blocks(&self, blocks: &mut [[u8; 16]]) {
+        #[cfg(feature = "fips-mode")]
+        crate::fips::forbid(NOT_APPROVED);
+        for b in blocks {
+            self.crypt(b, false);
+        }
+    }
+
+    fn decrypt_blocks(&self, blocks: &mut [[u8; 16]]) {
+        #[cfg(feature = "fips-mode")]
+        crate::fips::forbid(NOT_APPROVED);
+        for b in blocks {
+            self.crypt(b, true);
+        }
+    }
+
+    fn mode_gate(&self, decrypt: bool) -> Result<(), Error> {
+        let _ = decrypt;
+        #[cfg(feature = "fips-mode")]
+        crate::fips::restrict(false, NOT_APPROVED)?;
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The subkeys of RFC 4269 appendix B.1 (all-zero key), rounds 1 and 16.
+    #[test]
+    fn round_keys_of_appendix_b1() {
+        let s = Seed::new(&[0u8; 16]).unwrap();
+        assert_eq!(s.round_key(1), (0x7C8F_8C7E, 0xC737_A22C));
+        assert_eq!(s.round_key(16), (0x7189_1150, 0x98B2_55B0));
+    }
+}

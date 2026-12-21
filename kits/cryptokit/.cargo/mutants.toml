@@ -1,0 +1,3 @@
+# cargo-mutants, run by .github/workflows/assurance-mutation.yml and by hand (`cargo mutants`).
+# Every feature: without it the legacy primitives and their tests are not built, and their mutants all survive.
+all_features = true

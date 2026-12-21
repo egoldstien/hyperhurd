@@ -1,0 +1,43 @@
+[package]
+name = "bootkit"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Read-only, sans-I/O examiner for boot artifacts: Boot Loader Specification entries, shim SBAT metadata and MBR boot-code regions. Examines only; never boots, runs or installs anything"
+license = "Apache-2.0"
+readme = "README.md"
+# The repository was created on 2026-12-05 (docs/publishing.md).
+repository = "https://github.com/b1tninja-labs/bootkit"
+keywords = ["boot", "bootloader", "sbat", "grub", "no-std"]
+categories = ["parser-implementations", "no-std"]
+include = [
+    "src/**", "tests/**", "README.md", "CHANGELOG.md", "LICENSE", "PLAN.md", "ROADMAP.md", "AGENTS.md",
+    "CONTRIBUTING.md", "docs/layout.md", "docs/msrv.md", "docs/sources.md", "docs/publishing.md",
+    "clippy.toml", "rustfmt.toml", "rust-toolchain.toml",
+]
+
+[features]
+# Off by default: `diskkit` is a std crate (no `#![no_std]`, no features), so the default library stays `no_std`.
+mbr-records = ["dep:diskkit"]
+
+
+[dependencies]
+# pekit: no_std, no features, Apache-2.0, MSRV 1.85 (docs/layout.md, "Dependencies").
+pekit = "0.1.0"
+# fatkit decides FAT12/16 against FAT32 (cluster count, fatgen103 "FAT Type Determination") for `vbr`; that rule is
+# not re-implemented here. No std feature exists in fatkit 0.1.0; it is `no_std` with `alloc`. Apache-2.0, MSRV 1.85.
+fatkit = "0.1.0"
+# ntfskit decides whether a sector is an NTFS boot sector (`boot::BootSector::parse`: OEM id, signature, geometry, record
+# sizes, MFT inside the declared volume) for `vbr::ntfs_code`; that BPB is not re-parsed here. `no_std`, no dependencies,
+# no features, Apache-2.0, MSRV 1.85 (0.1.1, crates.io).
+ntfskit = "0.1.1"
+diskkit = { version = "0.1.0", optional = true, default-features = false }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+

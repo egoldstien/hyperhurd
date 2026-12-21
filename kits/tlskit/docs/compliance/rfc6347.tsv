@@ -1,0 +1,98 @@
+id	level	role	requirement	status	test	note
+4.1-10	MUST NOT	both	Do not reuse an epoch value inside twice the TCP MSL, so that no (epoch, sequence) pair repeats (erratum 4104 would delete this sentence as weaker than the no-wrap rule).	ok	review_dtls::epoch_never_wraps	
+4.1-11a	SHOULD	both	Discard records of an earlier epoch once a later one has begun.	ok	review_dtls::epoch_rules_old_epoch_until_retired_future_epoch_discarded;compliance_dtls12::unprotected_records_cannot_end_or_change_an_established_association	
+4.1-11b	MAY	both	Keep earlier-epoch keys for up to the MSL to absorb reordering (choice: the engines keep the previous epoch only until the handshake is done, then retire it).	ok	audit_dtls::retiring_epochs_keeps_the_named_epoch_and_the_newest	
+4.1-11c	MUST	both	Until the handshake has completed, accept records of the old epoch.	ok	review_dtls::epoch_rules_old_epoch_until_retired_future_epoch_discarded	
+4.1-12a	MAY	both	Buffer or discard records of the new epoch that arrive before the handshake completes (choice: the client holds up to 16, the server holds until its keys exist).	ok	dtls::epoch_and_replay_discipline;dtls_server::scripted_client_completes_and_in_any_order	
+4.1-12b	SHOULD	both	Buffer such records when the transport is reliable (SCTP).	na		this crate is datagram only; a reliable transport is not a case it serves
+4.1-13	MUST	both	After a rehandshake on an existing association wait for the Finished before processing data unless the parameters are unchanged.	na		renegotiation and rehandshake are refused (D14); the first handshake case is row 4.2.4-28a
+4.1-14	MUST	both	Abandon the association or rehandshake before the record sequence number wraps.	ok	compliance_dtls12::sequence_number_is_used_up_and_not_wrapped	
+4.1-15	MUST NOT	both	Never let the epoch wrap; set up a new association instead.	ok	review_dtls::epoch_never_wraps	
+4.1.1-1a	MUST	both	Each DTLS record fits in one datagram.	ok	dtls::path_mtu_and_record_size	
+4.1.1-1b	SHOULD	both	Size records to fit the PMTU estimate to avoid IP fragmentation.	ok	dtls::path_mtu_and_record_size	
+4.1.1.1-7	SHOULD	both	Let the upper layer obtain the IP layer's PMTU estimate (UDP).	ok	compliance_dtls12::the_caller_can_lower_the_path_mtu_of_a_running_engine;dtls::path_mtu_and_record_size	
+4.1.1.1-8	SHOULD	both	The same for DCCP.	na		no DCCP transport
+4.1.1.1-9	MUST NOT	both	Over a reliable transport never write a record larger than 2^14 octets.	ok	review_dtls::dtls_record_length_limits	
+4.1.1.1-10	SHOULD	both	Let the upper layer learn the record expansion (an estimate).	ok	audit_record::dtls_path_mtu_leaves_room_for_the_header_and_at_least_one_octet	
+4.1.1.1-11	MUST	both	Tell the upper layer about a transport indication that the PMTU was exceeded (ICMP, DCCP refusal).	na		the crate never sees ICMP; the caller owns the socket and passes a smaller PMTU with set_pmtu
+4.1.1.1-12	SHOULD NOT	both	Do not interfere with the upper layer's own PMTU discovery.	na		sans-I/O, no packets of its own beyond the datagrams it returns
+4.1.1.1-13	SHOULD	both	Let the upper layer set the DF bit or forbid local fragmentation.	na		sans-I/O, the caller owns the socket options
+4.1.1.1-16	SHOULD	both	When a handshake message is too big, fragment it at once with what is known about the PMTU.	ok	dtls_frag::fragments_fit_and_cover_for_every_size;dtls::path_mtu_and_record_size	
+4.1.1.1-17a	SHOULD	client	After repeated unanswered retransmissions with unknown PMTU, retransmit with a smaller record size (2 to 3 retransmissions is the suggested trigger).	ok	review_dtls::known_gap_retransmissions_back_off_to_smaller_records	
+4.1.1.1-17b	SHOULD	server	The same back-off for the server's flights.	ok	compliance_dtls12::server_backs_off_to_smaller_records_when_retransmissions_go_unanswered	
+4.1.2.1-3	MAY	both	Discard an invalid record and continue instead of ending the connection.	ok	audit_dtls::hostile_datagrams_are_dropped_or_fail_closed;dtls_server::every_bit_flip_of_every_client_datagram_never_panics_or_establishes_wrongly	
+4.1.2.1-4a	SHOULD	both	Silently discard records with a bad MAC or otherwise invalid.	ok	dtls::epoch_and_replay_discipline;dtls_server::application_data_replay_and_tampering_are_dropped_silently	
+4.1.2.1-4b	MAY	both	Log an error for a discarded record (choice: nothing is logged; errors carry static text only).	na		no logging facility by design
+4.1.2.1-4c	MUST	both	If an alert is sent for a bad MAC it is a fatal bad_record_mac and the connection state ends (the receivers never choose to alert, so the case does not arise).	ok	dtls_server::application_data_replay_and_tampering_are_dropped_silently	
+4.1.2.2-2	MUST NOT	both	Never use RC4 or any stream cipher with DTLS.	ok	dtls::offer_is_aead_only_without_compression	
+4.1.2.5-1	MUST	both	A new cipher suite registration must say whether it suits DTLS.	na		binds registrants of suites, not an implementation
+4.1.2.6-1	SHOULD	both	Check sequence numbers with the sliding window of RFC 4303 section 3.4.3.	ok	review_dtls::replay_window_matches_a_model_for_shuffled_input	
+4.1.2.6-2a	MUST	both	Start the receive counter at zero and reject a record whose number duplicates one already received.	ok	review_dtls::replay_window_edges_and_authentication_before_advance	
+4.1.2.6-2b	SHOULD	both	Make the duplicate check the first test applied to a record matched to a session.	ok	review_dtls::replay_window_edges_and_authentication_before_advance	
+4.1.2.6-3a	MUST	both	Support a window of at least 32.	ok	review_dtls::replay_window_edges_and_authentication_before_advance	
+4.1.2.6-3b	SHOULD	both	Use 64 as the default window size.	ok	review_dtls::replay_window_edges_and_authentication_before_advance	
+4.1.2.6-3c	MAY	both	Choose a larger window (the smallest the receiver accepts is 64, stricter than the minimum of 32).	ok	review_dtls::replay_window_matches_a_model_for_shuffled_input	
+4.1.2.6-5	MUST	both	Discard a record whose MAC fails and move the window only when verification succeeds (epoch 0 has no MAC, so its window never moves).	ok	review_dtls::replay_window_edges_and_authentication_before_advance;review_dtls::epoch0_window_does_not_slide_on_unauthenticated_records	
+4.1.2.7-1a	SHOULD	both	Silently discard invalid records (bad format, length, MAC) and keep the association.	ok	audit_dtls::hostile_datagrams_are_dropped_or_fail_closed	
+4.1.2.7-1b	MAY	both	Log an error for diagnostics.	na		no logging facility by design
+4.1.2.7-1c	MUST	both	An alert sent for an invalid record must be fatal.	ok	dtls_server::application_data_replay_and_tampering_are_dropped_silently	
+4.1.2.7-1d	NOT RECOMMENDED	both	Do not answer invalid records with alerts over UDP (spoofing and DoS).	ok	dtls_server::application_data_replay_and_tampering_are_dropped_silently	
+4.2.1-4a	MAY	server	Answer a ClientHello with a stateless HelloVerifyRequest cookie.	ok	dtls_server::hello_verify_request_is_stateless_and_numbered_after_the_client_hello	
+4.2.1-4b	MUST	client	Retransmit the ClientHello with the cookie added.	ok	dtls::client_handshake_with_cookie	
+4.2.1-16a	SHOULD	server	Put DTLS 1.0 in the HelloVerifyRequest server_version whatever will be negotiated (erratum 4103 weakens it to MAY).	ok	dtls_server::hello_verify_request_is_stateless_and_numbered_after_the_client_hello	
+4.2.1-16b	MUST	client	Use the HelloVerifyRequest version only as a statement of packet format, not for negotiation.	ok	review_dtls::hello_verify_request_retry_repeats_the_parameters_and_numbers_the_messages	
+4.2.1-16c	MUST NOT	client	Do not conclude from a DTLS 1.0 HelloVerifyRequest that the server cannot speak DTLS 1.2.	ok	review_dtls::hello_verify_request_retry_repeats_the_parameters_and_numbers_the_messages	
+4.2.1-17a	MUST	client	Repeat version, random, session_id, cipher_suites and compression_method unchanged in the ClientHello that answers a HelloVerifyRequest.	ok	review_dtls::hello_verify_request_retry_repeats_the_parameters_and_numbers_the_messages	
+4.2.1-17b	SHOULD	server	Generate the cookie from those values and verify them when the cookie returns.	ok	dtls_cookie::stateless_cookie_covers_the_required_fields	
+4.2.1-17c	MUST	server	Use in the HelloVerifyRequest the version it would use in a ServerHello (contradicts 4.2.1-16a, which the server follows; erratum 4103).	deviation	dtls_server::hello_verify_request_is_stateless_and_numbered_after_the_client_hello	D4a
+4.2.1-17d	MUST	client	On the ServerHello check that the server version values match (the client ignores the HelloVerifyRequest version, per erratum 4103, and requires {254,253} in the ServerHello).	deviation	dtls_server::hello_verify_request_is_stateless_and_numbered_after_the_client_hello	D4a
+4.2.1-17e	MUST	server	Give the HelloVerifyRequest the record sequence number of the ClientHello it answers.	ok	dtls_server::a_hello_verify_request_takes_the_record_sequence_number_of_the_client_hello	
+4.2.1-19	SHOULD	server	Generate cookies so they verify without per-client state.	ok	dtls_server::hello_verify_request_is_stateless_and_numbered_after_the_client_hello	
+4.2.1-21a	MUST	server	Give the first ServerHello the record sequence number of the ClientHello that carried the valid cookie.	ok	dtls_server::hello_verify_request_is_stateless_and_numbered_after_the_client_hello	
+4.2.1-21b	MUST	server	Later ServerHello records increment the record sequence number normally.	ok	dtls_server::flight_retransmission_by_timer_with_back_off_then_failure	
+4.2.1-23a	SHOULD	server	Run the cookie exchange for every new handshake, and by default.	ok	dtls_server::hello_verify_request_is_stateless_and_numbered_after_the_client_hello	
+4.2.1-23b	MAY	server	Skip the exchange where amplification is not a problem (choice: Config::require_cookie).	ok	dtls_server::handshake_without_a_cookie_exchange	
+4.2.1-23c	MAY	server	Skip the exchange when a session is resumed.	na		DTLS resumption is not built (docs/notes/dtls.md)
+4.2.1-23d	MUST	client	Be ready for a cookie exchange in every handshake.	ok	dtls::client_handshake_with_cookie	
+4.2.1-25	SHOULD	server	Treat a ClientHello with an invalid cookie like one with no cookie.	ok	dtls_server::wrong_cookies_are_treated_as_none_and_a_valid_one_is_not_transferable	
+4.2.1-26	SHOULD	client	Answer a new HelloVerifyRequest (new cookie) with a new ClientHello carrying it.	ok	review_dtls::hello_verify_request_retry_repeats_the_parameters_and_numbers_the_messages	
+4.2.2-13a	MUST	both	Discard a handshake message whose message_seq is below next_receive_seq.	ok	dtls_frag::delivery_waits_for_next_receive_seq	
+4.2.2-13b	SHOULD	both	Queue a message whose message_seq is ahead of next_receive_seq.	ok	dtls_frag::delivery_waits_for_next_receive_seq	
+4.2.2-13c	MAY	both	Discard a message that is ahead (choice: queued within bounded memory caps).	ok	dtls_frag::memory_caps	
+4.2.3-1	MUST	both	Each handshake message fits one datagram: fragment a message larger than a record.	ok	dtls_frag::fragments_fit_and_cover_for_every_size	
+4.2.3-2a	MUST NOT	both	A fragment range may not exceed the maximum fragment size.	ok	dtls_frag::fragments_fit_and_cover_for_every_size	
+4.2.3-2b	MUST	both	The ranges together contain the whole message.	ok	dtls_frag::fragments_fit_and_cover_for_every_size	
+4.2.3-2c	SHOULD NOT	both	Ranges should not overlap when sending.	ok	dtls_frag::fragments_fit_and_cover_for_every_size	
+4.2.3-3a	MUST	both	Buffer fragments until the entire message is held.	ok	dtls_frag::shuffled_and_duplicated_delivery	
+4.2.3-3b	MUST	both	Handle overlapping fragment ranges (a conflicting overlap is refused; the text is silent).	ok	dtls_frag::overlapping_fragments_with_identical_bytes_are_accepted;dtls_frag::conflicting_overlap_is_refused_and_changes_nothing	
+4.2.4-27a	MUST	server	For at least twice the MSL in the FINISHED state answer a retransmitted last peer flight with a retransmission of the last flight.	ok	dtls_server::flight_four_is_held_and_answers_a_repeat_of_flight_three_until_the_hold_ends;dtls_timer::last_flight_is_held_and_answers_retransmissions	
+4.2.4-27b	MUST	client	The same duty for the client in a resumed handshake.	na		DTLS resumption is not built, the client never sends the last flight
+4.2.4-28a	MUST	both	Discard or buffer application data of the new epoch until the Finished of that epoch has been received.	ok	dtls::epoch_and_replay_discipline;dtls_server::epoch_one_application_data_before_the_finished_is_not_delivered	
+4.2.4-28b	MAY	both	Treat early new-epoch data as evidence of loss and retransmit the final flight at once (choice: not done; the timer and repeated peer flights drive retransmission).	na		optional shortcut not taken
+4.2.4.1-1	SHOULD	both	Timer starts at 1 s and doubles at each retransmission up to at least 60 s.	ok	review_dtls::retransmission_schedule_is_one_second_doubling_to_the_ceiling;dtls_timer::backoff_is_1_2_4_and_capped	
+4.2.4.1-2a	SHOULD	both	Keep the current timer value until a transmission without loss, then it may reset to the initial value.	ok	dtls_timer::next_flight_resets_the_timer	
+4.2.4.1-2b	MAY	both	Reset the timer after a long idle period.	na		a handshake has no idle period of ten times the timer
+4.2.5-1	MUST	both	Treat the ChangeCipherSpec as part of the same flight as its Finished for timeout and retransmission.	ok	review_dtls::flight_5_keeps_the_epochs_when_it_is_retransmitted;dtls_server::flight_retransmission_by_timer_with_back_off_then_failure	
+4.2.5-2	MUST	both	Future handshake modes must avoid ambiguity about the position of the ChangeCipherSpec.	na		binds future modes, none is defined here
+4.2.6-1a	MUST	both	Compute the Finished MAC as if every handshake message was one fragment (message_seq included, offset 0, fragment_length = length).	ok	dtls_frag::transcript_form_ignores_fragmentation;review_dtls::full_handshake_wire_invariants_and_independent_finished_verification	
+4.2.6-1b	MUST NOT	both	Leave the first ClientHello and the HelloVerifyRequest out of the CertificateVerify and Finished hashes.	ok	dtls_cookie::transcript_excludes_first_client_hello_and_hello_verify_request	
+4.2.7-1a	SHOULD	both	Generate a new alert when the offending record arrives again (a repeated offender is ignored once the association is over; silence on UDP is safer).	deviation	dtls_server::application_data_replay_and_tampering_are_dropped_silently	D4a
+4.2.7-1b	SHOULD	both	Detect a peer that persistently sends bad messages and end the local state (junk is dropped without a counter: a spoofer could otherwise close the association).	deviation	dtls_server::application_data_replay_and_tampering_are_dropped_silently	D4a
+4.2.8-1a	SHOULD	server	Given an epoch-0 ClientHello on a known address and port, proceed with a new handshake (a second engine is the caller's to create).	ok	compliance_dtls12::a_listener_swaps_an_association_only_after_the_newcomer_proves_reachability;compliance_dtls12::an_unproven_client_hello_does_not_destroy_an_established_association	
+4.2.8-1b	MUST NOT	server	Do not destroy the existing association until the newcomer completed a cookie exchange or a verifiable Finished.	ok	compliance_dtls12::an_unproven_client_hello_does_not_destroy_an_established_association	
+4.2.8-1c	MUST	server	Abandon the old association after the newcomer's Finished verifies.	ok	compliance_dtls12::a_listener_swaps_an_association_only_after_the_newcomer_proves_reachability	
+5-2a	SHOULD	server	Use the cookie exchange unless amplification is no threat.	ok	dtls_server::hello_verify_request_is_stateless_and_numbered_after_the_client_hello	
+5-2b	MUST	client	Be prepared for a cookie exchange with every handshake.	ok	dtls::client_handshake_with_cookie	
+5-3	SHOULD NOT	both	Do not end the connection on an invalid record.	ok	audit_dtls::hostile_datagrams_are_dropped_or_fail_closed	
+7-1	MUST	both	Authors of new TLS identifiers must say whether they suit DTLS.	na		binds registrants, not an implementation
+U7507-1	SHOULD	client	RFC 7507 (fallback SCSV; obsolete by RFC 8996): a client that retries at a lower version signals it. Never applies: the client does not fall back.	na		RFC 7507 is obsolete (RFC 8996) and DTLS 1.0 is not offered (D4)
+U7905-2	MUST	both	RFC 7905 section 2: the ChaCha20-Poly1305 nonce is the IV XOR the epoch and sequence number, 64 bits, no explicit nonce.	ok	review_dtls::dtls_chacha_nonce_is_iv_xor_epoch_and_sequence_and_tls12_uses_the_sequence_only	
+U8996-6-5a	MUST NOT	client	RFC 8996 section 6: never negotiate DTLS 1.0 (the client offers and accepts only {254,253}).	ok	dtls::dtls10_is_not_offered	
+U8996-6-5b	MUST NOT	server	The same for the server: a ClientHello below DTLS 1.2 gets protocol_version.	ok	dtls_server::version_mismatch_is_protocol_version	
+U9146-3-4	MUST	both	RFC 9146 (updates RFC 6347): the connection_id extension in a ClientHello carries the CID the client wants the server to use; zero length means send with a CID but do not ask for one.	open	compliance_dtls12::connection_id_for_dtls12_is_negotiated_and_carried_in_tls12_cid_records	
+U9146-3-10	MUST	both	With a non-zero CID negotiated, encrypted records use the tls12_cid format and the CID-bound MAC or additional data; plaintext never does.	open	compliance_dtls12::connection_id_for_dtls12_is_negotiated_and_carried_in_tls12_cid_records	
+U9146-3-11	MUST	both	On receipt, a tls12_cid record selects the association by CID; a record without it on an association that expects a CID is invalid.	open	compliance_dtls12::connection_id_for_dtls12_is_negotiated_and_carried_in_tls12_cid_records	
+U9146-6-1	MUST NOT	both	Do not change the peer address on a CID record from a new source address unless the three conditions of section 6 hold (return routability).	open	compliance_dtls12::connection_id_for_dtls12_is_negotiated_and_carried_in_tls12_cid_records	
+U10015-2-1	MUST NOT	both	RFC 10015 (updates RFC 6347): never offer or select non-ephemeral finite-field DH suites in DTLS 1.2.	ok	dtls::offer_is_aead_only_without_compression	
+U10015-3-1	MUST NOT	both	Never offer or select ephemeral finite-field DH suites in DTLS 1.2.	ok	dtls::offer_is_aead_only_without_compression	
+U10015-4-1	MUST NOT	both	Never offer or select RSA key-transport suites in DTLS 1.2 (this crate allows them only behind an explicit caller flag, default off).	deviation	tls12::rsa_key_exchange_refused_unless_flag	D9

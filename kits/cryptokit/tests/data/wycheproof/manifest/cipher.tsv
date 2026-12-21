@@ -1,0 +1,10 @@
+file	status	reason
+aes_cbc_pkcs5_test.json	run	every case, tests/wycheproof_cipher.rs::aes_cbc_pkcs5; raw CBC with PKCS#5 padding applied and stripped by the test
+aes_gcm_test.json	run	every case, tests/wycheproof_cipher.rs::aes_gcm; AES-192 keys and non-96-bit nonces asserted refused
+aes_gmac_test.json	run	every case, tests/wycheproof_cipher.rs::aes_gmac; run as GCM with empty plaintext, AES-192 keys and non-96-bit nonces asserted refused
+chacha20_counter_test.json	run	every case, tests/wycheproof_cipher.rs::chacha20_counter; XChaCha20 groups asserted refused by shape
+chacha20_poly1305_test.json	run	every case, tests/wycheproof_cipher.rs::chacha20_poly1305; non-96-bit nonces asserted refused
+aes_ccm_test.json	run	every case, tests/wycheproof_modes.rs::aes_ccm; 486 cases computed, the 66 with a nonce under 7 or over 13 octets or a tag of 2, 3 or 5 octets asserted refused
+aes_cmac_test.json	run	every case, tests/wycheproof_modes.rs::aes_cmac; 306 cases computed, the 5 with a key of 0, 8, 64, 160 or 320 bits refused by Aes::new
+aes_kwp_test.json	run	every case, tests/wycheproof_modes.rs::aes_kwp; every case computed
+aes_wrap_test.json	run	every case, tests/wycheproof_modes.rs::aes_wrap; 162 cases computed; the three acceptable 8-octet wraps are asserted refused (RFC 3394 section 2: n >= 2)

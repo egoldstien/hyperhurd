@@ -1,0 +1,71 @@
+name: release
+# Publishes to crates.io with Trusted Publishing (OIDC): no API token is stored in this repository.
+# It runs only when a version tag is pushed, and only after the same checks as `ci` pass.
+# See docs/publishing.md for the one-time setup on crates.io and GitHub. While `publish = false` is set in a
+# crate's Cargo.toml, `cargo publish` refuses that crate, which is the intended safety.
+# Publishable: pekit (root), then pekit-cli. pekit-allocprobe holds the one `unsafe` impl (a counting allocator) and
+# stays `publish = false` permanently; it is verified here but never published.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - name: The tagged commit is on main
+        run: |
+          git fetch --no-tags origin main
+          git merge-base --is-ancestor "${GITHUB_SHA}" origin/main
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          components: rustfmt, clippy
+      - name: The tag names the crate versions
+        run: |
+          for manifest in Cargo.toml pekit-cli/Cargo.toml; do
+            version="$(sed -n 's/^version *= *"\(.*\)"/\1/p' "$manifest" | head -n 1)"
+            test "refs/tags/v${version}" = "${GITHUB_REF}"
+          done
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+      - run: cargo doc --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - run: cargo package --list
+      - name: pekit-cli
+        working-directory: pekit-cli
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+          cargo package --list
+      - name: pekit-allocprobe (verified, never published)
+        working-directory: pekit-allocprobe
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+        id: auth
+      # Dependency order: the library first. The members are separate packages, not a workspace, so each is published
+      # by manifest path. pekit-cli's dependency on pekit must be a version dependency by then (docs/publishing.md).
+      - run: cargo publish --manifest-path Cargo.toml
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+      - run: cargo publish --manifest-path pekit-cli/Cargo.toml
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}

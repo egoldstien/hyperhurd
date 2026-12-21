@@ -1,0 +1,24 @@
+Certificate Revocation List (CRL):
+        Version 2 (0x1)
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: C=US, O=Oracle CA, CN=CRL Oracle Root
+        Last Update: Dec  1 00:00:00 2026 GMT
+        Next Update: Dec 31 00:00:00 2026 GMT
+        CRL extensions:
+            X509v3 Authority Key Identifier: 
+                47:90:C0:30:9A:04:15:95:29:7F:52:D0:1B:DE:12:A0:F1:63:11:2D
+            X509v3 Issuer Alternative Name: 
+                email:ca@example.com
+            X509v3 Freshest CRL: 
+                Full Name:
+                  URI:http://crl.example.com/delta.crl
+
+            X509v3 CRL Number: 
+                3
+No Revoked Certificates.
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:44:02:20:6e:3e:9e:92:35:9e:83:aa:45:ff:ea:4b:9a:22:
+        f6:22:0b:cd:c5:9a:7b:e7:4c:38:a6:c8:d6:92:03:8a:d4:8b:
+        02:20:7b:9d:5b:fa:0d:02:45:7a:c9:5d:18:b1:74:89:65:e5:
+        e7:74:31:34:18:a2:6b:8c:0f:83:68:b0:aa:dd:69:e5

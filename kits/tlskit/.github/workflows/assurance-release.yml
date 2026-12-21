@@ -1,0 +1,92 @@
+name: assurance-release
+# Scheduled, never on push or pull request. Two parts: release-mode correctness (optimised code, and
+# arithmetic overflow checks; both fail the job) and the ignored timing smoke tests (report only).
+# See docs/notes/assurance.md for what the timing output can and cannot show.
+on:
+  schedule:
+    # weekly, Fridays 04:53 UTC; also by hand (workflow_dispatch)
+    - cron: "53 4 * * 5"
+  workflow_dispatch:
+# Read-only token, no secrets, nothing uploaded or sent anywhere: results stay in the job log and summary.
+permissions:
+  contents: read
+env:
+  CARGO_TERM_COLOR: always
+# Sibling layout (docs/notes/workspace.md, "CI"): `tlskit-pki` depends on the private first-party repositories berkit, pemkit and
+# x509kit by relative path, and cargo loads every member's path dependencies even for `-p tlskit`, so EVERY job that runs cargo
+# checks the four repositories out side by side (actions/checkout refuses a `path` outside $GITHUB_WORKSPACE): this repository into
+# $GITHUB_WORKSPACE/tlskit, the siblings into /berkit, /pemkit and /x509kit, and `defaults.run.working-directory` is tlskit. The
+# siblings are public repositories, so checkout needs no token and no secret. tests/smoke.rs reads every workflow.
+defaults:
+  run:
+    working-directory: tlskit
+jobs:
+  release-tests:
+    runs-on: ubuntu-latest
+    # The two runs together took well over an hour on a loaded development machine; the overflow-checked
+    # million-iteration X25519 vector is the slow part.
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tlskit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/berkit
+          path: berkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/pemkit
+          path: pemkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/x509kit
+          path: x509kit
+      - uses: dtolnay/rust-toolchain@stable
+      - name: cargo test --release
+        run: cargo test --release --features pki
+      # Release builds drop overflow checks by default; turning them back on finds arithmetic that silently
+      # relies on wrapping, on the larger inputs a release build can afford.
+      - name: cargo test --release with overflow checks
+        env:
+          RUSTFLAGS: -C overflow-checks=on
+        run: cargo test --release --features pki
+  timing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tlskit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/berkit
+          path: berkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/pemkit
+          path: pemkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/x509kit
+          path: x509kit
+      - uses: dtolnay/rust-toolchain@stable
+      - name: build the timing tests (a compile error fails the job)
+        run: cargo test --release --test timing --no-run
+      - name: run the ignored timing smoke tests (report only)
+        shell: bash
+        run: |
+          set +e
+          cargo test --release --test timing -- --ignored --nocapture --test-threads=1 2>&1 | tee timing.txt
+          status=${PIPESTATUS[0]}
+          {
+            echo "### timing smoke tests (exit status $status)"
+            echo
+            echo "Shared CI runners are noisy: this is evidence, not proof. A ratio near 1.0 does not show constant time,"
+            echo "and a failed loose bound is a prompt to rerun on a quiet machine, not a verdict."
+            echo
+            echo '```'
+            grep -E ': A |^test |panicked' timing.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 0

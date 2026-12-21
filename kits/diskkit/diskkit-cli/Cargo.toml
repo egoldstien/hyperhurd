@@ -1,0 +1,32 @@
+[package]
+name = "diskkit-cli"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Command-line front end of diskkit: a bounded, read-only look at the partition table of one disk image."
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/b1tninja-labs/diskkit"
+keywords = ["gpt", "mbr", "partition", "disk", "cli"]
+categories = ["command-line-utilities", "filesystem"]
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "diskkit-cli"
+path = "src/main.rs"
+
+[dependencies]
+diskkit = { version = "0.1.0", path = "..", features = ["std"] }
+
+# Its own workspace: not a member of the root package, so the root crate stays free of I/O.
+[workspace]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

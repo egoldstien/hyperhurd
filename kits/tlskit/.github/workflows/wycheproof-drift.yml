@@ -1,0 +1,41 @@
+name: wycheproof-drift
+# Not a test of tlskit. The vectors are committed, so `ci` needs no network. This weekly job only asks whether upstream
+# Project Wycheproof has changed any file we transcribed, so that a person re-pins it (re-run the out-of-tree converter,
+# read the diff, update tests/data/wycheproof*/ and docs/notes/wycheproof.md). A failure here is a prompt to look, not a
+# defect in the crate.
+on:
+  schedule:
+    # weekly, Mondays 05:17 UTC; also by hand (workflow_dispatch)
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+# Read-only token, no secrets, nothing uploaded or sent anywhere: results stay in the job log and summary.
+permissions:
+  contents: read
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch upstream Wycheproof (data only, never built or executed)
+        run: git clone --depth 1 https://github.com/C2SP/wycheproof "$RUNNER_TEMP/wycheproof"
+      - name: compare the pinned SHA-256 of every transcribed source file with upstream HEAD
+        run: |
+          set -u
+          up="$RUNNER_TEMP/wycheproof/testvectors_v1"
+          echo "upstream HEAD: $(git -C "$RUNNER_TEMP/wycheproof" rev-parse HEAD)"
+          pins="$RUNNER_TEMP/pins.tsv"
+          # tests/data/wycheproof: MANIFEST.tsv (file, sha256); tests/data/wycheproof_extra: first line of each data file
+          tail -n +2 tests/data/wycheproof/MANIFEST.tsv | cut -f1,2 > "$pins"
+          for f in tests/data/wycheproof_extra/*.txt; do
+            head -1 "$f" | awk '{n=$3; sub(".*/","",n); print n "\t" $7}' >> "$pins"
+          done
+          test "$(wc -l < "$pins")" -ge 30 || { echo "too few pins read"; exit 2; }
+          bad=0
+          while IFS=$'\t' read -r name pin; do
+            have=$(sha256sum "$up/$name" 2>/dev/null | cut -d' ' -f1)
+            if [ "$have" != "$pin" ]; then
+              echo "::warning::$name changed or missing upstream (pinned $pin, now ${have:-absent})"
+              bad=1
+            fi
+          done < "$pins"
+          exit $bad

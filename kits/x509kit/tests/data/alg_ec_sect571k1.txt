@@ -1,0 +1,45 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            24:49:26:3c:03:8e:82:e9:6f:12:d8:20:01:61:d2:ee:c2:61:29:68
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: CN=ec sect571k1
+        Validity
+            Not Before: Dec  5 01:16:08 2026 GMT
+            Not After : Nov 11 01:16:08 2126 GMT
+        Subject: CN=ec sect571k1
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (570 bit)
+                pub:
+                    04:05:52:ab:f3:5b:cc:e6:1e:94:c6:29:0e:4d:71:
+                    7a:37:0d:ac:56:a8:7a:53:d3:c5:f3:36:51:2b:65:
+                    e7:24:04:b4:c2:89:d0:b4:80:7d:0e:1e:ab:00:ab:
+                    6e:f2:e3:10:9f:9d:6e:ea:e4:ff:c4:53:49:40:f6:
+                    0e:6d:12:b8:05:9b:45:da:a1:a9:e0:39:33:01:d4:
+                    2c:d9:8d:d3:d3:e2:b9:d5:b7:7b:09:1d:a5:15:ca:
+                    b5:bb:e4:99:de:75:ef:d3:80:00:6c:40:e1:47:c7:
+                    23:c0:a0:98:8d:c6:3f:98:da:78:af:f1:0d:cf:60:
+                    12:53:18:f6:89:5d:1f:3a:7e:49:75:08:a3:43:f5:
+                    81:92:1b:fe:b5:d6:a0:10:2d:1b
+                ASN1 OID: sect571k1
+                NIST CURVE: K-571
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                19:63:E6:74:44:90:B7:22:50:96:1F:EB:57:4E:7F:FA:0B:2E:B3:FE
+            X509v3 Authority Key Identifier: 
+                19:63:E6:74:44:90:B7:22:50:96:1F:EB:57:4E:7F:FA:0B:2E:B3:FE
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:81:93:02:47:21:c4:f5:a1:49:5a:4f:8d:ca:c2:d1:a3:73:
+        f7:85:60:4e:ee:88:e7:ce:4c:33:fc:ac:e7:24:04:d1:aa:b5:
+        86:19:f9:c0:9d:91:60:49:20:f1:f7:68:4d:c4:7b:d6:7e:c9:
+        3a:03:a0:ac:1c:af:85:73:88:5e:7e:a6:a7:4f:72:2b:2c:be:
+        05:d4:81:30:02:48:01:94:a2:34:64:cc:71:56:ad:7e:e9:81:
+        c0:42:a5:e2:6b:bf:a0:fd:de:24:a6:ca:93:a7:8f:9c:89:8e:
+        23:b6:ef:7f:67:51:6d:85:c4:7b:f0:e7:64:50:97:1a:1c:26:
+        0c:e7:64:dd:20:2a:a2:9e:f1:cd:07:5a:60:72:52:71:aa:3e:
+        8b:e6:de:f6:bf:b8

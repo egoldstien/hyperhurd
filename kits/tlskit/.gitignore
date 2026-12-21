@@ -1,0 +1,5 @@
+/target
+# A local [patch] for co-developing cryptokit (docs/notes/workspace.md).
+/.cargo/config.toml
+*.log
+*.out

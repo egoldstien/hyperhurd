@@ -1,0 +1,6 @@
+# Pinned vendored vectors: the drift job hashes the files as git stores them, so
+# never convert their line endings on checkout (core.autocrlf=true would change the hash).
+tests/data/wycheproof/** -text
+tests/data/wycheproof_extra/** -text
+tests/data/wycheproof_mldsa/** -text
+tests/data/wycheproof_mlkem/** -text

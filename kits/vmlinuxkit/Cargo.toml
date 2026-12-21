@@ -1,0 +1,31 @@
+[package]
+name = "vmlinuxkit"
+version = "0.2.2"
+edition = "2024"
+rust-version = "1.85"
+description = "Read-only, sans-I/O reader for Linux kernel images: vmlinux, x86 bzImage and its compressed payload, arm64 Image, zImage, uImage and FIT, EFI stub images and unified kernel images"
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/b1tninja-labs/vmlinuxkit"
+keywords = ["linux", "kernel", "bzimage", "vmlinux", "parser"]
+categories = ["parser-implementations", "no-std"]
+# An allow-list, so nothing new ships by accident. Not shipped: agent instructions and the unverified fact files.
+include = [
+    "src/**", "tests/**", "README.md", "CHANGELOG.md", "LICENSE", "PLAN.md", "ROADMAP.md",
+    "docs/layout.md", "docs/msrv.md", "docs/sources.md", "docs/publishing.md",
+    "clippy.toml", "rustfmt.toml", "rust-toolchain.toml",
+]
+
+[features]
+default = ["alloc"]
+# The one part that allocates: rebuilding an ELF file (`rebuild`). Without it the crate needs no allocator.
+alloc = []
+
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

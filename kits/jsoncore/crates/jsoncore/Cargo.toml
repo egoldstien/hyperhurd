@@ -1,0 +1,12 @@
+[package]
+name = "jsoncore"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Strict, bounded, dependency-free RFC 8259 JSON codec"
+readme = "../../README.md"
+publish = false # remove once the name is confirmed free: python names.py --crates jsoncore
+
+[lints]
+workspace = true

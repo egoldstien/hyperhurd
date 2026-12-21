@@ -1,0 +1,52 @@
+name: nightly
+# Scheduled, never on push or pull request. The key-usage-limit walks of tests/audit_record.rs and the soak test of
+# tests/audit_tls13.rs also run in every default `cargo test`, starting a few thousand records short of the limit
+# (`fast_forward_sequence`). This job runs them again from sequence number zero, 2^24.5 records per walk, which is
+# what shows that the fast-forward hook skipped nothing that matters (docs/notes/audit-record.md, docs/notes/audit-tls13.md).
+# A test failure fails the job.
+on:
+  schedule:
+    # every night, 03:41 UTC; also by hand (workflow_dispatch)
+    - cron: "41 3 * * *"
+  workflow_dispatch:
+# Read-only token, no secrets, nothing uploaded or sent anywhere: results stay in the job log.
+permissions:
+  contents: read
+env:
+  CARGO_TERM_COLOR: always
+# Sibling layout (docs/notes/workspace.md, "CI"): the same four-repository checkout as ci.yml, because cargo loads every
+# member's path dependencies. The siblings are public repositories, so checkout needs no token and no secret.
+# tests/smoke.rs reads every workflow.
+defaults:
+  run:
+    working-directory: tlskit
+jobs:
+  full-walks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tlskit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/berkit
+          path: berkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/pemkit
+          path: pemkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/x509kit
+          path: x509kit
+      - name: toolchain (stable)
+        run: rustup toolchain install stable --profile minimal --no-self-update && rustup default stable
+      - name: the record layer's usage-limit walks from sequence number zero (TLSKIT_AUDIT_SLOW)
+        run: cargo test --release --test audit_record full_walk -- --nocapture
+        env:
+          TLSKIT_AUDIT_SLOW: "1"
+      - name: the soak test, 23.7 million records each way (TLSKIT_SOAK)
+        run: cargo test --release --test audit_tls13 soak -- --nocapture
+        env:
+          TLSKIT_SOAK: "1"

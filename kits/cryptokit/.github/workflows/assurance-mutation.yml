@@ -1,0 +1,77 @@
+name: assurance-mutation
+
+# Scheduled, never on push or pull request: a mutation run re-runs the whole test suite once per mutant.
+# Report only: surviving mutants are listed in the job summary and do not fail the job; a tool or baseline
+# error does. See docs/notes/assurance.md.
+
+on:
+  schedule:
+    # weekly, Sundays 03:41 UTC; also by hand (workflow_dispatch)
+    - cron: "41 3 * * 0"
+  workflow_dispatch:
+
+# Read-only token, no secrets, nothing uploaded or sent anywhere: results stay in the job log and summary.
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  mutants:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        # Every source file, cut into equal shards, so a new module needs no edit here. The job's `/24` is the
+        # length of this list.
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - name: install cargo-mutants
+        run: cargo install --locked cargo-mutants --version 27.1.0
+      - name: mutate shard ${{ matrix.shard }} of 24
+        shell: bash
+        run: |
+          set +e
+          # --timeout is the per-mutant limit in seconds; the unmutated baseline run is not mutated.
+          # Features come from .cargo/mutants.toml.
+          cargo mutants --shard "${{ matrix.shard }}/24" --timeout 300 --no-shuffle -j 2
+          status=$?
+          echo "cargo-mutants exit status: $status"
+          # 0 all caught, 2 some mutants missed, 3 some mutants timed out: results, not failures.
+          # 1 usage error, 4 the unmutated baseline failed, anything else: the tool or the tree is broken.
+          case "$status" in
+            0|2|3) exit 0 ;;
+            *) exit "$status" ;;
+          esac
+      - name: summarise survivors
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "### mutants: shard ${{ matrix.shard }} of 24"
+            for f in caught missed timeout unviable; do
+              n=0
+              [ -f "mutants.out/$f.txt" ] && n=$(wc -l < "mutants.out/$f.txt")
+              echo "- $f: $n"
+            done
+            if [ -s mutants.out/missed.txt ]; then
+              echo
+              echo "Survivors (a gap in the tests, or an equivalent mutant):"
+              echo
+              echo '```'
+              head -n 100 mutants.out/missed.txt
+              echo '```'
+            fi
+            if [ -s mutants.out/timeout.txt ]; then
+              echo
+              echo "Timeouts:"
+              echo
+              echo '```'
+              head -n 50 mutants.out/timeout.txt
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

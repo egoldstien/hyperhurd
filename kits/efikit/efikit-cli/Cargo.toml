@@ -1,0 +1,27 @@
+[package]
+name = "efikit-cli"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Command-line front end of efikit: read-only dumps of UEFI signature lists, Secure Boot databases, variables and boot options as JSON or a table."
+license = "Apache-2.0"
+repository = "https://github.com/b1tninja-labs/efikit"
+keywords = ["uefi", "secure-boot", "firmware", "cli"]
+categories = ["command-line-utilities", "parser-implementations"]
+readme = "README.md"
+include = ["src/**", "tests/**", "README.md", "LICENSE"]
+
+[[bin]]
+name = "efikit-cli"
+path = "src/main.rs"
+
+[dependencies]
+efikit = { path = "..", version = "0.1.0" }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

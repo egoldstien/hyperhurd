@@ -1,0 +1,1 @@
+[{"certificate":1,"must":1,"findings":[{"id":"ca-without-key-usage","requirement":"MUST","anchor":"RFC 5280 4.2.1.3 paragraph 2","description":"A certificate with cA asserted has no keyUsage extension."}],"waived":[]}]

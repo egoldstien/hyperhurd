@@ -1,0 +1,29 @@
+[package]
+name = "diskkit"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Sans-I/O disk layer: the byte-source trait, partition maps (MBR, GPT, APM) and partition slices, shared by the image and file-system readers"
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/b1tninja-labs/diskkit"
+keywords = ["gpt", "mbr", "partition", "disk", "sans-io"]
+categories = ["filesystem", "parser-implementations"]
+include = ["/src/**", "/tests/*.rs", "/tests/common/**", "/docs/**", "/README.md", "/CHANGELOG.md", "/LICENSE", "/Cargo.toml", "/ROADMAP.md", "/PLAN.md"]
+
+[features]
+default = []
+# `diskkit::file::FileSource`, positioned read-only reads on a file (Windows and Unix). The rest of the crate does no I/O.
+std = []
+
+# docs.rs builds the adapter too.
+[package.metadata.docs.rs]
+all-features = true
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

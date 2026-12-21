@@ -1,0 +1,5 @@
+subject=CN=Ed Test
+issuer=CN=Ed Test
+notBefore=Dec  4 21:55:19 2026 GMT
+notAfter=Dec  1 21:55:19 2036 GMT
+serial=08

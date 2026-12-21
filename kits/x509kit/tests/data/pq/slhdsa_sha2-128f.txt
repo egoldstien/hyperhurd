@@ -1,0 +1,24 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            7a:dc:47:3e:a6:1d:89:4c:de:a9:3d:1c:e6:f6:37:f5:94:db:22:de
+        Signature Algorithm: SLH-DSA-SHA2-128f
+        Issuer: CN=SLH-DSA oracle
+        Validity
+            Not Before: Dec  6 13:13:18 2026 GMT
+            Not After : Nov 12 13:13:18 2126 GMT
+        Subject: CN=SLH-DSA oracle
+        Subject Public Key Info:
+            Public Key Algorithm: SLH-DSA-SHA2-128f
+                SLH-DSA-SHA2-128f Public-Key:
+                pub:
+                    9f:b0:44:2a:3a:44:77:a4:18:54:9f:8b:ef:a8:15:
+                    91:6c:10:9e:6a:74:3a:75:03:5f:f7:8e:0a:98:5e:
+                    68:a9
+        X509v3 extensions:
+            X509v3 Key Usage: critical
+                Digital Signature, Certificate Sign
+            X509v3 Subject Key Identifier: 
+                E4:38:9C:20:A9:CD:F5:89:FC:99:12:CD:3B:B1:07:43:42:31:D2:A6
+    Signature Algorithm: SLH-DSA-SHA2-128f

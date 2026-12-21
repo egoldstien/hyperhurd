@@ -1,0 +1,30 @@
+[package]
+name = "tlskit-cli"
+version = "0.2.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "The tlskit command line: connect, listen, dtls, probe, inspect, cert. std only, no argument-parsing crate."
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["tls", "dtls", "cli", "handshake", "diagnostics"]
+categories = ["command-line-utilities", "network-programming", "cryptography"]
+include = ["/src/**/*", "/README.md", "/LICENSE"]
+
+# First-party path dependencies only (tests/smoke.rs enforces it): the core, the I/O drivers and the DER tools.
+[dependencies]
+tlskit = { version = "0.2.0", path = ".." }
+tlskit-io = { version = "0.2.0", path = "../tlskit-io" }
+tlskit-pki = { version = "0.2.0", path = "../tlskit-pki" }
+
+[lints]
+workspace = true
+
+[lib]
+name = "tlskit_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "tlskit"
+path = "src/main.rs"
+doc = false

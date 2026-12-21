@@ -1,0 +1,12 @@
+subject=CN=\E4\B8\AD\E6\96\87,OU=\F0\9F\98\80 x,OU=Z\C3\BCrich \C3\91and\C3\BA \C2\A1\C2\BF,O=Caf\C3\A9,C=US
+issuer=CN=\E4\B8\AD\E6\96\87,OU=\F0\9F\98\80 x,OU=Z\C3\BCrich \C3\91and\C3\BA \C2\A1\C2\BF,O=Caf\C3\A9,C=US
+notBefore=Dec  5 07:45:24 2026 GMT
+notAfter=Dec  2 07:45:24 2036 GMT
+serial=1F
+# openssl x509 -inform DER -noout -subject -nameopt multiline,utf8
+subject=
+    countryName               = US
+    organizationName          = Caf\C3\A9
+    organizationalUnitName    = Z\C3\BCrich \C3\91and\C3\BA \C2\A1\C2\BF
+    organizationalUnitName    = \F0\9F\98\80 x
+    commonName                = \E4\B8\AD\E6\96\87

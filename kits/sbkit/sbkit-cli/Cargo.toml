@@ -1,0 +1,31 @@
+[package]
+name = "sbkit-cli"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Command-line front end of sbkit: looks an image digest up in Secure Boot db and dbx dumps and compares a .sbat section with an SbatLevel payload; verifies no signature or certificate"
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/b1tninja-labs/sbkit"
+keywords = ["secure-boot", "uefi", "dbx", "sbat", "cli"]
+categories = ["command-line-utilities", "os"]
+include = ["src/**", "tests/**", "README.md"]
+
+[[bin]]
+name = "sbkit-cli"
+path = "src/main.rs"
+
+[dependencies]
+sbkit = { path = "..", version = "0.1.0" }
+# Why: reads the PE section table, the certificate table and streams the Authenticode digest ranges; no verification.
+pekit = { path = "../../pekit", version = "0.1.0" }
+# Why: the signature-list parser is efikit's job (sbkit takes parsed entries, ROADMAP.md D3). Path dependency, no registry.
+efikit = { path = "../../efikit", version = "0.1.0" }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

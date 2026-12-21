@@ -1,0 +1,7 @@
+/target
+*.log
+*.out
+.claude/
+*.img
+*.vhd
+*.vhdx

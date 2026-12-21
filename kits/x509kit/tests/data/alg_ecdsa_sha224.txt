@@ -1,0 +1,43 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            5e:92:fa:d4:9b:68:78:24:82:c6:f6:2f:fc:d6:65:c2:f7:66:e1:5b
+        Signature Algorithm: ecdsa-with-SHA224
+        Issuer: CN=ecdsa sha224
+        Validity
+            Not Before: Dec  5 01:16:31 2026 GMT
+            Not After : Nov 11 01:16:31 2126 GMT
+        Subject: CN=ecdsa sha224
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (521 bit)
+                pub:
+                    04:01:4c:3f:ab:6b:ab:87:fc:9d:7b:21:bd:9a:97:
+                    59:d7:d0:c9:42:9f:43:66:c4:97:79:56:e0:ea:64:
+                    f3:2d:bc:7c:c2:e3:10:7d:3c:f2:ae:dc:4f:9a:05:
+                    48:73:41:3a:de:90:59:bc:27:41:7b:ac:2a:7c:6e:
+                    70:93:1b:60:2d:d4:ff:01:c8:bf:f1:0b:51:ea:45:
+                    ab:6c:58:fe:ac:17:f6:07:4c:aa:a9:52:cf:8d:7f:
+                    8a:78:14:ba:0b:46:bd:7f:11:fc:47:f5:a2:0b:30:
+                    d5:d3:25:7e:d8:5a:ec:56:49:4f:bb:a6:b9:b1:d1:
+                    e6:e2:97:48:0a:07:ad:ae:5d:9a:c3:36:9a
+                ASN1 OID: secp521r1
+                NIST CURVE: P-521
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                D9:6C:D7:79:43:54:1F:3A:47:84:A2:CB:36:7C:D9:76:23:AA:0D:7E
+            X509v3 Authority Key Identifier: 
+                D9:6C:D7:79:43:54:1F:3A:47:84:A2:CB:36:7C:D9:76:23:AA:0D:7E
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+    Signature Algorithm: ecdsa-with-SHA224
+    Signature Value:
+        30:81:87:02:42:01:f8:c9:e0:56:68:4b:ea:69:f7:85:bc:f5:
+        50:06:46:4e:51:5d:3f:28:06:41:3f:21:2c:54:da:5c:05:c4:
+        20:9b:e4:d2:c7:c4:47:ac:b1:ff:b1:e9:57:14:4a:a5:40:0f:
+        aa:aa:02:bb:c2:1c:1a:2d:32:c9:0d:e0:4e:c0:43:4d:3d:02:
+        41:26:ec:a4:35:6d:b9:9e:b7:e4:8c:ca:a2:6b:fc:55:19:70:
+        81:5a:a8:d6:69:fb:11:64:50:1c:2b:ae:7d:24:ef:af:78:ec:
+        ff:63:14:f2:08:bd:fd:e5:83:37:3d:0a:46:5b:6e:a2:96:01:
+        96:a3:67:f8:28:f7:b3:16:d4:8c:38:a3

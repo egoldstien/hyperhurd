@@ -1,0 +1,39 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            22:91:b3:ff:44:86:1e:39:41:8a:d3:87:b8:5b:5e:2a:af:a4:2d:4d
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: CN=ec secp384r1
+        Validity
+            Not Before: Dec  5 01:16:08 2026 GMT
+            Not After : Nov 11 01:16:08 2126 GMT
+        Subject: CN=ec secp384r1
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (384 bit)
+                pub:
+                    04:e4:9b:9c:f5:72:c1:78:47:98:13:e9:f2:9c:9c:
+                    69:49:19:1d:1c:f5:57:b6:84:38:95:c8:29:06:68:
+                    b0:0a:13:cc:da:c9:77:84:f5:90:b1:29:8a:f1:03:
+                    ae:0d:13:f0:6b:0e:0f:d4:37:d0:99:2c:78:ea:a4:
+                    d0:b0:8a:3d:11:f0:57:22:f0:7e:9b:2e:3d:c6:86:
+                    e3:7d:fa:88:e0:d8:a6:21:e3:b0:d4:3d:8d:2f:bb:
+                    f0:2c:c6:cb:ca:30:cd
+                ASN1 OID: secp384r1
+                NIST CURVE: P-384
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                C7:90:7E:01:48:A4:A4:3F:B1:87:8E:31:D8:6B:19:E3:F0:20:A9:AA
+            X509v3 Authority Key Identifier: 
+                C7:90:7E:01:48:A4:A4:3F:B1:87:8E:31:D8:6B:19:E3:F0:20:A9:AA
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:64:02:30:6a:07:d6:30:e9:b7:2c:ab:69:3b:f7:36:cf:3e:
+        cf:27:29:8e:3d:5c:e4:91:55:1f:a9:74:b8:b3:b1:7a:ac:f1:
+        14:2d:61:73:dd:0d:8f:09:5d:79:e6:ca:43:e7:f0:69:02:30:
+        01:0c:a5:d9:82:1b:79:8a:72:a9:46:4f:74:fb:ff:a4:e8:46:
+        a4:a9:d0:4a:b4:f8:1b:26:81:05:0d:06:f8:4e:7d:76:af:8a:
+        98:5c:47:33:05:fd:38:54:44:c8:95:fa

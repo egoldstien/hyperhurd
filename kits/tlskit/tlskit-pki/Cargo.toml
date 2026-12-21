@@ -1,0 +1,25 @@
+[package]
+name = "tlskit-pki"
+version = "0.2.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "The tlskit adapter over pemkit and x509kit: private keys, certificate keys, SHA-256 pins and a display-only certificate summary. Not a validator."
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["tls", "x509", "pem", "certificate", "pinning"]
+categories = ["cryptography", "parser-implementations"]
+include = ["/src/**/*", "/README.md", "/LICENSE"]
+
+# First-party sibling path dependencies only, no crates.io dependency of any kind: `tlskit` is the core of this
+# workspace; `pemkit` (PEM and private-key containers, and the DER error types it re-exports) and `x509kit` (X.509
+# reader, key accessors, RFC 4514 escaping) are the portfolio's own repositories, sibling checkouts beside this
+# one (each of them needs `berkit` checked out beside it, but this crate does not name it); the portfolio convention,
+# see docs/notes/tlskit-pki.md and docs/notes/workspace.md. The core's `pki` feature is what holds `spki` and `pin`.
+[dependencies]
+tlskit = { version = "0.2.0", path = "..", features = ["pki"] }
+pemkit = { version = "0.1.0", path = "../../pemkit" }
+x509kit = { version = "0.1.0", path = "../../x509kit" }
+
+[lints]
+workspace = true

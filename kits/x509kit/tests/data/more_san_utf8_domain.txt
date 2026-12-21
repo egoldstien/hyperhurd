@@ -1,0 +1,32 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number: 33 (0x21)
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: CN=san test
+        Validity
+            Not Before: Dec  5 07:45:37 2026 GMT
+            Not After : Dec  2 07:45:37 2036 GMT
+        Subject: CN=san test
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit)
+                pub:
+                    04:be:46:f6:81:39:99:dc:de:b0:8c:17:ad:f1:f8:
+                    c6:c4:84:10:93:a2:4f:cc:cb:94:be:c9:a2:3c:31:
+                    82:bc:58:c0:b0:74:6f:63:14:ff:2f:d1:36:d9:e3:
+                    44:ac:dd:50:da:66:9b:1b:4f:48:f6:f1:0f:15:ec:
+                    7d:5c:ba:2d:2b
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        X509v3 extensions:
+            X509v3 Subject Alternative Name: 
+                email:jorg@bücher.example
+            X509v3 Subject Key Identifier: 
+                F5:25:49:91:D0:28:EF:06:73:E8:6E:B3:52:F4:5B:28:73:A5:13:6E
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:46:02:21:00:f2:7e:49:eb:bd:28:4c:fe:1a:26:fa:ff:c0:
+        6b:78:f8:a6:c2:c5:78:3f:10:7a:28:87:5d:e2:b5:11:b0:45:
+        23:02:21:00:dc:f3:5a:16:59:8b:ca:a4:3a:51:93:e5:89:ee:
+        c6:78:69:e1:b4:62:b6:64:4d:a8:21:b3:12:77:e5:8f:6f:7e

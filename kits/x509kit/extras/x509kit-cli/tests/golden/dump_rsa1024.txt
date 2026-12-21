@@ -1,0 +1,22 @@
+Certificate 1 of 1:
+Version: 3 (0x2)
+Serial Number: 9 (0x9)
+Signature Algorithm: sha256WithRSAEncryption (1.2.840.113549.1.1.11)
+Issuer: O=Example\, \"Q\" Inc,CN=RSA Test
+Validity
+  Not Before: 2026-12-04T21:55:19Z
+  Not After : 2036-12-01T21:55:19Z
+Subject: O=Example\, \"Q\" Inc,CN=RSA Test
+Subject Public Key Info:
+  Public Key Algorithm: rsaEncryption (1.2.840.113549.1.1.1)
+  RSA public key: 1024 bits
+  Exponent: 65537 (0x10001)
+Extensions (3):
+  Subject Key Identifier (2.5.29.14):
+    81:9C:FE:91:42:47:03:6B:2C:D0:D2:91:A1:EC:5D:A8:31:F6:AB:F3
+  Authority Key Identifier (2.5.29.35):
+    Key identifier: 81:9C:FE:91:42:47:03:6B:2C:D0:D2:91:A1:EC:5D:A8:31:F6:AB:F3
+  Basic Constraints (2.5.29.19) critical:
+    CA: TRUE
+Signature Algorithm: sha256WithRSAEncryption (1.2.840.113549.1.1.11)
+Signature Value: 1024 bits, A2:E6:19:6A:BF:C3:11:0F:56:A1:87:7B:84:F0:C0:8A:...

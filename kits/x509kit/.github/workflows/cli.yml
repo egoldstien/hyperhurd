@@ -1,0 +1,58 @@
+name: cli
+# The x509kit command line (extras/x509kit-cli): a detached package with its own [workspace], so the core crate's
+# builds never resolve pemkit. It depends on x509kit (`../..`) and on pemkit and berkit by relative path, so each job
+# checks the repositories out side by side: this one into `x509kit/`, the others into `pemkit/` and `berkit/` (all
+# public, no token). The core crate's workflow is `ci.yml`, unchanged.
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: x509kit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/berkit
+          path: berkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/pemkit
+          path: pemkit
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --check
+        working-directory: x509kit/extras/x509kit-cli
+      - run: cargo clippy --all-targets -- -D warnings
+        working-directory: x509kit/extras/x509kit-cli
+      - run: cargo test
+        working-directory: x509kit/extras/x509kit-cli
+      - run: cargo doc --no-deps
+        working-directory: x509kit/extras/x509kit-cli
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - run: cargo build
+        working-directory: x509kit/extras/x509kit-cli
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: x509kit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/berkit
+          path: berkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/pemkit
+          path: pemkit
+      - uses: dtolnay/rust-toolchain@1.85
+      - run: cargo +1.85 build
+        working-directory: x509kit/extras/x509kit-cli

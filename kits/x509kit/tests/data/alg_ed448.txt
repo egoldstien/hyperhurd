@@ -1,0 +1,35 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            47:76:a5:67:1f:79:2a:e4:eb:98:65:48:4c:89:2a:8f:56:59:1d:5a
+        Signature Algorithm: ED448
+        Issuer: CN=ed448
+        Validity
+            Not Before: Dec  5 01:16:27 2026 GMT
+            Not After : Nov 11 01:16:27 2126 GMT
+        Subject: CN=ed448
+        Subject Public Key Info:
+            Public Key Algorithm: ED448
+                ED448 Public-Key:
+                pub:
+                    c3:e9:95:e1:71:79:c6:c9:e8:ce:be:bd:8b:e7:63:
+                    fb:12:d8:4b:0f:ed:b6:52:fe:9f:f1:27:8b:b3:de:
+                    2f:e8:74:60:d2:85:e3:e6:d4:d3:77:51:d7:40:32:
+                    e2:be:d5:0e:2f:49:52:b3:35:ef:92:80
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                0A:C3:32:A9:77:B7:CB:E8:27:95:1F:C7:C8:37:94:3F:69:4A:5A:ED
+            X509v3 Authority Key Identifier: 
+                0A:C3:32:A9:77:B7:CB:E8:27:95:1F:C7:C8:37:94:3F:69:4A:5A:ED
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+    Signature Algorithm: ED448
+    Signature Value:
+        b7:d2:c6:02:c7:d3:11:6a:37:92:31:27:8f:34:cf:3e:3c:30:
+        30:6d:bb:96:3a:18:c3:e1:90:67:bc:b3:05:7d:49:51:0c:b9:
+        c4:d9:07:40:f2:87:fc:97:90:e0:5c:43:0f:d2:be:aa:2f:f8:
+        d0:bf:00:6f:98:87:00:d1:50:1e:e8:62:f4:8a:8a:80:67:da:
+        20:44:2e:48:ea:9a:09:9e:08:7b:26:67:ce:ab:18:1c:f8:0a:
+        f5:00:bf:7e:75:53:76:9d:24:07:e5:43:d3:09:35:e8:e4:09:
+        5c:8a:95:c9:28:00

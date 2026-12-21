@@ -1,0 +1,36 @@
+//! Vectors from RFC 8448 (example TLS 1.3 handshake traces), section 3 (cases 0 and 4 are its two
+//! 1-RTT traces; section 3 and section 7) and section 6 (case 3, the client RSA CertificateVerify).
+//! Extracted programmatically from the RFC text served by primarysource; each was re-verified with
+//! an independent implementation before being committed. `*_CERT_*` are the PKCS#1 v1.5 SHA-256
+//! signature over the certificate TBS and the digest of that TBS.
+#![allow(clippy::doc_markdown)]
+#![allow(dead_code)]
+#![allow(missing_docs)] // test data
+
+pub const RFC8448_0_N: &str = "b4bb498f8279303d980836399b36c6988c0c68de55e1bdb826d3901a2461eafd2de49a91d015abbc9a95137ace6c1af19eaa6af98c7ced43120998e187a80ee0ccb0524b1b018c3e0b63264d449a6d38e22a5fda430846748030530ef0461c8ca9d9efbfae8ea6d1d03e2bd193eff0ab9a8002c47428a6d35a8d88d79f7f1e3f";
+pub const RFC8448_0_E: u32 = 65537;
+pub const RFC8448_0_SIG: &str = "5a747c5d88fa9bd2e55ab085a61015b7211f824cd484145ab3ff52f1fda8477b0b7abc90db78e2d33a5c141a078653fa6bef780c5ea248eeaaa785c4f394cab6d30bbe8d4859ee511f602957b15411ac027671459e46445c9ea58c181e818e95b8c3fb0bf3278409d3be152a3da5043e063dda65cdf5aea20d53dfacd42f74f3";
+pub const RFC8448_0_TRANSCRIPT_HASH: &str =
+    "764d6632b3c35c3f3205e3499ac3edbaabb88295fba751461d3678e2e5ea0687";
+pub const RFC8448_0_ROLE: &str = "server";
+pub const RFC8448_3_N: &str = "c38175e004a68d093f823b9c379d201fbc0bb7a1c791905e3fbf76847e44e751ebbcd360bd945c81e5222bcc8846d3a8a0f93e9bf5bebabd92edf1de1ff19021703e7ab6c0901513f97e39b111f09c9348971c7b211984a754cd45fe095af0ea4236829bccf7a7fe9b2888e78ab477690a5b9e1ccbe91c6a4a0f97a7e0284201";
+pub const RFC8448_3_E: u32 = 65537;
+pub const RFC8448_3_SIG: &str = "186b2223b503a759c35dba0e9721b4b579138d5f0f5e6ec7feaaf27f3ad7f386c2c7bd7cb2be52fbf5ed8393f406ee79369692ec7ac695651d858219e672a8eb7b2a677b640b46ab630edc5f3f2f8272b9c0d906f81f84ddc5b8c7bcf955c78a3cf99e5016f73e04eb7dfcb28833f13e8f75ec2ff3581e2f098ad4157fd6d6ad";
+pub const RFC8448_3_TRANSCRIPT_HASH: &str =
+    "44026ef3331bc864da1c08ee32e196d93cc2c5d487e47e957d980e7c3d801b9a";
+pub const RFC8448_3_ROLE: &str = "client";
+pub const RFC8448_4_N: &str = "b4bb498f8279303d980836399b36c6988c0c68de55e1bdb826d3901a2461eafd2de49a91d015abbc9a95137ace6c1af19eaa6af98c7ced43120998e187a80ee0ccb0524b1b018c3e0b63264d449a6d38e22a5fda430846748030530ef0461c8ca9d9efbfae8ea6d1d03e2bd193eff0ab9a8002c47428a6d35a8d88d79f7f1e3f";
+pub const RFC8448_4_E: u32 = 65537;
+pub const RFC8448_4_SIG: &str = "a2301a68dd1ceee6938fe9d40c46b9201b34d59952a37e06523a39cf8ba6c9c8b68ae94492af780516ed7b73c82812e99dd3fabea45e09d9c6848721c2808c61501b0c75e7fcaba5f78bef68a2c2b69b19558b3e40387eea93d25c7781c1cc00e9f519f7e2e4adb73e76d66089000a2dc866c2ed30bba50a0d457f19dc6eb9f3";
+pub const RFC8448_4_TRANSCRIPT_HASH: &str =
+    "f6f6f65e8dadcbfc7dfd3a7841469b0f9889ba468c9ff9da0ae5ca4dea8b50e4";
+pub const RFC8448_4_ROLE: &str = "server";
+pub const RFC8448_0_CERT_TBS_SHA256: &str =
+    "2f62096b864280a020e007c7824518712a14a9684febb88420800332351349f7";
+pub const RFC8448_0_CERT_SIG: &str = "85aad2a0e5b9276b908c65f73a7267170618a54c5f8a7b337d2df7a594365417f2eae8f8a58c8f8172f9319cf36b7fd6c55b80f21a03015156726096fd335e5e67f2dbf102702e608ccae6bec1fc63a42a99be5c3eb7107c3c54e9b9eb2bd5203b1c3b84e0a8b2f759409ba3eac9d91d402dcc0cc8f8961229ac9187b42b4de1";
+pub const RFC8448_3_CERT_TBS_SHA256: &str =
+    "d8fe3c45726320c5dc470ff0a5390663c28cb27fa9acf504195630bdccb2fdaa";
+pub const RFC8448_3_CERT_SIG: &str = "1a7a5a018532b022af0767d486160cff2d167a1915d23835b54594916dc680be5d2e626076c5d52722ebcc775d7d99f980be2fc94d34acf6cc00ba90cbcfb0608aa1e7e3971ef0c07a41d47ad8345d1f81fe418a1cf41054429fd217bd777dc1cf08f05df90799c659361e0f1a8ee4ac0f7897420bdbc823da80a2f2ba23081c";
+pub const RFC8448_4_CERT_TBS_SHA256: &str =
+    "2f62096b864280a020e007c7824518712a14a9684febb88420800332351349f7";
+pub const RFC8448_4_CERT_SIG: &str = "85aad2a0e5b9276b908c65f73a7267170618a54c5f8a7b337d2df7a594365417f2eae8f8a58c8f8172f9319cf36b7fd6c55b80f21a03015156726096fd335e5e67f2dbf102702e608ccae6bec1fc63a42a99be5c3eb7107c3c54e9b9eb2bd5203b1c3b84e0a8b2f759409ba3eac9d91d402dcc0cc8f8961229ac9187b42b4de1";

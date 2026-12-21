@@ -1,0 +1,49 @@
+Certificate Revocation List 1 of 1:
+Version: 2 (0x1)
+Signature Algorithm: ecdsa-with-SHA256 (1.2.840.10045.4.3.2)
+Issuer: CN=CRL Oracle Root,O=Oracle CA,C=US
+This Update: 2026-12-02T00:00:00Z
+Next Update: 2026-12-03T00:00:00Z
+Extensions (4):
+  Authority Key Identifier (2.5.29.35):
+    Key identifier: 47:90:C0:30:9A:04:15:95:29:7F:52:D0:1B:DE:12:A0:F1:63:11:2D
+  Issuing Distribution Point (2.5.29.28) critical:
+    Full name:
+      URI:http://crl.example.com/user.crl
+    Only user certificates
+    Only some reasons: keyCompromise, cACompromise
+  Delta CRL Indicator (2.5.29.27) critical:
+    Base CRL number 5 (0x5)
+  CRL Number (2.5.29.20):
+    2 (0x2)
+Revoked certificates: 9
+  Serial Number: 0 (0x0)
+    Revocation Date: 2024-11-27T15:57:03Z
+    Reason: unspecified
+  Serial Number: 10 (0xa)
+    Revocation Date: 2024-11-19T15:57:03Z
+    Reason: keyCompromise
+    Invalidity Date: 2024-11-01T00:00:00Z
+  Serial Number: 11 (0xb)
+    Revocation Date: 2024-11-20T15:57:03Z
+    Reason: cACompromise
+    Invalidity Date: 2024-11-02T00:00:00Z
+  Serial Number: 12 (0xc)
+    Revocation Date: 2024-11-21T15:57:03Z
+    Reason: affiliationChanged
+  Serial Number: 13 (0xd)
+    Revocation Date: 2024-11-22T15:57:03Z
+    Reason: certificateHold
+  Serial Number: 14 (0xe)
+    Revocation Date: 2024-11-23T15:57:03Z
+  Serial Number: 127 (0x7f)
+    Revocation Date: 2024-11-24T15:57:03Z
+    Reason: removeFromCRL
+  Serial Number: 256 (0x100)
+    Revocation Date: 2024-11-26T15:57:03Z
+    Reason: cessationOfOperation
+  Serial Number: 00:FF:00:11:22:33:44:55:66:77:88:99
+    Revocation Date: 2024-11-25T15:57:03Z
+    Reason: superseded
+Signature Algorithm: ecdsa-with-SHA256 (1.2.840.10045.4.3.2)
+Signature Value: 568 bits, 30:45:02:20:10:32:2A:2D:5B:32:C4:CD:2F:80:7F:C9:...

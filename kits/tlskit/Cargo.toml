@@ -1,0 +1,38 @@
+[package]
+name = "tlskit"
+version = "0.2.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "A native, sans-I/O TLS and DTLS library: record layer and handshake engines with no I/O in the core, no third-party dependency."
+license.workspace = true
+readme = "README.md"
+repository.workspace = true
+keywords = ["tls", "dtls", "no-std", "sans-io", "cryptography"]
+categories = ["cryptography", "network-programming", "no-std"]
+# Only what a user of the crate needs: the source, the readme, the licence, and docs/usage.md (src/lib.rs includes it
+# for the doctests under cfg(doctest)). No tests, test data, notes or workflows; see docs/notes/packaging.md.
+include = ["/src/**/*", "/docs/usage.md", "/README.md", "/CHANGELOG.md", "/LICENSE"]
+
+[lints]
+workspace = true
+
+# Off by default. `pki` adds the modules `spki` (a certificate's public key, SHA-256 pins) and `pin` (an Authenticator
+# that pins it) and, for them, the X.509 reader. Path validation, private keys and I/O stay out of the core.
+[features]
+default = []
+pki = ["dep:x509kit"]
+
+# The primitives: the one dependency of the core without features, first-party, from crates.io (docs/notes/workspace.md
+# says how to build against a local checkout). `x509kit` is first-party too, optional, reached only through `pki`, from
+# the sibling checkout (by `version` once packaged).
+[dependencies]
+cryptokit = { version = "0.1.0", features = ["full"] }
+x509kit = { version = "0.1.0", path = "../x509kit", optional = true }
+
+# The first-party members. `tlskit` (this package) is the core: no_std + alloc, depending on cryptokit (and, with `pki`, x509kit). The others
+# may depend on each other and on the core by `path` only; tests/smoke.rs enforces that. See docs/notes/workspace.md.
+
+
+# Shared by every member through `[lints] workspace = true`. The one exception is tlskit-io, which lists the same
+# tables itself with `unsafe_code = "deny"` (a `forbid` cannot be lifted for its single `os` module).
+

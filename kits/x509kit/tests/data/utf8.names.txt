@@ -1,0 +1,5 @@
+subject=CN=Zo\C3\AB \<x\>\; Co
+issuer=CN=Zo\C3\AB \<x\>\; Co
+notBefore=Dec  4 21:55:28 2026 GMT
+notAfter=Dec  1 21:55:28 2036 GMT
+serial=0B

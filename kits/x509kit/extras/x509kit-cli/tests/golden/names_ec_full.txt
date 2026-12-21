@@ -1,0 +1,12 @@
+Certificate 1 of 1:
+Subject: CN=Full Test,OU=Unit,O=Example Org,C=US
+Issuer: CN=Full Test,OU=Unit,O=Example Org,C=US
+Subject Alternative Names:
+  DNS:example.com
+  email:a@example.com
+  IP:192.0.2.1
+  IP:2001:db8:0:0:0:0:0:1
+  URI:https://example.com/x
+  DirName:O=Dir Org,CN=Dir Name
+  RID:1.2.3.5
+  othername:1.2.3.6 (7 octets)

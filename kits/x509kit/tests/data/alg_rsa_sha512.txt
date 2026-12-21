@@ -1,0 +1,58 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            96:b7:27:ae:18:17:4b:4e:d6:79:d2:41:ff:e5:f7:f0:ed:9f:62
+        Signature Algorithm: sha512WithRSAEncryption
+        Issuer: CN=rsa sha512
+        Validity
+            Not Before: Dec  5 01:16:29 2026 GMT
+            Not After : Nov 11 01:16:29 2126 GMT
+        Subject: CN=rsa sha512
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:98:9d:77:bd:24:df:f1:c0:f8:3f:38:af:32:fb:
+                    03:b8:6d:7f:02:7d:95:f5:86:cc:ce:be:ca:6e:7a:
+                    d5:fc:52:67:a1:63:70:07:c3:3e:e1:bd:25:63:11:
+                    5f:ff:24:55:2f:72:ba:4d:ec:96:42:2d:44:ed:ca:
+                    89:42:c7:91:0f:6a:6f:92:e4:1a:ba:f1:ee:9d:9d:
+                    5d:fa:83:de:33:1a:2e:76:cf:c4:69:81:f8:e4:3a:
+                    f3:04:5f:42:87:31:b2:76:b9:36:83:e4:07:20:63:
+                    2b:48:93:1d:c4:38:d3:7b:bd:a9:73:ec:2a:7f:ed:
+                    28:4b:c3:de:4f:46:2d:47:bc:64:d0:d0:5d:b0:70:
+                    d5:99:57:3f:50:ed:fa:4d:4e:04:3c:48:f8:4f:43:
+                    fa:96:da:78:ad:9b:db:d3:60:1c:85:9d:f7:3c:43:
+                    1d:93:23:24:93:53:3f:6d:de:f7:41:ee:bf:2a:29:
+                    26:66:21:05:4e:2a:17:19:05:b3:8a:60:3b:6e:b6:
+                    3e:3f:d9:29:0e:8d:b1:68:4a:7d:dd:c0:a4:0e:74:
+                    6c:84:c1:e0:c5:30:6d:cf:2e:57:c0:de:b8:a3:ee:
+                    0d:95:44:37:31:3d:df:e0:82:a1:ca:15:b3:eb:fb:
+                    78:af:3e:c8:87:70:f2:8a:24:f3:6e:3d:0b:a7:fd:
+                    e5:e1
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                B6:A2:26:B0:E9:B0:91:A9:63:86:F7:94:A7:77:90:81:FF:5D:BA:24
+            X509v3 Authority Key Identifier: 
+                B6:A2:26:B0:E9:B0:91:A9:63:86:F7:94:A7:77:90:81:FF:5D:BA:24
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+    Signature Algorithm: sha512WithRSAEncryption
+    Signature Value:
+        1d:49:00:61:16:cf:8b:e9:a9:39:44:cf:fa:89:65:55:c8:fb:
+        f3:e3:13:6a:30:0a:3a:02:bb:35:37:18:b2:fc:be:ea:5a:4e:
+        50:94:a0:04:85:f0:c6:14:2b:81:2c:82:47:22:65:e7:91:c9:
+        92:26:9e:12:06:a5:6d:25:0e:ea:62:d5:1e:17:cb:a9:db:32:
+        6e:9b:5a:6c:ad:6c:6d:b4:6d:74:c7:7e:b9:02:e2:1e:4e:7f:
+        7c:27:d9:cd:24:07:ce:2b:eb:41:35:b6:11:11:73:a1:21:c8:
+        2f:26:a3:a6:70:6d:30:03:6c:df:8d:c1:48:4c:02:b0:b0:7c:
+        c4:f9:e0:80:99:16:73:f2:e4:15:3c:d6:2b:0b:93:6d:e2:1a:
+        69:8a:db:54:9f:49:e8:41:0d:ed:ca:67:97:21:fa:76:3b:7b:
+        f5:26:b3:11:16:0a:a0:df:4f:12:9d:74:9d:80:0d:5b:d1:ca:
+        71:44:77:f4:6b:33:d8:71:6e:4c:62:7f:0a:50:fc:12:71:da:
+        86:a3:56:fa:1b:d8:65:ba:e4:43:c6:f7:70:8c:4d:fb:c5:fa:
+        73:53:61:5f:4b:16:8c:a6:50:34:9c:e4:02:f6:71:d4:d3:15:
+        16:7e:d6:97:6b:99:b1:2c:2c:68:d2:4d:cb:64:7a:54:b5:41:
+        86:8e:4a:05

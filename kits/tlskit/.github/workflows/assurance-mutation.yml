@@ -1,0 +1,92 @@
+name: assurance-mutation
+# Scheduled, never on push or pull request: a mutation run re-runs the whole test suite once per mutant.
+# Report only: surviving mutants are listed in the job summary and do not fail the job; a tool or baseline
+# error does. See docs/notes/assurance.md (owner approval for cargo-mutants is recorded there).
+on:
+  schedule:
+    # weekly, Sundays 03:17 UTC; also by hand (workflow_dispatch)
+    - cron: "17 3 * * 0"
+  workflow_dispatch:
+# Read-only token, no secrets, nothing uploaded or sent anywhere: results stay in the job log and summary.
+permissions:
+  contents: read
+env:
+  CARGO_TERM_COLOR: always
+# Sibling layout (docs/notes/workspace.md, "CI"): `tlskit-pki` depends on the private first-party repositories berkit, pemkit and
+# x509kit by relative path, and cargo loads every member's path dependencies even for `-p tlskit`, so EVERY job that runs cargo
+# checks the four repositories out side by side (actions/checkout refuses a `path` outside $GITHUB_WORKSPACE): this repository into
+# $GITHUB_WORKSPACE/tlskit, the siblings into /berkit, /pemkit and /x509kit, and `defaults.run.working-directory` is tlskit. The
+# siblings are public repositories, so checkout needs no token and no secret. tests/smoke.rs reads every workflow.
+defaults:
+  run:
+    working-directory: tlskit
+jobs:
+  mutants:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        # The primitives are mutated where they live, in cryptokit; what is left of these two is TLS's.
+        module: [cbc, hkdf]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tlskit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/berkit
+          path: berkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/pemkit
+          path: pemkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/x509kit
+          path: x509kit
+      - uses: dtolnay/rust-toolchain@stable
+      - name: install cargo-mutants
+        run: cargo install --locked cargo-mutants --version 27.1.0
+      - name: mutate src/${{ matrix.module }}.rs
+        shell: bash
+        run: |
+          set +e
+          # --timeout is the per-mutant limit in seconds; the unmutated baseline run is not mutated.
+          cargo mutants --file "src/${{ matrix.module }}.rs" --timeout 300 --no-shuffle -j 2
+          status=$?
+          echo "cargo-mutants exit status: $status"
+          # 0 all caught, 2 some mutants missed, 3 some mutants timed out: results, not failures.
+          # 1 usage error, 4 the unmutated baseline failed, anything else: the tool or the tree is broken.
+          case "$status" in
+            0|2|3) exit 0 ;;
+            *) exit "$status" ;;
+          esac
+      - name: summarise survivors
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "### mutants: src/${{ matrix.module }}.rs"
+            for f in caught missed timeout unviable; do
+              n=0
+              [ -f "mutants.out/$f.txt" ] && n=$(wc -l < "mutants.out/$f.txt")
+              echo "- $f: $n"
+            done
+            if [ -s mutants.out/missed.txt ]; then
+              echo
+              echo "Survivors (a gap in the tests, or an equivalent mutant; see docs/notes/assurance.md):"
+              echo
+              echo '```'
+              head -n 100 mutants.out/missed.txt
+              echo '```'
+            fi
+            if [ -s mutants.out/timeout.txt ]; then
+              echo
+              echo "Timeouts:"
+              echo
+              echo '```'
+              head -n 50 mutants.out/timeout.txt
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

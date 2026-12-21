@@ -1,0 +1,99 @@
+# path_map.tsv: which integration tests belong to which source file (checked by tests/path_map_sync.rs).
+# Columns, tab separated: PATH, TESTS. TESTS is a comma separated list of tests/<name>.rs files, or `-` for none.
+# A `pub mod` row is EXACTLY the tests that name `tlskit::<module>` (directly, or in a `use tlskit::{...}` list, in the
+# test file or in the support directories it declares with `mod`); the root re-exports Alert, Error and Result count
+# as `error`. A private module row is `=` and the public modules whose source uses it (their tests apply). The row `*` holds the tests
+# that name no module (they read the tree, or are generic). Every src/*.rs and every tests/*.rs appears.
+# Workspace members: PATH is `<member>/src/x.rs`, a test is `<member>:name` (cargo test -p <member> --test name), and the
+# member's own `<member>/*` row holds the tests that name no module. A change inside a member runs that member and the
+# members that depend on it by `path`, never the core's tests (ci.yml, `members` output).
+# A change to PATH should re-run its TESTS and the TESTS of every module that uses PATH (docs/notes/ci-affected.md).
+src/auth.rs	apigaps,audit_dtls,audit_hash,audit_record,audit_rsa,audit_tls12,audit_tls13,auth,bignum,client_auth,cnsa2,compliance_dtls12,compliance_rfc5246,compliance_rfc9846,constant_time,dtls,dtls13,dtls13_rest,dtls_frag,dtls_server,exporter,facade_options,facade_resume,fuzz_sweep,groups,hash,hkdf,hmac,legacy_tls,legacy_tls_facade,loopback,md5,mldsa,noleak,pk_speed,pki,prf,psk_early,rdp_needs,record,record_version,resume,review12,review13,review_dtls,review_wave3,rfc9973,robustness,robustness_servers,rsa,send,server_hardening12,server_hardening13,sigverify,smallfixes,tls12,tls12_cbc,tls12_resume,tls12_server,tls13,tls13_mldsa,tls13_mlkem,tls13_server,tls_facade,traces,wipe,wycheproof,wycheproof_extra
+src/base64.rs	=pin,spki
+src/cbc.rs	aes,audit_aead,audit_record,constant_time,hash_speed,legacy_tls,record,review_dtls,robustness
+src/cnsa2.rs	cnsa2
+src/dtls.rs	apigaps,audit_dtls,client_auth,compliance_dtls12,dtls,dtls13_rest,dtls_server,noleak,rdp_needs,review_dtls,send,smallfixes
+src/dtls13.rs	dtls13,dtls13_rest,noleak
+src/dtls13_client.rs	cnsa2,dtls13,dtls13_rest,noleak,rfc9973,tls13_mldsa
+src/dtls13_flight.rs	=dtls13_client,dtls13_server
+src/dtls13_handshake.rs	=dtls13_client,dtls13_server
+src/dtls13_keys.rs	=dtls13
+src/dtls13_server.rs	cnsa2,dtls13,dtls13_rest,noleak,rfc9973,tls13_mldsa
+src/dtls_assoc.rs	compliance_dtls12,noleak
+src/dtls_cookie.rs	apigaps,audit_dtls,compliance_dtls12,dtls,dtls_cookie,dtls_server,fuzz_sweep,noleak,rdp_needs,review_dtls,robustness,send,smallfixes
+src/dtls_frag.rs	apigaps,audit_dtls,compliance_dtls12,compliance_rfc5246,dtls,dtls_frag,dtls_server,fuzz_sweep,noleak,rdp_needs,review_dtls,robustness,smallfixes
+src/dtls_server.rs	apigaps,client_auth,compliance_dtls12,dtls,dtls13_rest,dtls_server,noleak,send,smallfixes
+src/dtls_timer.rs	audit_dtls,dtls_server,dtls_timer,rdp_needs
+src/error.rs	apigaps,audit_aead,audit_dtls,audit_hash,audit_record,audit_tls12,audit_tls13,auth,client_auth,cnsa2,compliance_dtls12,compliance_rfc5246,compliance_rfc9846,dtls,dtls13,dtls13_rest,dtls_cookie,dtls_frag,dtls_server,error,exporter,facade_options,facade_resume,fuzz_sweep,groups,hkdf,legacy_tls,legacy_tls_facade,loopback,mldsa,mlkem,noleak,pki,psk_early,rdp_needs,record,record_version,resume,review12,review13,review_dtls,review_wave3,rfc9973,robustness,robustness_servers,send,server_hardening12,server_hardening13,sigverify,smallfixes,tls12,tls12_cbc,tls12_resume,tls12_server,tls13,tls13_mldsa,tls13_mlkem,tls13_server,tls_facade,traces,wire
+src/exporter.rs	audit_tls13,exporter,facade_resume,legacy_tls_facade,noleak,robustness
+src/hkdf.rs	apigaps,audit_dtls,audit_hash,audit_record,audit_rsa,audit_tls12,audit_tls13,auth,bignum,client_auth,cnsa2,compliance_dtls12,compliance_rfc5246,constant_time,dtls,dtls13,dtls13_rest,dtls_frag,dtls_server,exporter,facade_options,facade_resume,fuzz_sweep,groups,hash,hkdf,hmac,legacy_tls,legacy_tls_facade,loopback,md5,noleak,pk_speed,prf,psk_early,rdp_needs,record,record_version,resume,review_dtls,review_wave3,rfc9973,robustness,robustness_servers,rsa,send,server_hardening12,sigverify,smallfixes,tls12,tls12_cbc,tls12_resume,tls12_server,tls13,tls13_mldsa,tls13_mlkem,tls13_server,tls_facade,traces,wipe,wycheproof,wycheproof_extra
+src/pin.rs	pki
+src/prf.rs	audit_hash,prf,robustness
+src/record.rs	apigaps,audit_dtls,audit_hash,audit_record,audit_rsa,audit_tls12,audit_tls13,auth,bignum,client_auth,cnsa2,compliance_dtls12,compliance_rfc5246,compliance_rfc9846,constant_time,dtls,dtls13,dtls13_rest,dtls_frag,dtls_server,exporter,facade_options,facade_resume,fuzz_sweep,groups,hash,hkdf,hmac,legacy_tls,legacy_tls_facade,loopback,md5,noleak,pk_speed,prf,psk_early,rdp_needs,record,record_version,resume,review13,review_dtls,review_wave3,rfc9973,robustness,robustness_servers,rsa,send,server_hardening12,server_hardening13,sigverify,smallfixes,tls12,tls12_cbc,tls12_resume,tls12_server,tls13,tls13_mldsa,tls13_mlkem,tls13_server,tls_facade,traces,wipe,wycheproof,wycheproof_extra
+src/dtls13_assoc.rs	dtls13,noleak
+src/dtls13_auth.rs	=dtls13_client,dtls13_server
+src/dtls13_psk.rs	cnsa2,dtls13_rest,noleak,rfc9973
+src/dtls_dual.rs	compliance_dtls12,dtls13_rest,noleak
+src/record_dtls.rs	=record
+src/record_tls10.rs	=tls10,tls10_server
+src/record_tls12.rs	=record
+src/record_tls13.rs	=record
+src/resume.rs	apigaps,audit_dtls,audit_hash,audit_record,audit_rsa,audit_tls12,audit_tls13,auth,bignum,client_auth,cnsa2,compliance_dtls12,compliance_rfc5246,compliance_rfc9846,constant_time,dtls,dtls13,dtls13_rest,dtls_frag,dtls_server,exporter,facade_options,facade_resume,fuzz_sweep,groups,hash,hkdf,hmac,legacy_tls,legacy_tls_facade,loopback,md5,noleak,pk_speed,prf,psk_early,rdp_needs,record,record_version,resume,review12,review13,review_dtls,review_wave3,rfc9973,robustness,robustness_servers,rsa,send,server_hardening12,sigverify,smallfixes,tls12,tls12_cbc,tls12_resume,tls12_server,tls13,tls13_mldsa,tls13_mlkem,tls13_server,tls_facade,traces,wipe,wycheproof,wycheproof_extra
+src/signer.rs	apigaps,audit_tls13,client_auth,cnsa2,compliance_dtls12,compliance_rfc5246,compliance_rfc9846,dtls13,dtls13_rest,facade_options,groups,legacy_tls_facade,noleak,pki,rfc9973,send,server_hardening12,smallfixes,tls13_mldsa,tls13_mlkem,tls_facade
+src/sigverify.rs	apigaps,audit_tls13,client_auth,cnsa2,compliance_rfc5246,compliance_rfc9846,facade_options,fuzz_sweep,groups,legacy_tls,legacy_tls_facade,mldsa,noleak,pki,review13,rfc9973,robustness,sigverify,tls13_mldsa
+src/spki.rs	pki
+src/tls.rs	apigaps,audit_dtls,audit_hash,audit_record,audit_rsa,audit_tls12,audit_tls13,auth,bignum,client_auth,cnsa2,compliance_dtls12,compliance_rfc5246,compliance_rfc9846,constant_time,dtls,dtls13,dtls13_rest,dtls_frag,dtls_server,exporter,facade_options,facade_resume,fuzz_sweep,groups,hash,hkdf,hmac,legacy_tls,legacy_tls_facade,lms_sign,loopback,md5,mlkem,noleak,pk_speed,pki,prf,psk_early,rdp_needs,record,record_version,resume,review_dtls,review_wave3,rfc9973,robustness,robustness_servers,rsa,send,server_hardening12,server_hardening13,sigverify,smallfixes,tls12,tls12_cbc,tls12_resume,tls12_server,tls13,tls13_mldsa,tls13_mlkem,tls13_server,tls_facade,traces,wipe,wycheproof,wycheproof_extra
+src/tls12.rs	apigaps,audit_dtls,audit_tls12,audit_tls13,auth,client_auth,compliance_dtls12,compliance_rfc5246,compliance_rfc9846,dtls,dtls13_rest,dtls_server,exporter,facade_options,facade_resume,fuzz_sweep,groups,legacy_tls,legacy_tls_facade,loopback,noleak,psk_early,rdp_needs,record_version,resume,review12,review13,review_dtls,review_wave3,robustness,robustness_servers,second_reader,send,server_hardening12,smallfixes,tls12,tls12_cbc,tls12_resume,tls12_server,tls13_mldsa,tls13_mlkem,tls_facade
+src/tls12_cbc.rs	=tls12,tls12_msg
+src/tls12_events.rs	=tls12
+src/tls12_msg.rs	apigaps,audit_dtls,audit_tls12,client_auth,compliance_dtls12,compliance_rfc5246,compliance_rfc9846,dtls,dtls13_rest,dtls_server,exporter,facade_resume,fuzz_sweep,groups,legacy_tls,loopback,noleak,rdp_needs,record_version,resume,review12,review_dtls,robustness,robustness_servers,smallfixes,tls12,tls12_cbc,tls12_resume,tls12_server,tls13_mldsa
+src/tls12_server.rs	apigaps,audit_dtls,audit_tls12,auth,client_auth,cnsa2,compliance_dtls12,compliance_rfc5246,compliance_rfc9846,dtls,dtls13_rest,dtls_server,exporter,facade_options,facade_resume,fuzz_sweep,groups,legacy_tls_facade,loopback,noleak,pki,rdp_needs,record_version,resume,review12,review_dtls,robustness,robustness_servers,send,server_hardening12,smallfixes,tls12,tls12_cbc,tls12_resume,tls12_server,tls13_mldsa,tls13_mlkem,tls_facade
+src/tls12_server_resume.rs	audit_tls12,audit_tls13,compliance_rfc5246,facade_resume,loopback,noleak,psk_early,review12,review_wave3,send
+src/tls13.rs	apigaps,audit_dtls,audit_hash,audit_record,audit_rsa,audit_tls12,audit_tls13,auth,bignum,client_auth,cnsa2,compliance_dtls12,compliance_rfc5246,compliance_rfc9846,constant_time,dtls,dtls13,dtls13_rest,dtls_frag,dtls_server,exporter,facade_options,facade_resume,fuzz_sweep,groups,hash,hkdf,hmac,legacy_tls,legacy_tls_facade,loopback,md5,mlkem,noleak,pk_speed,prf,psk_early,rdp_needs,record,record_version,resume,review13,review_dtls,review_wave3,rfc9973,robustness,robustness_servers,rsa,send,server_hardening12,server_hardening13,sigverify,smallfixes,tls12,tls12_cbc,tls12_resume,tls12_server,tls13,tls13_mldsa,tls13_mlkem,tls13_server,tls_facade,traces,wipe,wycheproof,wycheproof_extra
+src/tls10.rs	facade_options,legacy_tls,legacy_tls_facade,noleak,smallfixes
+src/tls10_msg.rs	=tls10,tls10_server
+src/tls10_server.rs	facade_options,legacy_tls,legacy_tls_facade,noleak
+src/tls13_client.rs	=tls13
+src/tls13_keys.rs	=tls13,tls13_server,tls13_server_resume
+src/tls13_kem.rs	=tls13
+src/tls13_msg.rs	=tls13,tls13_server,tls13_server_resume
+src/tls13_resume.rs	=tls13
+src/tls13_server.rs	apigaps,client_auth,cnsa2,dtls13,dtls13_rest,noleak,pki,rfc9973,send,tls13_mldsa
+src/tls13_server_resume.rs	audit_tls12,audit_tls13,client_auth,cnsa2,compliance_rfc5246,compliance_rfc9846,dtls13_rest,facade_resume,loopback,noleak,psk_early,review12,review13,review_wave3,rfc9973,send
+src/wire.rs	apigaps,audit_dtls,audit_tls12,auth,client_auth,compliance_dtls12,compliance_rfc5246,compliance_rfc9846,dtls,dtls13_rest,dtls_server,exporter,facade_resume,fuzz_sweep,groups,loopback,noleak,rdp_needs,record_version,resume,review13,review_dtls,robustness,robustness_servers,send,server_hardening12,smallfixes,tls12,tls12_cbc,tls12_resume,tls12_server,tls13_mlkem,tls_facade,wire
+src/tls12_resume.rs	=tls12
+src/lib.rs	-
+*	aead,aes_speed,audit_der,audit_ec,chacha,compliance_rfc5246,compliance_sync,ct,docs_sync,ec_ecdsa,ec_nist,ec_p521,ec_x25519,ffdhe,gcm,lms,path_map_sync,perf_diff,platform,roadmap_rows,sha3,smoke,timing,xmss,xmss_sign
+tlskit-cli/src/args.rs	tlskit-cli:audit,tlskit-cli:formats,tlskit-cli:mvp
+tlskit-cli/src/certs.rs	tlskit-cli:audit,tlskit-cli:commands,tlskit-cli:formats,tlskit-cli:legacy
+tlskit-cli/src/common.rs	tlskit-cli:audit,tlskit-cli:formats
+tlskit-cli/src/connect.rs	tlskit-cli:mvp
+tlskit-cli/src/dtls_cmd.rs	tlskit-cli:mvp
+tlskit-cli/src/hello.rs	tlskit-cli:audit
+tlskit-cli/src/inspect.rs	tlskit-cli:audit,tlskit-cli:formats,tlskit-cli:mvp
+tlskit-cli/src/json.rs	tlskit-cli:audit,tlskit-cli:formats
+tlskit-cli/src/keylog.rs	tlskit-cli:formats
+tlskit-cli/src/lib.rs	-
+tlskit-cli/src/listen.rs	tlskit-cli:mvp
+tlskit-cli/src/main.rs	-
+tlskit-cli/src/names.rs	tlskit-cli:audit,tlskit-cli:commands,tlskit-cli:formats,tlskit-cli:review_wave3
+tlskit-cli/src/out.rs	tlskit-cli:audit
+tlskit-cli/src/probe.rs	tlskit-cli:mvp
+tlskit-cli/src/session.rs	tlskit-cli:audit,tlskit-cli:formats
+tlskit-cli/src/trust.rs	tlskit-cli:audit,tlskit-cli:formats
+tlskit-cli/*	tlskit-cli:cnsa2,tlskit-cli:policy,tlskit-cli:session
+tlskit-pki/src/error.rs	tlskit-pki:audit,tlskit-pki:key,tlskit-pki:mldsa,tlskit-pki:spki,tlskit-pki:summary
+tlskit-pki/src/key.rs	tlskit-pki:adapter,tlskit-pki:audit,tlskit-pki:hostile,tlskit-pki:key,tlskit-pki:mldsa,tlskit-pki:pin,tlskit-pki:spki
+tlskit-pki/src/lib.rs	tlskit-pki:pin
+tlskit-pki/src/spki.rs	tlskit-pki:adapter,tlskit-pki:audit,tlskit-pki:hostile,tlskit-pki:mldsa,tlskit-pki:pin,tlskit-pki:spki,tlskit-pki:summary
+tlskit-pki/src/summary.rs	tlskit-pki:adapter,tlskit-pki:audit,tlskit-pki:hostile,tlskit-pki:spki,tlskit-pki:summary
+tlskit-pki/*	-
+tlskit-io/src/clock.rs	tlskit-io:audit,tlskit-io:clock,tlskit-io:tcp,tlskit-io:tcp_deadline,tlskit-io:udp
+tlskit-io/src/engine.rs	tlskit-io:audit,tlskit-io:tcp,tlskit-io:tcp_deadline
+tlskit-io/src/lib.rs	-
+tlskit-io/src/os.rs	tlskit-io:entropy
+tlskit-io/src/random.rs	tlskit-io:audit,tlskit-io:entropy,tlskit-io:tcp,tlskit-io:udp
+tlskit-io/src/tcp.rs	tlskit-io:audit,tlskit-io:tcp,tlskit-io:tcp_deadline
+tlskit-io/src/udp.rs	tlskit-io:audit,tlskit-io:udp
+tlskit-io/src/store.rs	tlskit-io:store,tlskit-io:tcp
+tlskit-io/*	-

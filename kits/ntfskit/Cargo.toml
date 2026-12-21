@@ -1,0 +1,27 @@
+[package]
+name = "ntfskit"
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.85"
+description = "Read-only, sans-I/O NTFS volume reader: files and directories out of a volume, built for reading registry hives from Windows images"
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/b1tninja-labs/ntfskit"
+keywords = ["ntfs", "filesystem", "forensics", "no-std", "parser"]
+categories = ["filesystem", "parser-implementations", "no-std"]
+# Published on crates.io (0.1.0), as is `ntfskit-cli`; `ntfskit-allocprobe` and `ntfskit-realimage` are not published.
+# An allow-list, so nothing new ships by accident (the extra crates, `.github/`, `.claude/` and the agent
+# instructions `AGENTS.md` are not shipped).
+include = [
+    "src/**", "tests/**", "examples/**", "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE", "PLAN.md",
+    "ROADMAP.md", "docs/layout.md", "docs/msrv.md", "docs/sources.md", "docs/publishing.md",
+    "clippy.toml", "rustfmt.toml", "rust-toolchain.toml",
+]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

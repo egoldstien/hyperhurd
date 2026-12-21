@@ -1,0 +1,134 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+env:
+  CARGO_TERM_COLOR: always
+# pemkit depends on the first-party sibling crate berkit by the relative path ../berkit/crates/berkit. actions/checkout
+# refuses a path outside the workspace, so each job checks pemkit into $GITHUB_WORKSPACE/pemkit and berkit into
+# $GITHUB_WORKSPACE/berkit: the two are siblings, and cargo runs in pemkit. See AGENTS.md.
+defaults:
+  run:
+    working-directory: pemkit
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: pemkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/berkit
+          path: berkit
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+      - run: cargo doc --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - run: cargo build
+  # The library must build for a target with no operating system, so an accidental `std` use fails here.
+  no_std:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: pemkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/berkit
+          path: berkit
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: thumbv7em-none-eabi, x86_64-unknown-none
+      - name: no std path in src
+        run: "! grep -rnE '(^|[^a-z_])std::|extern crate std|use std' src"
+      - run: cargo build --lib --target thumbv7em-none-eabi
+      - run: cargo build --lib --target x86_64-unknown-none
+  # The declared minimum supported Rust version (nothing newer than 1.85).
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: pemkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/berkit
+          path: berkit
+      - uses: dtolnay/rust-toolchain@1.85
+      - run: cargo +1.85 build
+      - run: cargo +1.85 test
+  # The decryption extra: a separate package (own empty [workspace] table) that depends on pemkit, tlskit and berkit by
+  # relative path, so the three repositories are checked out side by side. All three are public: no token.
+  extras:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: pemkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/berkit
+          path: berkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/tlskit
+          path: tlskit
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --check
+        working-directory: pemkit/extras/pemkit-crypt
+      - run: cargo clippy --all-targets -- -D warnings
+        working-directory: pemkit/extras/pemkit-crypt
+      - run: cargo test
+        working-directory: pemkit/extras/pemkit-crypt
+      - run: cargo doc --no-deps
+        working-directory: pemkit/extras/pemkit-crypt
+        env:
+          RUSTDOCFLAGS: -D warnings
+      # The declared minimum supported Rust version (the extra's rust-version is the core's).
+      - uses: dtolnay/rust-toolchain@1.85
+      - run: cargo +1.85 build
+        working-directory: pemkit/extras/pemkit-crypt
+  # The command line (`pemkit`): a third detached package, same side-by-side checkouts as the extras job. Its tests run
+  # the built binary on the repository's own fixtures.
+  cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: pemkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/berkit
+          path: berkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/tlskit
+          path: tlskit
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --check
+        working-directory: pemkit/extras/pemkit-cli
+      - run: cargo clippy --all-targets -- -D warnings
+        working-directory: pemkit/extras/pemkit-cli
+      - run: cargo test
+        working-directory: pemkit/extras/pemkit-cli
+      - run: cargo doc --no-deps
+        working-directory: pemkit/extras/pemkit-cli
+        env:
+          RUSTDOCFLAGS: -D warnings
+      # The declared minimum supported Rust version (the package's rust-version is the core's).
+      - uses: dtolnay/rust-toolchain@1.85
+      - run: cargo +1.85 build
+        working-directory: pemkit/extras/pemkit-cli

@@ -1,0 +1,83 @@
+name: assurance-coverage
+# Scheduled, never on push or pull request. Report only: there is no coverage threshold, and a low figure
+# does not fail the job. A failing test or a tool error does. See docs/notes/assurance.md.
+on:
+  schedule:
+    # weekly, Mondays 03:41 UTC; also by hand (workflow_dispatch)
+    - cron: "41 3 * * 1"
+  workflow_dispatch:
+# Read-only token, no secrets, nothing uploaded or sent anywhere: results stay in the job log and summary.
+permissions:
+  contents: read
+env:
+  CARGO_TERM_COLOR: always
+# Sibling layout (docs/notes/workspace.md, "CI"): `tlskit-pki` depends on the private first-party repositories berkit, pemkit and
+# x509kit by relative path, and cargo loads every member's path dependencies even for `-p tlskit`, so EVERY job that runs cargo
+# checks the four repositories out side by side (actions/checkout refuses a `path` outside $GITHUB_WORKSPACE): this repository into
+# $GITHUB_WORKSPACE/tlskit, the siblings into /berkit, /pemkit and /x509kit, and `defaults.run.working-directory` is tlskit. The
+# siblings are public repositories, so checkout needs no token and no secret. tests/smoke.rs reads every workflow.
+defaults:
+  run:
+    working-directory: tlskit
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tlskit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/berkit
+          path: berkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/pemkit
+          path: pemkit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/x509kit
+          path: x509kit
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: llvm-tools-preview
+      - name: install cargo-llvm-cov
+        run: cargo install --locked cargo-llvm-cov --version 0.9.3
+      - name: run the tests under instrumentation
+        run: cargo llvm-cov --no-report --features pki
+      - name: text summary
+        run: cargo llvm-cov report | tee coverage.txt
+      - name: lcov
+        run: cargo llvm-cov report --lcov --output-path lcov.info
+      - name: json summary
+        run: cargo llvm-cov report --json --summary-only --output-path coverage.json
+      - name: per-file line coverage of src/ in the step summary
+        shell: bash
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+          data = json.load(open("coverage.json"))["data"][0]
+          root = os.getcwd() + "/"
+          rows = []
+          for f in data["files"]:
+              name = f["filename"]
+              if name.startswith(root):
+                  name = name[len(root):]
+              if not name.startswith("src/"):
+                  continue
+              l = f["summary"]["lines"]
+              rows.append((l["percent"], name, l["covered"], l["count"]))
+          rows.sort()
+          cov = sum(r[2] for r in rows)
+          cnt = sum(r[3] for r in rows)
+          print("### line coverage of src/ (lowest first)")
+          print()
+          print("| File | Lines covered | Lines | Percent |")
+          print("|---|---:|---:|---:|")
+          for pct, name, c, n in rows:
+              print(f"| {name} | {c} | {n} | {pct:.1f} |")
+          if cnt:
+              print()
+              print(f"Total over src/: {cov}/{cnt} = {100.0 * cov / cnt:.1f} percent. A line that ran is not a line a test would notice changing.")
+          PY

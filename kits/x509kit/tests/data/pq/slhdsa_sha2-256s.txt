@@ -1,0 +1,26 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            5a:d7:17:89:a2:6a:d2:5b:6f:91:e6:dd:6b:9b:0b:64:ea:94:f5:77
+        Signature Algorithm: SLH-DSA-SHA2-256s
+        Issuer: CN=SLH-DSA oracle
+        Validity
+            Not Before: Dec  6 13:13:20 2026 GMT
+            Not After : Nov 12 13:13:20 2126 GMT
+        Subject: CN=SLH-DSA oracle
+        Subject Public Key Info:
+            Public Key Algorithm: SLH-DSA-SHA2-256s
+                SLH-DSA-SHA2-256s Public-Key:
+                pub:
+                    d1:47:df:0d:ca:b5:d1:7d:5c:ae:ff:bb:e8:8f:bf:
+                    70:bb:18:97:96:1f:f7:f4:c4:24:fc:06:c3:3f:8b:
+                    ac:96:39:0c:37:29:55:71:30:9b:a8:9a:e9:24:b5:
+                    ab:d9:35:ff:ca:21:cf:5a:ae:3c:5c:56:7e:ff:42:
+                    b7:b0:c7:9d
+        X509v3 extensions:
+            X509v3 Key Usage: critical
+                Digital Signature, Certificate Sign
+            X509v3 Subject Key Identifier: 
+                E3:04:40:A8:D7:B4:91:FE:CB:57:47:7B:03:4F:A0:DF:C7:49:1F:A3
+    Signature Algorithm: SLH-DSA-SHA2-256s

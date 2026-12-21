@@ -1,0 +1,35 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            71:fb:26:f9:72:10:c0:10:8b:a1:d2:fd:6e:e9:4d:f9:6d:76:f7:fd
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: CN=ec sect233k1
+        Validity
+            Not Before: Dec  5 01:16:08 2026 GMT
+            Not After : Nov 11 01:16:08 2126 GMT
+        Subject: CN=ec sect233k1
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (232 bit)
+                pub:
+                    04:00:eb:d9:42:02:5e:e7:85:40:e6:c4:6e:31:22:
+                    4a:58:26:12:35:41:bf:28:06:56:08:cf:22:aa:c2:
+                    27:01:f0:f8:5b:89:98:08:a6:99:52:b7:c9:83:a8:
+                    ad:51:1e:c1:48:97:ed:82:db:34:78:f4:54:75:4c:
+                    51
+                ASN1 OID: sect233k1
+                NIST CURVE: K-233
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                55:95:38:83:53:55:1F:3F:89:14:6B:26:DE:DF:3C:9A:73:7F:0D:F7
+            X509v3 Authority Key Identifier: 
+                55:95:38:83:53:55:1F:3F:89:14:6B:26:DE:DF:3C:9A:73:7F:0D:F7
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:3e:02:1d:7a:6d:d7:ea:cb:7d:dd:bf:07:4e:38:b5:27:15:
+        3e:ae:5a:49:13:72:92:b7:da:6c:f9:de:6b:ff:42:02:1d:01:
+        c4:85:bd:7c:4e:b0:ef:18:c0:d6:4d:55:cd:13:a0:d8:6c:fe:
+        fa:eb:64:57:ec:ce:06:3d:3e:58

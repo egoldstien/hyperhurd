@@ -1,0 +1,202 @@
+[package]
+name = "cryptokit"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Cryptographic primitives in Rust: no third-party dependency, no unsafe, no_std with alloc."
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/b1tninja-labs/cryptokit"
+keywords = ["cryptography", "hash", "aead", "no-std", "post-quantum"]
+categories = ["cryptography", "no-std"]
+# What a user of the crate needs. No tests or test data.
+include = ["/src/**/*", "/README.md", "/LICENSE", "/Cargo.toml"]
+
+# No [dependencies], [dev-dependencies] or [build-dependencies] at all; tests/smoke.rs enforces it.
+
+# One feature per primitive. A consumer that wants a few says `default-features = false` and names them. Test with
+# `--all-features`: without the legacy features their tests are not built.
+[features]
+# SHA-1 and MD5 are legacy and never on by default (AGENTS.md invariant 9).
+default = ["sign-verify", "sha2", "sha3", "hmac", "hkdf", "pbkdf2", "prf", "kbkdf", "tlsprf", "sshkdf", "ikeprf", "cshake", "blake2", "aes", "ctr", "camellia", "aria", "seed", "kuznyechik", "magma", "mgm", "cmac", "ccm", "kw", "cts", "gcm", "chacha", "xchacha", "xts", "sm3", "sm4", "sm2", "ecb", "cfb", "ofb", "xcbc", "ocb", "siv", "gcm-siv", "umac", "ascon", "blake3", "xaes", "bignum", "rsa", "ffdh", "x25519", "ed25519", "ed448", "ecc", "brainpool", "x448", "mlkem", "mldsa", "lms", "xmss", "scrypt", "argon2", "crc32", "credssp", "sp80056c", "x963kdf", "x942kdf", "pbes", "pkcs12", "slhdsa", "streebog", "gost3410", "secp256k1", "ecc-binary", "hybrid", "composite", "gost28147", "gost341194", "gostsym", "twofish", "serpent", "ssh-chacha"]
+full = ["sign-verify", "sha1", "sha2", "sha3", "md5", "md4", "md2", "ripemd", "whirlpool", "hmac", "hkdf", "pbkdf2", "prf", "kbkdf", "tlsprf", "sshkdf", "ikeprf", "cshake", "blake2", "aes", "des", "camellia", "aria", "seed", "rc2", "cast128", "rc5", "rc4", "kuznyechik", "magma", "mgm", "ctr", "cmac", "ccm", "kw", "cts", "gcm", "chacha", "xchacha", "xts", "sm3", "sm4", "sm2", "ecb", "cfb", "ofb", "xcbc", "ocb", "siv", "gcm-siv", "umac", "ascon", "blake3", "xaes", "bignum", "rsa", "ffdh", "dsa", "x25519", "ed25519", "ed448", "ecc", "ecc-p192", "brainpool", "x448", "mlkem", "mldsa", "lms", "xmss", "scrypt", "argon2", "crc32", "sp80056c", "x963kdf", "x942kdf", "pbes", "pkcs12", "kerberos", "kerberos-camellia", "ntlm", "rdpsec", "rdplic", "credssp", "slhdsa", "streebog", "gost3410", "secp256k1", "ecc-binary", "hybrid", "composite", "gost28147", "gost341194", "gostsym", "twofish", "serpent", "ssh-chacha", "blowfish", "bcrypt-pbkdf", "idea", "selftest"]
+# Verify every signature the crate makes before returning it (ECDSA, DSA, EdDSA): a fault in the signing computation then
+# yields an error (a panic where the signature type has no error) instead of a signature that leaks the key. RSA does this
+# always (its private operation is checked against the public exponent).
+sign-verify = []
+sha1 = []
+sha2 = []
+sha3 = []
+md5 = []
+# MD4 (RFC 1320, NTLM) and MD2 (RFC 1319, PKCS #5 v1.5, md2WithRSA) are legacy and never on by default.
+md4 = []
+md2 = []
+# RIPEMD-160, -128, -256 and -320 (ISO/IEC 10118-3 and the RIPEMD papers) and Whirlpool (ISO/IEC 10118-3): legacy hashes some protocols still name
+# (Bitcoin and OpenPGP addresses, HMAC-RIPEMD-160-96 of RFC 2857, CAdES): in `full`, never in `default` (AGENTS.md invariant 9).
+ripemd = []
+whirlpool = []
+hmac = []
+hkdf = ["hmac"]
+# Password-based derivation (PBKDF2, and PBKDF1 over any hash) and the PRF-generic derivations of SP 800-108, IKEv2 prf+.
+pbkdf2 = ["hmac"]
+prf = ["hmac"]
+kbkdf = ["prf"]
+ikeprf = ["prf"]
+# The TLS 1.0 to 1.2 pseudorandom functions and the SSH key derivation (RFC 4253 section 7.2): generic over the hash.
+tlsprf = ["hmac"]
+sshkdf = []
+# cSHAKE, KMAC and TupleHash (SP 800-185) on the SHA-3 sponge, and BLAKE2 (RFC 7693).
+cshake = ["sha3"]
+blake2 = []
+aes = []
+# DES and Triple DES are legacy: in `full`, never in `default` (AGENTS.md invariant 9). CBC is shared by both ciphers.
+des = []
+# Block ciphers of the RFC series on the `BlockCipher` trait. RC2, CAST-128 and RC5 are legacy (64-bit blocks, old key
+# schedules): in `full`, never in `default`. Camellia, ARIA, SEED, Kuznyechik and Magma are national standards still in use
+# and are in `default` too. Their table lookups scan the whole table (`src/sbox.rs`). The modes (`ctr`, `cmac`, `ccm`,
+# `gcm`, `cbc`) run over them.
+camellia = []
+aria = []
+seed = []
+rc2 = []
+cast128 = []
+rc5 = []
+# RC4 (RFC 6229 vectors, RFC 4345 discard) on the `StreamCipher` trait: legacy, in `full`, never in `default`. Not constant time:
+# its state is indexed by secret octets (`src/rc4.rs`).
+rc4 = []
+# Blowfish and IDEA are legacy (64-bit blocks): in `full`, never in `default`. Twofish and Serpent (128-bit blocks, AES finalists, the
+# `twofish*-cbc/-ctr` and `serpent*-cbc/-ctr` of SSH, RFC 4253 section 6.3, RFC 4344 section 4) are in `default` too: they are not
+# legacy. Blowfish's table lookups are NOT constant time (`src/blowfish.rs`); Twofish scans its 4-bit tables, Serpent is bitsliced, IDEA
+# has no table. All four are refused by `fips-mode` and by `Policy::FIPS`; the modes (`cbc`, `ctr`, `ecb`, `cfb`, `ofb`) run over them.
+blowfish = []
+twofish = []
+serpent = []
+idea = []
+# bcrypt_pbkdf (OpenSSH's private-key KDF) is Blowfish keyed through SHA-512: legacy because Blowfish is, so in `full` only.
+bcrypt-pbkdf = ["blowfish", "sha2"]
+# The `chacha20-poly1305@openssh.com` construction of SSH over ChaCha20 and Poly1305 (`src/sshchacha.rs`).
+ssh-chacha = ["chacha"]
+kuznyechik = []
+magma = []
+# MGM (RFC 9058): an AEAD over a 64- or 128-bit block cipher (Magma, Kuznyechik, or any `BlockCipher` of those sizes).
+mgm = []
+# Modes generic over the `BlockCipher` trait (`src/blockcipher.rs`). They need a cipher to be useful, so each takes AES; with
+# `des` they work over DES and Triple DES too.
+ctr = ["aes"]
+cmac = ["aes"]
+ccm = ["aes", "ctr"]
+kw = ["aes"]
+cts = ["aes"]
+gcm = ["aes"]
+chacha = []
+# XChaCha20 and XChaCha20-Poly1305 (draft-irtf-cfrg-xchacha) over `chacha`: a 192-bit nonce through HChaCha20.
+xchacha = ["chacha"]
+# Named modes and AEADs over the `BlockCipher` trait: SP 800-38A ECB, CFB and OFB; AES-XCBC (RFC 3566, RFC 4434); AES-OCB3
+# (RFC 7253); AES-SIV (RFC 5297, over CMAC and CTR); AES-GCM-SIV (RFC 8452).
+# AES-XTS (IEEE 1619, SP 800-38E) over any 128-bit block cipher, with ciphertext stealing.
+xts = ["aes"]
+# SM3 and SM4 (GB/T 32905, 32907; RFC 8998 for the TLS 1.3 suites): national standards a protocol uses, so in `default` too.
+sm3 = []
+sm4 = []
+# SM2 (GB/T 32918: signature and public-key encryption over curveSM2 of RFC 8998 3.2.1) on the Weierstrass engine of `ecc` with SM3.
+sm2 = ["ecc", "sm3"]
+ecb = ["aes"]
+cfb = ["aes"]
+ofb = ["aes"]
+xcbc = ["aes"]
+ocb = ["aes"]
+siv = ["aes", "cmac", "ctr"]
+gcm-siv = ["aes", "gcm"]
+# UMAC (RFC 4418) over AES-128.
+umac = ["aes"]
+# Ascon (SP 800-232): the permutations, Ascon-AEAD128, Ascon-Hash256, Ascon-XOF128 and Ascon-CXOF128.
+ascon = []
+# BLAKE3 (C2SP specification): hash, keyed hash, key derivation and extendable output.
+blake3 = []
+# XAES-256-GCM (C2SP specification): an extended-nonce AEAD over AES-256-GCM.
+xaes = ["aes", "gcm"]
+bignum = []
+rsa = ["bignum"]
+ffdh = ["bignum"]
+# DSA is legacy: verification is what FIPS 186-5 allows of it. In `full`, never in `default`.
+dsa = ["bignum"]
+x25519 = []
+ed25519 = ["sha2"]
+ed448 = ["sha3"]
+# P-256, P-384, P-521 and P-224: ECDH and ECDSA (the curves of SP 800-186 that FIPS 186-5 approves).
+ecc = []
+# P-192 (legacy, 96 bits of security; verification only in the FIPS mode). Not in `default`, like SHA-1 and MD5.
+ecc-p192 = ["ecc"]
+# brainpoolP224r1, P256r1, P320r1, P384r1 and P512r1 (RFC 5639): ECDH and ECDSA.
+brainpool = ["ecc"]
+# X448 (RFC 7748 section 5).
+x448 = []
+# secp256k1 (base point derived from RFC 9591, see docs/notes/ec-binary.md): ECDH and ECDSA on the general-a prime engine.
+secp256k1 = ["ecc"]
+# The NIST binary-field curves K-233, K-283, K-409, K-571, B-233, B-283, B-409 and B-571 (SP 800-186 section 3.3, deprecated there): ECDH
+# and ECDSA over GF(2^m), constant-time carry-less arithmetic (src/gf2m.rs).
+ecc-binary = ["ecc"]
+mlkem = ["sha3"]
+# Hybrid key establishment (RFC 10024 TLS groups, RFC 10042 SSH methods, RFC 9980 OpenPGP composite KEMs) over ML-KEM and the
+# X25519, X448, P-256 and P-384 key agreements; `kw` is the AES key wrap of the OpenPGP session key. Composite signatures
+# (RFC 9980 section 5): ML-DSA with Ed25519 or Ed448.
+hybrid = ["mlkem", "x25519", "x448", "ecc", "sha2", "sha3", "kw"]
+composite = ["mldsa", "ed25519", "ed448"]
+mldsa = ["sha2", "sha3"]
+lms = ["sha2", "sha3"]
+xmss = ["lms", "sha2", "sha3"]
+# GOST R 34.11-2012 "Streebog" (RFC 6986), and GOST R 34.10-2012 / -2001 signatures and VKO key agreement (RFC 7091, RFC 7836,
+# RFC 9558, RFC 4357) on the Weierstrass engine. Neither is approved by FIPS; a protocol uses them, so they are in `default`.
+streebog = []
+# gost3410 takes the Weierstrass engine of `ecc` (`src/weier.rs`) and HMAC for the KDFs.
+gost3410 = ["ecc", "streebog", "hmac"]
+# GOST 28147-89 (RFC 5830, parameter sets of RFC 4357 and RFC 7836) with CNT, CFB, `gost28147IMIT`, the CryptoPro key
+# meshing and key wrap; and GOST R 34.11-94 (RFC 5831) on top of it. Neither is approved by FIPS; DNSSEC 12 and DS 3 and the
+# first-generation GOST TLS suites use them, so they are in `default` (as Streebog is).
+gost28147 = []
+gost341194 = ["gost28147"]
+# The symmetric GOST protocol pieces over Kuznyechik and Magma: ACPKM and CTR-ACPKM (RFC 8645), TLSTREE and KExp15 (RFC 9189),
+# the KTREE of RFC 9227 with MGM. Not approved by FIPS; the protocols that use them are in `default`, so it is too.
+gostsym = ["kuznyechik", "magma", "mgm", "cmac", "streebog", "hmac"]
+# SLH-DSA (FIPS 205): the SHA-2 sets need HMAC for PRF_msg.
+slhdsa = ["hmac", "sha2", "sha3"]
+# Round 8 (KDFs and Windows/Kerberos legacy): scrypt (RFC 7914) over PBKDF2-HMAC-SHA-256, Argon2 (RFC 9106) over BLAKE2b, CRC-32 (the one
+# MS-NLMP signing uses), SP 800-56C and Concat KDFs, PBES1/PBES2/PBMAC1 parameter helpers, the PKCS #12 derivation. Kerberos
+# (RFC 3961 ff.), NTLM (MS-NLMP) and RDP Standard Security (MS-RDPBCGR 5.3) are legacy: in `full`, never in `default`.
+scrypt = ["pbkdf2", "sha2"]
+argon2 = ["blake2"]
+crc32 = []
+sp80056c = ["kbkdf", "cshake", "cmac", "sha2"]
+# The key-derivation functions of ANSI X9.63 (SEC 1 section 3.6.1; ECDH in CMS, RFC 8418) and the ASN.1 one of ANSI X9.42 (RFC 2631
+# section 2.1.2; DH in CMS), over any `Hash`.
+x963kdf = []
+x942kdf = []
+pbes = ["pbkdf2", "sha2"]
+pkcs12 = ["hmac", "sha2"]
+kerberos = ["hmac", "sha1", "sha2", "md4", "md5", "aes", "des", "cts", "cmac", "pbkdf2"]
+# The Camellia types of RFC 6803 in `src/kerberos_camellia.rs`: legacy like `kerberos`, so in `full` only.
+kerberos-camellia = ["kerberos", "camellia"]
+ntlm = ["hmac", "md4", "md5", "des", "crc32"]
+rdpsec = ["sha1", "md5", "hmac"]
+# The licensing key schedule and MAC of MS-RDPELE 5.1 in `src/rdplic.rs`: legacy like `rdpsec`, so in `full` only.
+rdplic = ["rdpsec"]
+# The public-key binding hashes of CredSSP (MS-CSSP 3.1.5) in `src/credssp.rs`: SHA-256 over public values, not legacy.
+credssp = ["sha2"]
+# Known-answer self-tests of the enabled algorithms and a latched error state. Not on by default.
+selftest = []
+# Opt-in gating on those self-tests, entered at run time with `cryptokit::fips::enable`. It is NOT a FIPS 140-3
+# validation: the crate has no certificate and no software integrity test. In neither `default` nor `full`, so that
+# asking for everything adds no gate. The feature alone changes no behaviour.
+fips-mode = ["selftest"]
+
+# Key generation, hash trees and the vector suites are too slow unoptimised.
+[profile.test]
+opt-level = 2
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

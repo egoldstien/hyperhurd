@@ -1,0 +1,4 @@
+Certificate 1 of 1:
+Subject: CN=中文,OU=😀 x,OU=Zürich Ñandú ¡¿,O=Café,C=US
+Issuer: CN=中文,OU=😀 x,OU=Zürich Ñandú ¡¿,O=Café,C=US
+Subject Alternative Names: none

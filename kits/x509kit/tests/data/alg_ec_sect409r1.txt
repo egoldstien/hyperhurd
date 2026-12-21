@@ -1,0 +1,39 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            4a:12:4a:ed:8b:ca:5c:58:8d:ac:41:53:b1:4f:39:f2:e9:58:31:07
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: CN=ec sect409r1
+        Validity
+            Not Before: Dec  5 01:16:08 2026 GMT
+            Not After : Nov 11 01:16:08 2126 GMT
+        Subject: CN=ec sect409r1
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (409 bit)
+                pub:
+                    04:00:4b:60:53:60:22:f3:d0:b9:a9:79:ce:45:18:
+                    72:8e:9e:13:70:08:7a:b4:b0:f4:10:2d:e4:2e:b5:
+                    be:44:3d:a5:56:11:dd:b4:07:ba:fb:bb:9c:6f:db:
+                    8a:a4:46:8e:7b:af:91:eb:00:c7:d0:c4:0d:13:63:
+                    d9:a8:6b:43:61:13:ee:f3:af:0c:ac:e2:09:71:e5:
+                    e4:4e:13:71:84:b8:ad:32:71:75:60:f3:b1:e3:ff:
+                    2a:20:a2:16:e2:d6:f4:7c:3b:a9:0f:bc:30:9a:e6
+                ASN1 OID: sect409r1
+                NIST CURVE: B-409
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                6A:9F:27:C0:3C:3E:5B:D1:26:D1:4E:BA:D4:A0:3B:CD:1E:60:54:7E
+            X509v3 Authority Key Identifier: 
+                6A:9F:27:C0:3C:3E:5B:D1:26:D1:4E:BA:D4:A0:3B:CD:1E:60:54:7E
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:6a:02:33:2b:91:17:a0:a6:9a:68:6f:1a:f6:28:df:10:40:
+        6d:9b:a5:61:e0:c0:a6:cb:fe:68:55:18:fd:18:25:d9:e3:03:
+        4a:00:c5:0a:2e:24:07:6a:4d:59:c5:d7:2a:dd:ee:4f:ab:62:
+        da:02:33:3c:92:ee:1a:6b:e7:57:ea:5d:15:77:6a:6a:32:a6:
+        92:7d:4d:c9:2b:b4:7a:53:2b:35:3b:e8:ce:7e:66:cf:b1:c1:
+        84:5b:e8:ea:5f:b8:61:fd:52:71:d8:d0:a6:c7:ae:61:17:36

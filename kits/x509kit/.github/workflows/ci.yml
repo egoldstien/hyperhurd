@@ -1,0 +1,67 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+# x509kit depends on its sibling first-party crate berkit by path (../berkit/crates/berkit), so every job that
+# runs cargo checks both repositories out side by side: this one into `x509kit/` and berkit into `berkit/`.
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: x509kit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/berkit
+          path: berkit
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --check
+        working-directory: x509kit
+      - run: cargo clippy --all-targets -- -D warnings
+        working-directory: x509kit
+      - run: cargo test
+        working-directory: x509kit
+      - run: cargo doc --no-deps
+        working-directory: x509kit
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - run: cargo build
+        working-directory: x509kit
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: x509kit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/berkit
+          path: berkit
+      - uses: dtolnay/rust-toolchain@1.85
+      - run: cargo +1.85 build
+        working-directory: x509kit
+      - run: cargo +1.85 test
+        working-directory: x509kit
+  no_std:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target: [thumbv7em-none-eabi, thumbv6m-none-eabi]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: x509kit
+      - uses: actions/checkout@v4
+        with:
+          repository: b1tninja-labs/berkit
+          path: berkit
+      - uses: dtolnay/rust-toolchain@stable
+      - run: rustup target add ${{ matrix.target }}
+      - run: cargo build --lib --target ${{ matrix.target }}
+        working-directory: x509kit

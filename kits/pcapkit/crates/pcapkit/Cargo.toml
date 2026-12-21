@@ -1,0 +1,15 @@
+[package]
+name = "pcapkit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Sans-I/O reader and writer for pcap and pcapng capture files, with hostile-input-safe IPv4, IPv6, UDP and TCP decoding."
+repository = "https://github.com/b1tninja-labs/pcapkit"
+keywords = ["pcap", "pcapng", "packet", "capture", "parser"]
+categories = ["network-programming", "parser-implementations"]
+include = ["src/**/*.rs", "/README.md", "/LICENSE", "/Cargo.toml"]
+readme = "../../README.md"
+
+[lints]
+workspace = true

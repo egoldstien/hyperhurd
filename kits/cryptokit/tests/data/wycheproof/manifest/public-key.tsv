@@ -1,0 +1,171 @@
+file	status	reason
+ed25519_test.json	run	Ed25519 signature verification
+ed448_test.json	run	Ed448 signature verification
+ecdh_secp256r1_ecpoint_test.json	run	ECDH with raw SEC1 points
+ecdh_secp256r1_pem_test.json	excluded	keys only as PEM strings; the crate parses no PEM and the file has no raw point field
+ecdh_secp256r1_test.json	excluded	public keys only as ASN.1 SubjectPublicKeyInfo DER; the crate parses no SPKI and the file has no raw point field
+ecdh_secp256r1_webcrypto_test.json	excluded	public and private keys only as JWK objects; the crate parses no JWK and the file has no raw point field
+ecdh_secp384r1_ecpoint_test.json	run	ECDH with raw SEC1 points
+ecdh_secp384r1_pem_test.json	excluded	keys only as PEM strings; the crate parses no PEM and the file has no raw point field
+ecdh_secp384r1_test.json	excluded	public keys only as ASN.1 SubjectPublicKeyInfo DER; the crate parses no SPKI and the file has no raw point field
+ecdh_secp384r1_webcrypto_test.json	excluded	public and private keys only as JWK objects; the crate parses no JWK and the file has no raw point field
+ecdh_secp521r1_ecpoint_test.json	run	ECDH with raw SEC1 points
+ecdh_secp521r1_pem_test.json	excluded	keys only as PEM strings; the crate parses no PEM and the file has no raw point field
+ecdh_secp521r1_test.json	excluded	public keys only as ASN.1 SubjectPublicKeyInfo DER; the crate parses no SPKI and the file has no raw point field
+ecdh_secp521r1_webcrypto_test.json	excluded	public and private keys only as JWK objects; the crate parses no JWK and the file has no raw point field
+ecdsa_secp256r1_sha256_p1363_test.json	run	ECDSA signature verification
+ecdsa_secp256r1_sha256_test.json	run	ECDSA signature verification
+ecdsa_secp256r1_sha3_256_test.json	run	ECDSA signature verification
+ecdsa_secp256r1_sha3_512_test.json	run	ECDSA signature verification
+ecdsa_secp256r1_sha512_p1363_test.json	run	ECDSA signature verification
+ecdsa_secp256r1_sha512_test.json	run	ECDSA signature verification
+ecdsa_secp256r1_shake128_p1363_test.json	run	ECDSA signature verification
+ecdsa_secp256r1_shake128_test.json	run	ECDSA signature verification
+ecdsa_secp384r1_sha256_test.json	run	ECDSA signature verification
+ecdsa_secp384r1_sha384_p1363_test.json	run	ECDSA signature verification
+ecdsa_secp384r1_sha384_test.json	run	ECDSA signature verification
+ecdsa_secp384r1_sha3_384_test.json	run	ECDSA signature verification
+ecdsa_secp384r1_sha3_512_test.json	run	ECDSA signature verification
+ecdsa_secp384r1_sha512_p1363_test.json	run	ECDSA signature verification
+ecdsa_secp384r1_sha512_test.json	run	ECDSA signature verification
+ecdsa_secp384r1_shake256_p1363_test.json	run	ECDSA signature verification
+ecdsa_secp384r1_shake256_test.json	run	ECDSA signature verification
+ecdsa_secp521r1_sha3_512_test.json	run	ECDSA signature verification
+ecdsa_secp521r1_sha512_p1363_test.json	run	ECDSA signature verification
+ecdsa_secp521r1_sha512_test.json	run	ECDSA signature verification
+ecdsa_secp521r1_shake256_p1363_test.json	run	ECDSA signature verification
+ecdsa_secp521r1_shake256_test.json	run	ECDSA signature verification
+rsa_oaep_2048_sha1_mgf1sha1_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_oaep_2048_sha224_mgf1sha1_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_oaep_2048_sha224_mgf1sha224_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_oaep_2048_sha256_mgf1sha1_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_oaep_2048_sha256_mgf1sha256_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_oaep_2048_sha384_mgf1sha1_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_oaep_2048_sha384_mgf1sha384_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_oaep_2048_sha512_224_mgf1sha1_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_oaep_2048_sha512_224_mgf1sha512_224_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_oaep_2048_sha512_mgf1sha1_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_oaep_2048_sha512_mgf1sha512_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_oaep_3072_sha256_mgf1sha1_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_oaep_3072_sha256_mgf1sha256_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_oaep_3072_sha512_256_mgf1sha1_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_oaep_3072_sha512_256_mgf1sha512_256_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_oaep_3072_sha512_mgf1sha1_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_oaep_3072_sha512_mgf1sha512_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_oaep_4096_sha256_mgf1sha1_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_oaep_4096_sha256_mgf1sha256_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_oaep_4096_sha512_mgf1sha1_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_oaep_4096_sha512_mgf1sha512_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_oaep_misc_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_pkcs1_1024_sig_gen_test.json	run	RSASSA-PKCS1-v1_5 sign and verify; SHA-224 groups are executed and must be refused
+rsa_pkcs1_1536_sig_gen_test.json	run	RSASSA-PKCS1-v1_5 sign and verify; SHA-224 groups are executed and must be refused
+rsa_pkcs1_2048_sig_gen_test.json	run	RSASSA-PKCS1-v1_5 sign and verify; SHA-224 groups are executed and must be refused
+rsa_pkcs1_2048_test.json	run	RSAES-PKCS1-v1_5 decrypt
+rsa_pkcs1_3072_sig_gen_test.json	run	RSASSA-PKCS1-v1_5 sign and verify; SHA-224 groups are executed and must be refused
+rsa_pkcs1_3072_test.json	run	RSAES-PKCS1-v1_5 decrypt
+rsa_pkcs1_4096_sig_gen_test.json	run	RSASSA-PKCS1-v1_5 sign and verify; SHA-224 groups are executed and must be refused
+rsa_pkcs1_4096_test.json	run	RSAES-PKCS1-v1_5 decrypt
+rsa_pss_2048_sha1_mgf1_20_params_test.json	run	RSASSA-PSS verify
+rsa_pss_2048_sha1_mgf1_20_test.json	run	RSASSA-PSS verify
+rsa_pss_2048_sha256_mgf1_0_params_test.json	run	RSASSA-PSS verify
+rsa_pss_2048_sha256_mgf1_0_test.json	run	RSASSA-PSS verify
+rsa_pss_2048_sha256_mgf1_32_params_test.json	run	RSASSA-PSS verify
+rsa_pss_2048_sha256_mgf1_32_test.json	run	RSASSA-PSS verify
+rsa_pss_2048_sha256_mgf1sha1_20_test.json	run	RSASSA-PSS verify
+rsa_pss_2048_sha384_mgf1_48_test.json	run	RSASSA-PSS verify
+rsa_pss_2048_sha512_224_mgf1_28_test.json	run	RSASSA-PSS verify
+rsa_pss_2048_sha512_256_mgf1_32_test.json	run	RSASSA-PSS verify
+rsa_pss_2048_sha512_mgf1sha256_32_params_test.json	run	RSASSA-PSS verify
+rsa_pss_2048_shake128_test.json	run	RSASSA-PSS verify with SHAKE as hash and as MGF (RFC 8692)
+rsa_pss_2048_shake256_test.json	run	RSASSA-PSS verify with SHAKE as hash and as MGF (RFC 8692)
+rsa_pss_3072_sha256_mgf1_32_params_test.json	run	RSASSA-PSS verify
+rsa_pss_3072_sha256_mgf1_32_test.json	run	RSASSA-PSS verify
+rsa_pss_3072_shake128_test.json	run	RSASSA-PSS verify with SHAKE as hash and as MGF (RFC 8692)
+rsa_pss_3072_shake256_test.json	run	RSASSA-PSS verify with SHAKE as hash and as MGF (RFC 8692)
+rsa_pss_4096_sha256_mgf1_32_test.json	run	RSASSA-PSS verify
+rsa_pss_4096_sha384_mgf1_48_test.json	run	RSASSA-PSS verify
+rsa_pss_4096_sha512_mgf1_32_params_test.json	run	RSASSA-PSS verify
+rsa_pss_4096_sha512_mgf1_32_test.json	run	RSASSA-PSS verify
+rsa_pss_4096_sha512_mgf1_64_params_test.json	run	RSASSA-PSS verify
+rsa_pss_4096_sha512_mgf1_64_test.json	run	RSASSA-PSS verify
+rsa_pss_4096_shake256_test.json	run	RSASSA-PSS verify with SHAKE as hash and as MGF (RFC 8692)
+rsa_pss_misc_params_test.json	run	RSASSA-PSS verify; groups whose hash is outside rsa::HashAlg are executed and must be refused
+rsa_pss_misc_test.json	run	RSASSA-PSS verify; groups whose hash is outside rsa::HashAlg are executed and must be refused
+rsa_signature_2048_sha224_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_2048_sha256_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_2048_sha384_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_2048_sha3_224_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_2048_sha3_256_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_2048_sha3_384_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_2048_sha3_512_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_2048_sha512_224_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_2048_sha512_256_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_2048_sha512_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_3072_sha256_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_3072_sha384_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_3072_sha3_256_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_3072_sha3_384_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_3072_sha3_512_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_3072_sha512_256_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_3072_sha512_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_4096_sha256_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_4096_sha384_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_4096_sha512_256_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_4096_sha512_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_8192_sha256_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_8192_sha384_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_signature_8192_sha512_test.json	run	RSASSA-PKCS1-v1_5 verify (strict and missing-NULL opt-in)
+rsa_three_primes_oaep_2048_sha1_mgf1sha1_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_three_primes_oaep_3072_sha224_mgf1sha224_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+rsa_three_primes_oaep_4096_sha256_mgf1sha256_test.json	run	RSAES-OAEP decrypt (and encrypt of the file's message under the key's public part)
+x25519_asn_test.json	excluded	keys only as ASN.1 DER; the crate parses no SPKI/PKCS#8 and the file has no raw key field
+x25519_jwk_test.json	excluded	keys only as JWK objects; the crate parses no JWK and the file has no raw key field
+x25519_pem_test.json	excluded	keys only as PEM strings; the crate parses no PEM and the file has no raw key field
+x25519_test.json	run	X25519 with raw keys
+ecdh_brainpoolP224r1_test.json	run	ECDH; the public key is an SPKI that the test unwraps with its own parser (a wrong curve or encoding is refused)
+ecdh_brainpoolP256r1_test.json	run	ECDH; the public key is an SPKI that the test unwraps with its own parser (a wrong curve or encoding is refused)
+ecdh_brainpoolP320r1_test.json	run	ECDH; the public key is an SPKI that the test unwraps with its own parser (a wrong curve or encoding is refused)
+ecdh_brainpoolP384r1_test.json	run	ECDH; the public key is an SPKI that the test unwraps with its own parser (a wrong curve or encoding is refused)
+ecdh_brainpoolP512r1_test.json	run	ECDH; the public key is an SPKI that the test unwraps with its own parser (a wrong curve or encoding is refused)
+ecdh_secp224r1_ecpoint_test.json	run	ECDH with raw SEC1 points
+ecdh_secp224r1_test.json	run	ECDH; the public key is an SPKI that the test unwraps with its own parser (a wrong curve or encoding is refused)
+ecdsa_brainpoolP224r1_sha224_p1363_test.json	run	ECDSA signature verification
+ecdsa_brainpoolP224r1_sha224_test.json	run	ECDSA signature verification
+ecdsa_brainpoolP224r1_sha3_224_test.json	run	ECDSA signature verification
+ecdsa_brainpoolP256r1_sha256_p1363_test.json	run	ECDSA signature verification
+ecdsa_brainpoolP256r1_sha256_test.json	run	ECDSA signature verification
+ecdsa_brainpoolP256r1_sha3_256_test.json	run	ECDSA signature verification
+ecdsa_brainpoolP320r1_sha384_p1363_test.json	run	ECDSA signature verification
+ecdsa_brainpoolP320r1_sha384_test.json	run	ECDSA signature verification
+ecdsa_brainpoolP320r1_sha3_384_test.json	run	ECDSA signature verification
+ecdsa_brainpoolP384r1_sha384_p1363_test.json	run	ECDSA signature verification
+ecdsa_brainpoolP384r1_sha384_test.json	run	ECDSA signature verification
+ecdsa_brainpoolP384r1_sha3_384_test.json	run	ECDSA signature verification
+ecdsa_brainpoolP512r1_sha3_512_test.json	run	ECDSA signature verification
+ecdsa_brainpoolP512r1_sha512_p1363_test.json	run	ECDSA signature verification
+ecdsa_brainpoolP512r1_sha512_test.json	run	ECDSA signature verification
+ecdsa_secp192r1_sha256_p1363_test.json	run	ECDSA signature verification
+ecdsa_secp192r1_sha256_test.json	run	ECDSA signature verification
+ecdsa_secp224r1_sha224_p1363_test.json	run	ECDSA signature verification
+ecdsa_secp224r1_sha224_test.json	run	ECDSA signature verification
+ecdsa_secp224r1_sha256_p1363_test.json	run	ECDSA signature verification
+ecdsa_secp224r1_sha256_test.json	run	ECDSA signature verification
+ecdsa_secp224r1_sha3_224_test.json	run	ECDSA signature verification
+ecdsa_secp224r1_sha3_256_test.json	run	ECDSA signature verification
+ecdsa_secp224r1_sha3_512_test.json	run	ECDSA signature verification
+ecdsa_secp224r1_sha512_p1363_test.json	run	ECDSA signature verification
+ecdsa_secp224r1_sha512_test.json	run	ECDSA signature verification
+ecdsa_secp224r1_shake128_p1363_test.json	run	ECDSA signature verification
+ecdsa_secp224r1_shake128_test.json	run	ECDSA signature verification
+x448_asn_test.json	excluded	keys only as ASN.1 DER; the crate parses no SPKI/PKCS#8 and the file has no raw key field
+x448_jwk_test.json	excluded	keys only as JWK objects; the crate parses no JWK and the file has no raw key field
+x448_pem_test.json	excluded	keys only as PEM strings; the crate parses no PEM and the file has no raw key field
+x448_test.json	run	X448 with raw keys
+dsa_2048_224_sha224_p1363_test.json	run	DSA signature verification, with the group and key of the file; DER and P1363
+dsa_2048_224_sha224_test.json	run	DSA signature verification, with the group and key of the file; DER and P1363
+dsa_2048_224_sha256_p1363_test.json	run	DSA signature verification, with the group and key of the file; DER and P1363
+dsa_2048_224_sha256_test.json	run	DSA signature verification, with the group and key of the file; DER and P1363
+dsa_2048_256_sha256_p1363_test.json	run	DSA signature verification, with the group and key of the file; DER and P1363
+dsa_2048_256_sha256_test.json	run	DSA signature verification, with the group and key of the file; DER and P1363
+dsa_3072_256_sha256_p1363_test.json	run	DSA signature verification, with the group and key of the file; DER and P1363
+dsa_3072_256_sha256_test.json	run	DSA signature verification, with the group and key of the file; DER and P1363

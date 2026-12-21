@@ -1,0 +1,27 @@
+[package]
+name = "pemkit"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "PEM (RFC 7468) and PKCS #8, PKCS #1 and SEC1 private key reading and writing for no_std Rust, no I/O and no third-party dependency."
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/b1tninja-labs/pemkit"
+keywords = ["pem", "pkcs8", "pkcs1", "sec1", "no-std"]
+categories = ["encoding", "cryptography", "no-std"]
+# The published package is the library, its README and its licence, nothing else: no fixtures (the tests carry
+# throwaway private keys and encrypted keys), no extras, no notes. `docs/notes/packaging.md` records the list.
+include = ["src/**/*.rs", "README.md", "LICENSE", "Cargo.toml"]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+
+# First-party sibling path dependency only, no crates.io dependency of any kind: `berkit` is the portfolio's own
+# ASN.1 BER and DER crate, a sibling checkout at ../berkit (see AGENTS.md and docs/notes/dependencies.md).
+[dependencies]
+berkit = { version = "0.1.0", path = "../berkit/crates/berkit" }

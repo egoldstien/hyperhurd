@@ -1,0 +1,31 @@
+[package]
+name = "x509kit-cli"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "The command line of x509kit: dump, lint, crl and names for a PEM or DER certificate or CRL. A separate package so the x509kit core never depends on PEM reading or std."
+license = "Apache-2.0"
+publish = false
+
+[[bin]]
+name = "x509kit"
+path = "src/main.rs"
+
+# First-party sibling path dependencies only, no crates.io dependency of any kind. The checkouts sit beside the
+# x509kit repository: this package is at x509kit/extras/x509kit-cli, so x509kit is `../..` and pemkit and berkit are
+# `../../../pemkit` and `../../../berkit`. `[workspace]` below detaches the package from any workspace above it, so
+# the x509kit core crate's builds never resolve pemkit.
+[dependencies]
+x509kit = { path = "../.." }
+pemkit = { path = "../../../pemkit" }
+berkit = { path = "../../../berkit/crates/berkit" }
+
+[workspace]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

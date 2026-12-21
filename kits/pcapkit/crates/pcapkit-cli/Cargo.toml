@@ -1,0 +1,25 @@
+[package]
+name = "pcapkit-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Command-line tool to inspect, list and convert pcap and pcapng capture files."
+repository = "https://github.com/b1tninja-labs/pcapkit"
+
+readme = "README.md"
+keywords = ["pcap", "pcapng", "capture", "cli", "network"]
+categories = ["command-line-utilities", "network-programming"]
+include = ["src/**/*.rs", "/README.md", "/LICENSE", "/Cargo.toml"]
+
+[[bin]]
+name = "pcapkit"
+path = "src/main.rs"
+# The library is also called `pcapkit`; documenting both would collide in target/doc.
+doc = false
+
+[dependencies]
+pcapkit = { path = "../pcapkit" }
+
+[lints]
+workspace = true

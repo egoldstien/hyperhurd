@@ -1,0 +1,26 @@
+[package]
+name = "fatkit-allocprobe"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Test-only probe for fatkit: a counting global allocator that checks no input field sizes an allocation (ROADMAP fat.hostile.alloc)."
+license = "Apache-2.0"
+# Never published: it exists to hold the one `unsafe` impl the fatkit crate itself must not contain.
+publish = false
+
+[dev-dependencies]
+fatkit = { path = ".." }
+
+[lints.rust]
+# `deny`, not `forbid`: forbid cannot be lifted for one file. The only `allow(unsafe_code)` in this
+# crate is in src/counting_alloc.rs; `tests/unsafe_scope.rs` checks that this stays true.
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+undocumented_unsafe_blocks = "warn"
+
+# Its own workspace root: it is not a member of the `fatkit` package that contains it.
+[workspace]

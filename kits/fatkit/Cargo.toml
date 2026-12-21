@@ -1,0 +1,28 @@
+[package]
+name = "fatkit"
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.85"
+description = "Read-only, sans-I/O FAT12/FAT16/FAT32 volume reader: list directories, resolve long names and read files from a volume you supply as bytes."
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/b1tninja-labs/fatkit"
+keywords = ["fat", "fat32", "filesystem", "no-std", "forensics"]
+categories = ["filesystem", "parser-implementations", "no-std"]
+# An allow-list, so nothing new ships by accident: no volume image, no fixture output, no capture, no fetched
+# specification text, no agent instructions. `fatkit-cli/` and `fatkit-allocprobe/` are packages of their own.
+include = [
+    "src/**", "tests/**", "README.md", "CHANGELOG.md", "LICENSE", "PLAN.md", "ROADMAP.md", "CONTRIBUTING.md",
+    "docs/layout.md", "docs/msrv.md", "docs/sources.md", "docs/publishing.md",
+    "tools/make_fixtures.ps1", "tools/populate.py",
+    "clippy.toml", "rustfmt.toml", "rust-toolchain.toml",
+]
+
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

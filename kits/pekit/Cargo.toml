@@ -1,0 +1,25 @@
+[package]
+name = "pekit"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Read-only, sans-I/O PE/COFF reader: headers, sections, the certificate table and the Authenticode image digest, for .efi applications and Windows binaries"
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/b1tninja-labs/pekit"
+keywords = ["pe", "coff", "authenticode", "uefi", "parser"]
+categories = ["parser-implementations", "no-std"]
+# An allow-list, so nothing new ships by accident. Not shipped: agent instructions, the plan and CI files.
+include = [
+    "src/**", "tests/**", "README.md", "CHANGELOG.md", "LICENSE", "ROADMAP.md", "CONTRIBUTING.md",
+    "docs/layout.md", "docs/msrv.md", "docs/sources.md", "docs/publishing.md",
+    "clippy.toml", "rustfmt.toml", "rust-toolchain.toml",
+]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

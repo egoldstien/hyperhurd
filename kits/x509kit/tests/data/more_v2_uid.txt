@@ -1,0 +1,29 @@
+Certificate:
+    Data:
+        Version: 2 (0x1)
+        Serial Number: 41 (0x29)
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: C=US, O=V2 Oracle, CN=Unique Identifiers
+        Validity
+            Not Before: Dec  5 07:45:54 2026 GMT
+            Not After : Dec  2 07:45:54 2036 GMT
+        Subject: C=US, O=V2 Oracle, CN=Unique Identifiers
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit)
+                pub:
+                    04:62:b7:02:1a:f8:fd:b7:cb:a2:b6:e7:b8:4a:32:
+                    38:d2:92:42:b6:3c:cf:07:ed:33:c1:ee:41:e0:f6:
+                    e6:bd:72:4f:ae:5a:12:d5:dd:88:25:37:70:c9:16:
+                    d0:e3:e1:b1:5a:dc:ce:69:13:0d:72:bd:bf:40:e3:
+                    cf:a8:87:ef:ae
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        Issuer Unique ID:             a1:b2:c3:d4:e5
+        Subject Unique ID:             01:23:45:67:89:ab:cd:f0
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:45:02:20:40:15:b5:0a:33:cc:42:53:51:43:08:a9:f0:f4:
+        bb:34:d5:e6:34:5f:55:92:ed:28:c3:ff:3d:b7:8b:12:c9:65:
+        02:21:00:dc:57:8a:af:30:43:2b:9c:82:0f:06:5d:ba:e6:39:
+        84:52:7c:5e:4d:1d:db:ed:af:3a:53:1f:f7:22:b1:92:53

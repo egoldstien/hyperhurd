@@ -1,0 +1,23 @@
+Certificate 1 of 1:
+Version: 3 (0x2)
+Serial Number: 8 (0x8)
+Signature Algorithm: id-Ed25519 (1.3.101.112)
+Issuer: CN=Ed Test
+Validity
+  Not Before: 2026-12-04T21:55:19Z
+  Not After : 2036-12-01T21:55:19Z
+Subject: CN=Ed Test
+Subject Public Key Info:
+  Public Key Algorithm: id-Ed25519 (1.3.101.112)
+  Ed25519 public key: 256 bits
+Extensions (4):
+  Subject Key Identifier (2.5.29.14):
+    7C:CA:C9:65:B2:1E:72:52:83:8F:46:0F:8C:6F:D9:E2:0F:69:43:77
+  Authority Key Identifier (2.5.29.35):
+    Key identifier: 7C:CA:C9:65:B2:1E:72:52:83:8F:46:0F:8C:6F:D9:E2:0F:69:43:77
+  Basic Constraints (2.5.29.19) critical:
+    CA: TRUE
+  Subject Alternative Name (2.5.29.17):
+    DNS:ed.example.com
+Signature Algorithm: id-Ed25519 (1.3.101.112)
+Signature Value: 512 bits, DA:5E:72:35:0B:28:1B:F5:C1:FF:13:1C:2C:70:1A:2B:...

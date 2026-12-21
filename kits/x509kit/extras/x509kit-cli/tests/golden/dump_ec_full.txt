@@ -1,0 +1,68 @@
+Certificate 1 of 1:
+Version: 3 (0x2)
+Serial Number: 4660 (0x1234)
+Signature Algorithm: ecdsa-with-SHA256 (1.2.840.10045.4.3.2)
+Issuer: CN=Full Test,OU=Unit,O=Example Org,C=US
+Validity
+  Not Before: 2026-12-04T21:55:12Z
+  Not After : 2036-12-01T21:55:12Z
+Subject: CN=Full Test,OU=Unit,O=Example Org,C=US
+Subject Public Key Info:
+  Public Key Algorithm: id-ecPublicKey (1.2.840.10045.2.1)
+  EC public key: curve secp256r1, 256 bits
+  Point form: Uncompressed
+Extensions (15):
+  Basic Constraints (2.5.29.19) critical:
+    CA: TRUE
+    Path length: 2
+  Key Usage (2.5.29.15) critical:
+    Digital Signature, Certificate Sign, CRL Sign
+  Extended Key Usage (2.5.29.37):
+    id-kp-serverAuth (1.3.6.1.5.5.7.3.1)
+    id-kp-clientAuth (1.3.6.1.5.5.7.3.2)
+    1.2.3.4
+  Subject Alternative Name (2.5.29.17):
+    DNS:example.com
+    email:a@example.com
+    IP:192.0.2.1
+    IP:2001:db8:0:0:0:0:0:1
+    URI:https://example.com/x
+    DirName:O=Dir Org,CN=Dir Name
+    RID:1.2.3.5
+    othername:1.2.3.6 (7 octets)
+  Subject Key Identifier (2.5.29.14):
+    78:4F:D1:1C:BE:C9:7A:3B:0E:AD:70:59:65:06:9F:A4:21:B7:B0:A0
+  Authority Key Identifier (2.5.29.35):
+    Key identifier: 78:4F:D1:1C:BE:C9:7A:3B:0E:AD:70:59:65:06:9F:A4:21:B7:B0:A0
+    Authority certificate issuer:
+      DirName:CN=Full Test,OU=Unit,O=Example Org,C=US
+    Authority certificate serial: 4660 (0x1234)
+  Name Constraints (2.5.29.30) critical:
+    Permitted:
+      DNS:.example.com
+      email:.example.com
+    Excluded:
+      IP:10.0.0.0/255.0.0.0
+  Certificate Policies (2.5.29.32):
+    Policy: 1.2.3.4
+    Policy: 1.2.3.4
+      CPS: http://example.com/cps
+      User notice: hello notice
+  Policy Mappings (2.5.29.33):
+    1.2.3.4 -> 1.2.3.5
+  Policy Constraints (2.5.29.36):
+    Require explicit policy: 2
+    Inhibit policy mapping: 1
+  Inhibit Any Policy (2.5.29.54):
+    Skip certificates: 3
+  CRL Distribution Points (2.5.29.31):
+    Distribution point:
+      Full name:
+        URI:http://example.com/a.crl
+  Authority Information Access (1.3.6.1.5.5.7.1.1):
+    id-ad-ocsp (1.3.6.1.5.5.7.48.1) - URI:http://ocsp.example.com
+    id-ad-caIssuers (1.3.6.1.5.5.7.48.2) - URI:http://example.com/ca.der
+  Unknown extension (1.2.3.99): 4 octets
+  Unknown extension (1.2.3.98) critical: 2 octets
+Signature Algorithm: ecdsa-with-SHA256 (1.2.840.10045.4.3.2)
+Signature Value: 568 bits, 30:45:02:20:35:31:C0:DD:64:60:14:02:64:C3:A0:8B:...

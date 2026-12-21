@@ -1,0 +1,27 @@
+[package]
+name = "pemkit-crypt"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "The decryption extra for pemkit: PBES2 EncryptedPrivateKeyInfo and OpenSSL's legacy encrypted PEM, over tlskit's hash, HMAC and AES-CBC primitives. A separate package so the pemkit core never contains or depends on cryptography."
+license = "Apache-2.0"
+publish = false
+
+# First-party sibling path dependencies only, no crates.io dependency of any kind. The checkouts sit beside the
+# pemkit repository: this package is at pemkit/extras/pemkit-crypt, so pemkit is `../..` and tlskit and berkit are
+# `../../../tlskit` and `../../../berkit`. `[workspace]` below detaches the package from any workspace above it, so the
+# pemkit core crate's builds never resolve tlskit.
+[dependencies]
+pemkit = { path = "../.." }
+tlskit = { path = "../../../tlskit" }
+berkit = { path = "../../../berkit/crates/berkit" }
+
+[workspace]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

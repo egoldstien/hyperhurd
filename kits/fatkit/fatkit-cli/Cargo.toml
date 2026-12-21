@@ -1,0 +1,26 @@
+[package]
+name = "fatkit-cli"
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.85"
+description = "Read-only command-line tool for FAT12/16/32 volume images: partitions, info, ls, stat, cat and extract on raw, GPT, MBR and VHDX images, with JSON output."
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/b1tninja-labs/fatkit"
+keywords = ["fat", "fat32", "filesystem", "cli", "forensics"]
+categories = ["command-line-utilities", "filesystem"]
+# An allow-list, so nothing new ships by accident.
+include = ["src/**", "tests/**", "README.md"]
+
+[dependencies]
+fatkit = { version = "0.1.1", path = ".." }
+diskkit = "0.1"
+vhdkit = "0.1"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

@@ -1,0 +1,32 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number: 8 (0x8)
+        Signature Algorithm: ED25519
+        Issuer: CN=Ed Test
+        Validity
+            Not Before: Dec  4 21:55:19 2026 GMT
+            Not After : Dec  1 21:55:19 2036 GMT
+        Subject: CN=Ed Test
+        Subject Public Key Info:
+            Public Key Algorithm: ED25519
+                ED25519 Public-Key:
+                pub:
+                    28:d6:bf:be:50:04:3e:63:23:9c:89:a3:a7:46:14:
+                    5a:ce:13:a2:15:1c:00:6f:76:71:63:12:f8:1f:0c:
+                    27:c6
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                7C:CA:C9:65:B2:1E:72:52:83:8F:46:0F:8C:6F:D9:E2:0F:69:43:77
+            X509v3 Authority Key Identifier: 
+                7C:CA:C9:65:B2:1E:72:52:83:8F:46:0F:8C:6F:D9:E2:0F:69:43:77
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+            X509v3 Subject Alternative Name: 
+                DNS:ed.example.com
+    Signature Algorithm: ED25519
+    Signature Value:
+        da:5e:72:35:0b:28:1b:f5:c1:ff:13:1c:2c:70:1a:2b:36:47:
+        96:61:17:40:e2:b5:fc:da:5c:0a:1b:b9:a3:53:d1:6b:00:e4:
+        87:9c:43:fe:ac:03:15:17:52:e3:43:59:82:fd:85:ba:6a:b9:
+        4a:c5:e1:51:1f:11:94:47:80:07

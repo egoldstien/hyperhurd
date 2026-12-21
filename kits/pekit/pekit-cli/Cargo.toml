@@ -1,0 +1,27 @@
+[package]
+name = "pekit-cli"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Prints a PE file's headers, sections, certificate table and Authenticode digest as JSON, using pekit."
+license = "Apache-2.0"
+repository = "https://github.com/b1tninja-labs/pekit"
+readme = "README.md"
+keywords = ["pe", "authenticode", "uefi", "cli", "coff"]
+categories = ["command-line-utilities", "parser-implementations"]
+include = ["src/**", "tests/**", "README.md", "LICENSE", "clippy.toml", "rustfmt.toml", "rust-toolchain.toml"]
+
+[[bin]]
+name = "pekit"
+path = "src/main.rs"
+
+[dependencies]
+pekit = { path = "..", version = "0.1.0" }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

@@ -3,6 +3,84 @@
 version = 4
 
 [[package]]
+name = "berkit"
+version = "0.1.0"
+
+[[package]]
+name = "berkit-cli"
+version = "0.1.0"
+dependencies = [
+ "berkit",
+]
+
+[[package]]
+name = "berkit-import-placeholder"
+version = "0.0.0"
+
+[[package]]
+name = "bootkit"
+version = "0.1.0"
+dependencies = [
+ "diskkit 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "fatkit 0.1.0",
+ "ntfskit 0.1.1 (registry+https://github.com/rust-lang/crates.io-index)",
+ "pekit 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+]
+
+[[package]]
+name = "cryptokit"
+version = "0.1.0"
+
+[[package]]
+name = "cryptokit"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "205376fa61e9ffa0d7efa4720f45e0613192733aff098e3afe26f741f631819e"
+
+[[package]]
+name = "diskkit"
+version = "0.1.0"
+
+[[package]]
+name = "diskkit"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "95cb9ad14738271c45210daf32de0d6e151f1f7b4901db34b72de7d25fc167c1"
+
+[[package]]
+name = "efikit"
+version = "0.1.0"
+
+[[package]]
+name = "elfobjkit"
+version = "0.1.0"
+
+[[package]]
+name = "fatkit"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ce5dcf2cbf16856b7f8c0e584565a20235240a4f3efc31aa956ef0967315da66"
+
+[[package]]
+name = "fatkit"
+version = "0.1.1"
+
+[[package]]
+name = "httpkit"
+version = "0.1.0"
+
+[[package]]
+name = "httpkit-cli"
+version = "0.1.0"
+dependencies = [
+ "httpkit",
+]
+
+[[package]]
+name = "httpkit-import-placeholder"
+version = "0.0.0"
+
+[[package]]
 name = "hvworker"
 version = "0.1.0"
 dependencies = [
@@ -114,3 +192,149 @@ dependencies = [
 [[package]]
 name = "hvworker-vmbus"
 version = "0.1.0"
+
+[[package]]
+name = "imgkit"
+version = "0.1.0"
+
+[[package]]
+name = "isokit"
+version = "0.2.0"
+
+[[package]]
+name = "jsoncore"
+version = "0.1.0"
+
+[[package]]
+name = "jsoncore-import-placeholder"
+version = "0.0.0"
+
+[[package]]
+name = "ntfskit"
+version = "0.1.1"
+
+[[package]]
+name = "ntfskit"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1e659f37e6f9fa291f9dba67c8a57dd2980d74eb43de0063490701b56dede484"
+
+[[package]]
+name = "pcapkit"
+version = "0.1.0"
+
+[[package]]
+name = "pcapkit-cli"
+version = "0.1.0"
+dependencies = [
+ "pcapkit",
+]
+
+[[package]]
+name = "pcapkit-import-placeholder"
+version = "0.0.0"
+
+[[package]]
+name = "pekit"
+version = "0.1.0"
+
+[[package]]
+name = "pekit"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "91d312e80370ae34fa873b0f145b47e72af7e1e157ebff4d420a082871c129ef"
+
+[[package]]
+name = "pemkit"
+version = "0.1.0"
+dependencies = [
+ "berkit",
+]
+
+[[package]]
+name = "sbkit"
+version = "0.1.0"
+
+[[package]]
+name = "symkit"
+version = "0.1.0"
+dependencies = [
+ "cryptokit 0.1.0",
+ "pekit 0.1.0",
+]
+
+[[package]]
+name = "symkit-cli"
+version = "0.1.0"
+dependencies = [
+ "symkit-mcp",
+ "symkit-net",
+]
+
+[[package]]
+name = "symkit-import-placeholder"
+version = "0.0.0"
+
+[[package]]
+name = "symkit-mcp"
+version = "0.1.0"
+dependencies = [
+ "jsoncore",
+ "symkit",
+]
+
+[[package]]
+name = "symkit-net"
+version = "0.1.0"
+dependencies = [
+ "httpkit",
+ "symkit",
+]
+
+[[package]]
+name = "tlskit"
+version = "0.2.0"
+dependencies = [
+ "cryptokit 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "x509kit",
+]
+
+[[package]]
+name = "tlskit-cli"
+version = "0.2.0"
+dependencies = [
+ "tlskit",
+ "tlskit-io",
+ "tlskit-pki",
+]
+
+[[package]]
+name = "tlskit-io"
+version = "0.2.0"
+dependencies = [
+ "tlskit",
+]
+
+[[package]]
+name = "tlskit-pki"
+version = "0.2.0"
+dependencies = [
+ "pemkit",
+ "tlskit",
+ "x509kit",
+]
+
+[[package]]
+name = "vhdkit"
+version = "0.1.1"
+
+[[package]]
+name = "vmlinuxkit"
+version = "0.2.2"
+
+[[package]]
+name = "x509kit"
+version = "0.1.0"
+dependencies = [
+ "berkit",
+]

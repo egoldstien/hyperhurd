@@ -1,0 +1,30 @@
+       0  [APPLICATION 0] cons hl=3 l=133
+       3    [APPLICATION 1] cons hl=2 l=16
+       5      VisibleString prim hl=2 l=4 : "John"
+      11      VisibleString prim hl=2 l=1 : "P"
+      14      VisibleString prim hl=2 l=5 : "Smith"
+      21    [0] cons hl=2 l=10
+      23      VisibleString prim hl=2 l=8 : "Director"
+      33    [APPLICATION 2] prim hl=2 l=1 : 0x33
+      36    [1] cons hl=2 l=10
+      38      [APPLICATION 3] prim hl=2 l=8 : 0x3139373130393137
+      48    [2] cons hl=2 l=18
+      50      [APPLICATION 1] cons hl=2 l=16
+      52        VisibleString prim hl=2 l=4 : "Mary"
+      58        VisibleString prim hl=2 l=1 : "T"
+      61        VisibleString prim hl=2 l=5 : "Smith"
+      68    [3] cons hl=2 l=66
+      70      SET cons hl=2 l=31
+      72        [APPLICATION 1] cons hl=2 l=17
+      74          VisibleString prim hl=2 l=5 : "Ralph"
+      81          VisibleString prim hl=2 l=1 : "T"
+      84          VisibleString prim hl=2 l=5 : "Smith"
+      91        [0] cons hl=2 l=10
+      93          [APPLICATION 3] prim hl=2 l=8 : 0x3139353731313131
+     103      SET cons hl=2 l=31
+     105        [APPLICATION 1] cons hl=2 l=17
+     107          VisibleString prim hl=2 l=5 : "Susan"
+     114          VisibleString prim hl=2 l=1 : "B"
+     117          VisibleString prim hl=2 l=5 : "Jones"
+     124        [0] cons hl=2 l=10
+     126          [APPLICATION 3] prim hl=2 l=8 : 0x3139353930373137

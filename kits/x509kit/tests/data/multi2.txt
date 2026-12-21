@@ -1,0 +1,34 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number: 12 (0xc)
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: C=US, OU=U + CN=Long Common Name Here, O=Org
+        Validity
+            Not Before: Dec  4 22:00:23 2026 GMT
+            Not After : Dec  1 22:00:23 2036 GMT
+        Subject: C=US, OU=U + CN=Long Common Name Here, O=Org
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit)
+                pub:
+                    04:b4:94:be:04:ae:9d:cd:3e:95:f5:3b:83:1a:f9:
+                    0e:fc:c1:45:71:fe:ba:6d:cf:09:c4:55:86:c3:39:
+                    1e:2d:e9:10:e6:2d:06:9c:35:a3:ab:35:8f:cf:ff:
+                    a9:e0:8a:56:1f:58:a5:2c:c9:5c:31:fa:ee:b4:9a:
+                    10:d0:35:05:cb
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                1C:23:DA:78:4E:C4:9D:3B:7D:56:69:74:DC:A2:B5:5B:22:3E:E8:A5
+            X509v3 Authority Key Identifier: 
+                1C:23:DA:78:4E:C4:9D:3B:7D:56:69:74:DC:A2:B5:5B:22:3E:E8:A5
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:45:02:20:5f:cc:f6:44:fb:c7:03:4f:89:5c:60:e2:2f:d0:
+        15:a2:1d:3a:97:e4:cd:e1:72:50:5c:26:c3:2a:7f:00:57:0a:
+        02:21:00:f8:14:90:03:5e:c6:49:51:7d:16:c7:7b:ba:11:8e:
+        3f:95:e7:56:28:9c:af:2c:16:a0:7e:15:2f:24:b6:47:f9

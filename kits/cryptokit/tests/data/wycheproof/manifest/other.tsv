@@ -1,0 +1,138 @@
+file	status	reason
+a128cbc_hs256_test.json	excluded	JOSE composite AEAD, a construction the crate does not have; `cbc` and `hmac` are run on their own
+a192cbc_hs384_test.json	excluded	JOSE composite AEAD, a construction the crate does not have; `cbc` and `hmac` are run on their own
+a256cbc_hs512_test.json	excluded	JOSE composite AEAD, a construction the crate does not have; `cbc` and `hmac` are run on their own
+aead_aes_siv_cmac_test.json	run	every case, tests/wycheproof_siv.rs::aead_aes_siv_cmac; 900 cases computed (the RFC 5116 form: associated data, then the nonce, then the plaintext)
+aegis128_test.json	excluded	the algorithm is not implemented
+aegis128L_test.json	excluded	the algorithm is not implemented
+aegis256_test.json	excluded	the algorithm is not implemented
+aes_eax_test.json	excluded	the algorithm is not implemented
+aes_ff1_base10_test.json	excluded	the algorithm is not implemented
+aes_ff1_base16_test.json	excluded	the algorithm is not implemented
+aes_ff1_base26_test.json	excluded	the algorithm is not implemented
+aes_ff1_base32_test.json	excluded	the algorithm is not implemented
+aes_ff1_base36_test.json	excluded	the algorithm is not implemented
+aes_ff1_base45_test.json	excluded	the algorithm is not implemented
+aes_ff1_base62_test.json	excluded	the algorithm is not implemented
+aes_ff1_base64_test.json	excluded	the algorithm is not implemented
+aes_ff1_base85_test.json	excluded	the algorithm is not implemented
+aes_ff1_radix10_test.json	excluded	the algorithm is not implemented
+aes_ff1_radix16_test.json	excluded	the algorithm is not implemented
+aes_ff1_radix255_test.json	excluded	the algorithm is not implemented
+aes_ff1_radix256_test.json	excluded	the algorithm is not implemented
+aes_ff1_radix26_test.json	excluded	the algorithm is not implemented
+aes_ff1_radix32_test.json	excluded	the algorithm is not implemented
+aes_ff1_radix36_test.json	excluded	the algorithm is not implemented
+aes_ff1_radix45_test.json	excluded	the algorithm is not implemented
+aes_ff1_radix62_test.json	excluded	the algorithm is not implemented
+aes_ff1_radix64_test.json	excluded	the algorithm is not implemented
+aes_ff1_radix65535_test.json	excluded	the algorithm is not implemented
+aes_ff1_radix65536_test.json	excluded	the algorithm is not implemented
+aes_ff1_radix85_test.json	excluded	the algorithm is not implemented
+aes_gcm_siv_test.json	run	every case, tests/wycheproof_siv.rs::aes_gcm_siv; 202 cases computed
+aes_siv_cmac_test.json	run	every case, tests/wycheproof_siv.rs::aes_siv_cmac; 442 cases computed (deterministic form, no nonce string)
+aes_xts_test.json	excluded	file not vendored (UPSTREAM.tsv); AES-XTS is built since round 13 and tested against an OpenSSL oracle (tests/xts.rs, docs/sources.md)
+aria_cbc_pkcs5_test.json	excluded	the algorithm is not implemented
+aria_ccm_test.json	excluded	the algorithm is not implemented
+aria_cmac_test.json	excluded	the algorithm is not implemented
+aria_gcm_test.json	excluded	the algorithm is not implemented
+aria_kwp_test.json	excluded	the algorithm is not implemented
+aria_wrap_test.json	excluded	the algorithm is not implemented
+ascon128_test.json	excluded	the algorithm is not implemented
+ascon128a_test.json	excluded	the algorithm is not implemented
+ascon80pq_test.json	excluded	the algorithm is not implemented
+ascon_sp800_232_aead128_test.json	excluded	Ascon-AEAD128 is implemented (src/ascon.rs, round 10) but this file is not vendored in the tree; tests/ascon.rs::wycheproof_ascon_sp800_232_aead128 is the ignored stub (docs/notes/round10-umac-ascon-blake3-xaes.md)
+bls_hash_to_g2_test.json	excluded	the algorithm is not implemented
+bls_sig_g2_aggregate_verify_test.json	excluded	the algorithm is not implemented
+bls_sig_g2_basic_verify_test.json	excluded	the algorithm is not implemented
+bls_sig_g2_pop_verify_test.json	excluded	the algorithm is not implemented
+c2sp_chunked_encryption_aes_128_gcm_test.json	excluded	the chunked-encryption construction is not implemented
+c2sp_chunked_encryption_aes_256_gcm_test.json	excluded	the chunked-encryption construction is not implemented
+camellia_cbc_pkcs5_test.json	excluded	the algorithm is not implemented
+camellia_ccm_test.json	excluded	the algorithm is not implemented
+camellia_cmac_test.json	excluded	the algorithm is not implemented
+camellia_wrap_test.json	excluded	the algorithm is not implemented
+ec_prime_order_curves_test.json	excluded	a list of curve parameters; the curve constants of the crate are private
+ecdh_secp224r1_pem_test.json	excluded	keys only as PEM strings; the crate parses no PEM and the file has no raw point field
+ecdh_secp256k1_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdh_secp256k1_webcrypto_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdh_sect283k1_test.json	excluded	the curve is not implemented
+ecdh_sect283r1_test.json	excluded	the curve is not implemented
+ecdh_sect409k1_test.json	excluded	the curve is not implemented
+ecdh_sect409r1_test.json	excluded	the curve is not implemented
+ecdh_sect571k1_test.json	excluded	the curve is not implemented
+ecdh_sect571r1_test.json	excluded	the curve is not implemented
+ecdsa_secp160k1_sha256_p1363_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp160k1_sha256_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp160r1_sha256_p1363_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp160r1_sha256_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp160r2_sha256_p1363_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp160r2_sha256_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp192k1_sha256_p1363_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp192k1_sha256_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp224k1_sha224_p1363_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp224k1_sha224_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp224k1_sha256_p1363_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp224k1_sha256_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp256k1_sha256_bitcoin_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp256k1_sha256_p1363_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp256k1_sha256_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp256k1_sha3_256_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp256k1_sha3_512_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp256k1_sha512_p1363_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp256k1_sha512_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp256k1_shake128_p1363_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp256k1_shake128_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp256k1_shake256_p1363_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ecdsa_secp256k1_shake256_test.json	excluded	the base point and order are in no served specification (SEC 2 is not served; rg over the served corpora found neither), so the curve is not built (docs/notes/ec-curves.md)
+ed25519_to_x25519_test.json	excluded	no conversion of an Ed25519 key to X25519 is built
+hmac_sm3_test.json	excluded	SM3 is not implemented
+hpke_mlkem1024_decrypt_test.json	excluded	HPKE is not implemented
+hpke_mlkem1024_encap_test.json	excluded	HPKE is not implemented
+hpke_mlkem1024_sequence_test.json	excluded	HPKE is not implemented
+hpke_mlkem512_decrypt_test.json	excluded	HPKE is not implemented
+hpke_mlkem512_encap_test.json	excluded	HPKE is not implemented
+hpke_mlkem512_sequence_test.json	excluded	HPKE is not implemented
+hpke_mlkem768_decrypt_test.json	excluded	HPKE is not implemented
+hpke_mlkem768_encap_test.json	excluded	HPKE is not implemented
+hpke_mlkem768_sequence_test.json	excluded	HPKE is not implemented
+hpke_x25519_decrypt_test.json	excluded	HPKE is not implemented
+hpke_x25519_encap_test.json	excluded	HPKE is not implemented
+hpke_x25519_sequence_test.json	excluded	HPKE is not implemented
+json_web_crypto_test.json	excluded	JOSE message and key formats are not parsed
+json_web_encryption_test.json	excluded	JOSE message and key formats are not parsed
+json_web_key_test.json	excluded	JOSE message and key formats are not parsed
+json_web_signature_test.json	excluded	JOSE message and key formats are not parsed
+morus1280_test.json	excluded	the algorithm is not implemented
+morus640_test.json	excluded	the algorithm is not implemented
+pbes2_hmacsha1_aes_128_test.json	excluded	composite PBES2: PBKDF2 (row kdf.pbkdf2, built) plus AES-CBC under an ASN.1 AlgorithmIdentifier; this crate has no PBES2 parameter parser
+pbes2_hmacsha1_aes_192_test.json	excluded	composite PBES2: PBKDF2 (row kdf.pbkdf2, built) plus AES-CBC under an ASN.1 AlgorithmIdentifier; this crate has no PBES2 parameter parser
+pbes2_hmacsha1_aes_256_test.json	excluded	composite PBES2: PBKDF2 (row kdf.pbkdf2, built) plus AES-CBC under an ASN.1 AlgorithmIdentifier; this crate has no PBES2 parameter parser
+pbes2_hmacsha224_aes_128_test.json	excluded	composite PBES2: PBKDF2 (row kdf.pbkdf2, built) plus AES-CBC under an ASN.1 AlgorithmIdentifier; this crate has no PBES2 parameter parser
+pbes2_hmacsha224_aes_192_test.json	excluded	composite PBES2: PBKDF2 (row kdf.pbkdf2, built) plus AES-CBC under an ASN.1 AlgorithmIdentifier; this crate has no PBES2 parameter parser
+pbes2_hmacsha224_aes_256_test.json	excluded	composite PBES2: PBKDF2 (row kdf.pbkdf2, built) plus AES-CBC under an ASN.1 AlgorithmIdentifier; this crate has no PBES2 parameter parser
+pbes2_hmacsha256_aes_128_test.json	excluded	composite PBES2: PBKDF2 (row kdf.pbkdf2, built) plus AES-CBC under an ASN.1 AlgorithmIdentifier; this crate has no PBES2 parameter parser
+pbes2_hmacsha256_aes_192_test.json	excluded	composite PBES2: PBKDF2 (row kdf.pbkdf2, built) plus AES-CBC under an ASN.1 AlgorithmIdentifier; this crate has no PBES2 parameter parser
+pbes2_hmacsha256_aes_256_test.json	excluded	composite PBES2: PBKDF2 (row kdf.pbkdf2, built) plus AES-CBC under an ASN.1 AlgorithmIdentifier; this crate has no PBES2 parameter parser
+pbes2_hmacsha384_aes_128_test.json	excluded	composite PBES2: PBKDF2 (row kdf.pbkdf2, built) plus AES-CBC under an ASN.1 AlgorithmIdentifier; this crate has no PBES2 parameter parser
+pbes2_hmacsha384_aes_192_test.json	excluded	composite PBES2: PBKDF2 (row kdf.pbkdf2, built) plus AES-CBC under an ASN.1 AlgorithmIdentifier; this crate has no PBES2 parameter parser
+pbes2_hmacsha384_aes_256_test.json	excluded	composite PBES2: PBKDF2 (row kdf.pbkdf2, built) plus AES-CBC under an ASN.1 AlgorithmIdentifier; this crate has no PBES2 parameter parser
+pbes2_hmacsha512_aes_128_test.json	excluded	composite PBES2: PBKDF2 (row kdf.pbkdf2, built) plus AES-CBC under an ASN.1 AlgorithmIdentifier; this crate has no PBES2 parameter parser
+pbes2_hmacsha512_aes_192_test.json	excluded	composite PBES2: PBKDF2 (row kdf.pbkdf2, built) plus AES-CBC under an ASN.1 AlgorithmIdentifier; this crate has no PBES2 parameter parser
+pbes2_hmacsha512_aes_256_test.json	excluded	composite PBES2: PBKDF2 (row kdf.pbkdf2, built) plus AES-CBC under an ASN.1 AlgorithmIdentifier; this crate has no PBES2 parameter parser
+primality_test.json	excluded	no primality test in the public API
+ristretto255_scalar_invert_test.json	excluded	the algorithm is not implemented
+seed_ccm_test.json	excluded	the algorithm is not implemented
+seed_gcm_test.json	excluded	the algorithm is not implemented
+seed_wrap_test.json	excluded	the algorithm is not implemented
+siphash_1_3_test.json	excluded	the algorithm is not implemented
+siphash_2_4_test.json	excluded	the algorithm is not implemented
+siphash_4_8_test.json	excluded	the algorithm is not implemented
+siphashx_2_4_test.json	excluded	the algorithm is not implemented
+siphashx_4_8_test.json	excluded	the algorithm is not implemented
+sm4_ccm_test.json	excluded	file not vendored (UPSTREAM.tsv); SM4 is built since round 13: RFC 8998 appendix A and an OpenSSL oracle (tests/sm.rs)
+sm4_gcm_test.json	excluded	file not vendored (UPSTREAM.tsv); SM4 is built since round 13: RFC 8998 appendix A and an OpenSSL oracle (tests/sm.rs)
+vmac_128_test.json	excluded	the algorithm is not implemented
+vmac_64_test.json	excluded	the algorithm is not implemented
+xchacha20_poly1305_secretstream_test.json	excluded	file not vendored (UPSTREAM.tsv); XChaCha20-Poly1305 is built since round 13 and tested against an OpenSSL-derived oracle (tests/xchacha.rs); the secretstream construction is libsodium's and is not built
+xchacha20_poly1305_test.json	excluded	file not vendored (UPSTREAM.tsv); XChaCha20-Poly1305 is built since round 13 and tested against an OpenSSL-derived oracle (tests/xchacha.rs); the secretstream construction is libsodium's and is not built

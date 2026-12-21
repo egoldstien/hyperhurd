@@ -1,0 +1,10 @@
+SEQUENCE cons hl=2 l=36
+  INTEGER prim hl=2 l=1 : 5
+  BOOLEAN prim hl=2 l=1 : TRUE
+  NULL prim hl=2 l=0
+  OBJECT IDENTIFIER prim hl=2 l=9 : 1.2.840.113549.1.1.11 (sha256WithRSAEncryption)
+  UTF8String prim hl=2 l=2 : "hi"
+  BIT STRING prim hl=2 l=2 : 3 bits, 5 unused, 0xa0
+  OCTET STRING prim hl=2 l=2 : 0x0102
+  [0] cons hl=2 l=3
+    INTEGER prim hl=2 l=1 : -1

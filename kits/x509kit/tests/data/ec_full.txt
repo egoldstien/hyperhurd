@@ -1,0 +1,71 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number: 4660 (0x1234)
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: C=US, O=Example Org, OU=Unit, CN=Full Test
+        Validity
+            Not Before: Dec  4 21:55:12 2026 GMT
+            Not After : Dec  1 21:55:12 2036 GMT
+        Subject: C=US, O=Example Org, OU=Unit, CN=Full Test
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit)
+                pub:
+                    04:af:28:56:67:f9:31:5d:67:76:25:db:50:0d:17:
+                    83:88:04:5f:db:33:72:7f:4c:59:9b:59:02:46:c0:
+                    7e:42:fd:5b:57:e0:83:38:71:30:ce:f0:29:97:ca:
+                    dc:0e:70:46:b0:61:3b:eb:52:a6:00:e6:39:69:e5:
+                    5e:d9:84:df:ea
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        X509v3 extensions:
+            X509v3 Basic Constraints: critical
+                CA:TRUE, pathlen:2
+            X509v3 Key Usage: critical
+                Digital Signature, Certificate Sign, CRL Sign
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication, TLS Web Client Authentication, 1.2.3.4
+            X509v3 Subject Alternative Name: 
+                DNS:example.com, email:a@example.com, IP Address:192.0.2.1, IP Address:2001:DB8:0:0:0:0:0:1, URI:https://example.com/x, DirName:/CN=Dir Name/O=Dir Org, Registered ID:1.2.3.5, othername: 1.2.3.6:hello
+            X509v3 Subject Key Identifier: 
+                78:4F:D1:1C:BE:C9:7A:3B:0E:AD:70:59:65:06:9F:A4:21:B7:B0:A0
+            X509v3 Authority Key Identifier: 
+                keyid:78:4F:D1:1C:BE:C9:7A:3B:0E:AD:70:59:65:06:9F:A4:21:B7:B0:A0
+                DirName:/C=US/O=Example Org/OU=Unit/CN=Full Test
+                serial:12:34
+            X509v3 Name Constraints: critical
+                Permitted:
+                  DNS:.example.com
+                  email:.example.com
+                Excluded:
+                  IP:10.0.0.0/255.0.0.0
+            X509v3 Certificate Policies: 
+                Policy: 1.2.3.4
+                Policy: 1.2.3.4
+                  CPS: http://example.com/cps
+                  User Notice:
+                    Explicit Text: hello notice
+            X509v3 Policy Mappings: 
+                1.2.3.4:1.2.3.5
+            X509v3 Policy Constraints: 
+                Require Explicit Policy:2, Inhibit Policy Mapping:1
+            X509v3 Inhibit Any Policy: 
+                3
+            X509v3 CRL Distribution Points: 
+                Full Name:
+                  URI:http://example.com/a.crl
+
+            Authority Information Access: 
+                OCSP - URI:http://ocsp.example.com
+                CA Issuers - URI:http://example.com/ca.der
+            1.2.3.99: 
+                ..hi
+            1.2.3.98: critical
+                ..
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:45:02:20:35:31:c0:dd:64:60:14:02:64:c3:a0:8b:f7:62:
+        bc:69:24:44:96:6a:81:e6:45:d7:f6:c0:b4:1b:80:38:8a:0c:
+        02:21:00:83:8e:f5:ce:fa:17:ec:2e:b7:78:0b:c7:6a:ba:6d:
+        f4:f7:36:bc:a7:91:7f:b3:14:70:3b:e2:04:f6:fa:c8:72

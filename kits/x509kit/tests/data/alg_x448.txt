@@ -1,0 +1,30 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            0d:41:97:eb:d3:b8:d5:6b:c3:b5:a1:f8:0b:d2:a5:66:59:0d:5b:db
+        Signature Algorithm: ED25519
+        Issuer: CN=X448
+        Validity
+            Not Before: Dec  5 01:16:28 2026 GMT
+            Not After : Nov 11 01:16:28 2126 GMT
+        Subject: CN=X448
+        Subject Public Key Info:
+            Public Key Algorithm: X448
+                X448 Public-Key:
+                pub:
+                    c3:ee:40:c9:69:b7:c8:56:f7:3a:ab:e7:8d:8e:3b:
+                    a8:ae:02:9d:f9:96:8d:c4:cc:f5:b4:18:b8:4e:73:
+                    aa:b1:24:c2:90:ef:59:55:f4:d9:af:4d:0c:04:a4:
+                    e7:6b:e5:41:f7:6b:97:a5:3e:e3:ec
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                26:ED:DA:95:02:5A:B3:A4:CA:CC:86:79:2E:2B:B7:FF:6B:EE:33:D0
+            X509v3 Authority Key Identifier: 
+                4B:56:CF:9E:CE:A4:F6:78:70:49:86:C5:60:3D:30:2D:44:5E:85:29
+    Signature Algorithm: ED25519
+    Signature Value:
+        19:3c:b6:b8:b8:4d:04:96:17:0d:02:2c:13:89:0d:db:7a:22:
+        5f:33:85:a2:fa:78:45:47:cf:00:81:7d:fb:10:af:73:2c:a4:
+        3b:30:65:e2:3b:76:88:d0:77:7c:d3:d7:62:90:b4:3e:b5:e7:
+        0c:d3:23:25:ed:8e:cb:b3:4d:0b

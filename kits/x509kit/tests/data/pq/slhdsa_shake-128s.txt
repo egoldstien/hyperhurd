@@ -1,0 +1,24 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            7a:aa:13:f3:d2:d9:29:3d:69:06:78:51:f3:d5:ba:47:38:d5:18:fa
+        Signature Algorithm: SLH-DSA-SHAKE-128s
+        Issuer: CN=SLH-DSA oracle
+        Validity
+            Not Before: Dec  6 13:13:21 2026 GMT
+            Not After : Nov 12 13:13:21 2126 GMT
+        Subject: CN=SLH-DSA oracle
+        Subject Public Key Info:
+            Public Key Algorithm: SLH-DSA-SHAKE-128s
+                SLH-DSA-SHAKE-128s Public-Key:
+                pub:
+                    7c:3c:8e:31:e2:49:00:7c:0c:7d:ae:e7:63:88:4f:
+                    96:65:67:54:6d:f3:2f:2c:15:ce:1f:9d:d8:a0:80:
+                    2f:df
+        X509v3 extensions:
+            X509v3 Key Usage: critical
+                Digital Signature, Certificate Sign
+            X509v3 Subject Key Identifier: 
+                BA:0E:EA:6F:EA:9C:E6:3B:18:33:90:7E:07:19:15:32:45:B2:91:6E
+    Signature Algorithm: SLH-DSA-SHAKE-128s

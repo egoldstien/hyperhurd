@@ -1,0 +1,75 @@
+Certificate Revocation List (CRL):
+        Version 2 (0x1)
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: C=US, O=Oracle CA, CN=CRL Oracle Root
+        Last Update: Dec  2 00:00:00 2026 GMT
+        Next Update: Dec  3 00:00:00 2026 GMT
+        CRL extensions:
+            X509v3 Authority Key Identifier: 
+                47:90:C0:30:9A:04:15:95:29:7F:52:D0:1B:DE:12:A0:F1:63:11:2D
+            X509v3 Issuing Distribution Point: critical
+                Full Name:
+                  URI:http://crl.example.com/user.crl
+                Only User Certificates
+                Only Some Reasons:
+                  Key Compromise, CA Compromise
+
+            X509v3 Delta CRL Indicator: critical
+                5
+            X509v3 CRL Number: 
+                2
+Revoked Certificates:
+    Serial Number: 00
+        Revocation Date: Nov 27 15:57:03 2024 GMT
+        CRL entry extensions:
+            X509v3 CRL Reason Code: 
+                Unspecified
+    Serial Number: 0A
+        Revocation Date: Nov 19 15:57:03 2024 GMT
+        CRL entry extensions:
+            X509v3 CRL Reason Code: 
+                Key Compromise
+            Invalidity Date: 
+                Nov  1 00:00:00 2024 GMT
+    Serial Number: 0B
+        Revocation Date: Nov 20 15:57:03 2024 GMT
+        CRL entry extensions:
+            X509v3 CRL Reason Code: 
+                CA Compromise
+            Invalidity Date: 
+                Nov  2 00:00:00 2024 GMT
+    Serial Number: 0C
+        Revocation Date: Nov 21 15:57:03 2024 GMT
+        CRL entry extensions:
+            X509v3 CRL Reason Code: 
+                Affiliation Changed
+    Serial Number: 0D
+        Revocation Date: Nov 22 15:57:03 2024 GMT
+        CRL entry extensions:
+            X509v3 CRL Reason Code: 
+                Certificate Hold
+            Hold Instruction Code: 
+                2.2.840.10040.2.2
+    Serial Number: 0E
+        Revocation Date: Nov 23 15:57:03 2024 GMT
+    Serial Number: 7F
+        Revocation Date: Nov 24 15:57:03 2024 GMT
+        CRL entry extensions:
+            X509v3 CRL Reason Code: 
+                Remove From CRL
+    Serial Number: 0100
+        Revocation Date: Nov 26 15:57:03 2024 GMT
+        CRL entry extensions:
+            X509v3 CRL Reason Code: 
+                Cessation Of Operation
+    Serial Number: FF00112233445566778899
+        Revocation Date: Nov 25 15:57:03 2024 GMT
+        CRL entry extensions:
+            X509v3 CRL Reason Code: 
+                Superseded
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:45:02:20:10:32:2a:2d:5b:32:c4:cd:2f:80:7f:c9:3f:f8:
+        79:23:c5:07:4f:68:41:88:c2:32:b4:f9:5e:77:1e:4c:39:35:
+        02:21:00:cb:8c:c4:99:7f:f7:0f:23:d9:c8:82:fe:78:cb:6f:
+        4c:af:64:c8:10:90:3b:a4:af:68:06:f8:b4:db:8c:33:79

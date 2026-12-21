@@ -1,0 +1,17 @@
+Certificate Revocation List (CRL):
+        Version 2 (0x1)
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: C=US, O=Oracle CA, CN=CRL Oracle Root
+        Last Update: Dec  1 00:00:00 2026 GMT
+        Next Update: Dec 31 00:00:00 2026 GMT
+Revoked Certificates:
+    Serial Number: 0E
+        Revocation Date: Nov 23 15:57:03 2024 GMT
+    Serial Number: 0F
+        Revocation Date: Nov 24 15:57:03 2024 GMT
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:44:02:20:62:14:24:50:7b:4a:5a:d1:75:be:56:b5:9e:b5:
+        39:68:7b:cf:4c:85:82:82:39:60:d9:da:da:b3:72:e7:a5:37:
+        02:20:1e:19:ec:5a:90:41:67:78:49:bc:24:10:4d:24:1a:89:
+        1c:05:19:86:bb:35:12:73:bb:88:c8:98:91:aa:ac:56

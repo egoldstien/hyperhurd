@@ -1,0 +1,57 @@
+       0  SEQUENCE cons hl=4 l=438
+       4    SEQUENCE cons hl=4 l=347
+       8      [0] cons hl=2 l=3
+      10        INTEGER prim hl=2 l=1 : 2
+      13      INTEGER prim hl=2 l=19 : positive 19 octets 0x066c9fd5749736663f3b0b9ad9e89e7603f24a
+      34      SEQUENCE cons hl=2 l=10
+      36        OBJECT IDENTIFIER prim hl=2 l=8 : 1.2.840.10045.4.3.2 (ecdsa-with-SHA256)
+      46      SEQUENCE cons hl=2 l=57
+      48        SET cons hl=2 l=11
+      50          SEQUENCE cons hl=2 l=9
+      52            OBJECT IDENTIFIER prim hl=2 l=3 : 2.5.4.6 (id-at-countryName)
+      57            PrintableString prim hl=2 l=2 : "US"
+      61        SET cons hl=2 l=15
+      63          SEQUENCE cons hl=2 l=13
+      65            OBJECT IDENTIFIER prim hl=2 l=3 : 2.5.4.10 (id-at-organizationName)
+      70            PrintableString prim hl=2 l=6 : "Amazon"
+      78        SET cons hl=2 l=25
+      80          SEQUENCE cons hl=2 l=23
+      82            OBJECT IDENTIFIER prim hl=2 l=3 : 2.5.4.3 (id-at-commonName)
+      87            PrintableString prim hl=2 l=16 : "Amazon Root CA 3"
+     105      SEQUENCE cons hl=2 l=30
+     107        UTCTime prim hl=2 l=13 : "150526000000Z"
+     122        UTCTime prim hl=2 l=13 : "400526000000Z"
+     137      SEQUENCE cons hl=2 l=57
+     139        SET cons hl=2 l=11
+     141          SEQUENCE cons hl=2 l=9
+     143            OBJECT IDENTIFIER prim hl=2 l=3 : 2.5.4.6 (id-at-countryName)
+     148            PrintableString prim hl=2 l=2 : "US"
+     152        SET cons hl=2 l=15
+     154          SEQUENCE cons hl=2 l=13
+     156            OBJECT IDENTIFIER prim hl=2 l=3 : 2.5.4.10 (id-at-organizationName)
+     161            PrintableString prim hl=2 l=6 : "Amazon"
+     169        SET cons hl=2 l=25
+     171          SEQUENCE cons hl=2 l=23
+     173            OBJECT IDENTIFIER prim hl=2 l=3 : 2.5.4.3 (id-at-commonName)
+     178            PrintableString prim hl=2 l=16 : "Amazon Root CA 3"
+     196      SEQUENCE cons hl=2 l=89
+     198        SEQUENCE cons hl=2 l=19
+     200          OBJECT IDENTIFIER prim hl=2 l=7 : 1.2.840.10045.2.1 (id-ecPublicKey)
+     209          OBJECT IDENTIFIER prim hl=2 l=8 : 1.2.840.10045.3.1.7 (secp256r1)
+     219        BIT STRING prim hl=2 l=66 : 520 bits, 0 unused, 0x042997a7c6417fc00d9be8011b56c6f252a5ba2db212e8d22ed7fac9c5d8aa6d...
+     287      [3] cons hl=2 l=66
+     289        SEQUENCE cons hl=2 l=64
+     291          SEQUENCE cons hl=2 l=15
+     293            OBJECT IDENTIFIER prim hl=2 l=3 : 2.5.29.19 (id-ce-basicConstraints)
+     298            BOOLEAN prim hl=2 l=1 : TRUE
+     301            OCTET STRING prim hl=2 l=5 : 0x30030101ff
+     308          SEQUENCE cons hl=2 l=14
+     310            OBJECT IDENTIFIER prim hl=2 l=3 : 2.5.29.15 (id-ce-keyUsage)
+     315            BOOLEAN prim hl=2 l=1 : TRUE
+     318            OCTET STRING prim hl=2 l=4 : 0x03020186
+     324          SEQUENCE cons hl=2 l=29
+     326            OBJECT IDENTIFIER prim hl=2 l=3 : 2.5.29.14 (id-ce-subjectKeyIdentifier)
+     331            OCTET STRING prim hl=2 l=22 : 0x0414abb6dbd7069e37ac3086079170c79cc419b178c0
+     355    SEQUENCE cons hl=2 l=10
+     357      OBJECT IDENTIFIER prim hl=2 l=8 : 1.2.840.10045.4.3.2 (ecdsa-with-SHA256)
+     367    BIT STRING prim hl=2 l=73 : 576 bits, 0 unused, 0x3046022100e08592a317b78df92b06a593ac1a98686172fae1a1d0fb1c7860a6...
