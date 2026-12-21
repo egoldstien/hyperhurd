@@ -1,7 +1,8 @@
 # hyperhurd — the next steps
 
 Recorded 2026-12-21, when `D:\code\hvworker` (working tree at `1afb0de`) was copied here and
-re-founded as `hyperhurd`. Nothing below is done; the list is the order the work should go in.
+re-founded as `hyperhurd`. Step 2 (the monorepo import) is done; the rest is the order the work
+should go in.
 
 ## 1. Finish the rename (hvworker → hyperhurd)
 
@@ -11,24 +12,18 @@ docs) or keep `hvworker-*` crate names and rename only the repository-facing one
 header, `AGENTS.md`). The rename is mechanical but touches every crate; do it as one commit with
 `cargo test --workspace` before and after.
 
-## 2. Bring the kits in as workspace crates (the monorepo step)
+## 2. Bring the kits in as workspace crates (the monorepo step) — DONE
 
-The `*kit` family under `D:\code` are read-only, sans-I/O Rust libraries. The candidates that match
-the Hurd boot chain, in the order the chain needs them:
+All 21 `*kit` repositories under `D:\code` are imported into `kits/` (placeholder root + `crates/*`
+for the multi-crate ones; direct crates for the single-crate ones). The workspace root
+`Cargo.toml` lists every kit's crates explicitly. `cargo check --workspace` passes with 50
+packages. The `symkit` family (`symkit`, `symkit-net`, `symkit-mcp`, `symkit-cli`) now resolves its
+`jsoncore` and `httpkit` path dependencies inside the workspace instead of escaping to sibling
+repos. `cargo test -p symkit -p symkit-mcp -p symkit-net -p symkit-cli` passes.
 
-1. `bootkit` — boot artifacts already held as bytes (MBR, VBR, El Torito, GRUB, BLS, SBAT): the
-   `--ide-disk` / MBR path of `hvworker-boot`.
-2. `elfobjkit` — read-only ELF reader (program headers, symbols, notes): gnumach's ELF; replaces
-   the in-house `elf.rs` reading.
-3. `diskkit` — byte-source trait, partition tables (MBR/GPT/Apple): disk plumbing for the IDE and
-   virtio-blk models.
-4. `fatkit`, `isokit`, `vhdkit`, `imgkit` — volume readers for the images under `D:\hurd`.
-5. `vmlinuxkit` — kernel-image identification from bytes.
-6. `machinekit` — VM machine state, for the control-plane direction.
-
-Each is a path dependency plus a `[workspace.dependencies]` entry; one `cargo test --workspace`
-gates each addition. Do not pull all of them in at once — the first three are the ones the current
-Hurd chain actually touches.
+What remains for the Hurd chain specifically: wire the kit crates into `hvworker-boot` (bootkit,
+elfobjkit, diskkit) and the image readers (fatkit, isokit, vhdkit, imgkit) as actual path
+dependencies of the hvworker crates, replacing the in-house readers one at a time.
 
 ## 3. The Hurd boot chain itself
 
