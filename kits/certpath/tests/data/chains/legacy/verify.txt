@@ -1,0 +1,8 @@
+== t61-leaf
+t61-leaf.pem: OK
+== bmp-leaf
+bmp-leaf.pem: OK
+== t61-leaf against t61c-root
+C=US, CN=Leaf t61
+error 20 at 0 depth lookup: unable to get local issuer certificate
+error t61-leaf.pem: verification failed

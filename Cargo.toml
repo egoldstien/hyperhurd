@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/*", "kits/*", "kits/berkit/crates/*", "kits/httpkit/crates/*", "kits/jsoncore/crates/*", "kits/pcapkit/crates/*", "kits/symkit/crates/*", "kits/tlskit/tlskit-cli", "kits/tlskit/tlskit-io", "kits/tlskit/tlskit-pki"]
+members = ["crates/*", "kits/*", "kits/berkit/crates/*", "kits/cabkit/crates/*", "kits/certpath/extras/certpath-tlskit", "kits/httpkit/crates/*", "kits/jsoncore/crates/*", "kits/pcapkit/crates/*", "kits/symsrvkit/crates/*", "kits/tlskit/tlskit-cli", "kits/tlskit/tlskit-io", "kits/tlskit/tlskit-pki"]
 exclude = ["crates/hvworker-viewer"]
 
 [workspace.package]

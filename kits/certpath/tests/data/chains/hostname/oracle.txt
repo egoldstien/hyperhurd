@@ -1,0 +1,21 @@
+# openssl 3.5.6 verify -attime 1798761600 -CAfile <leaf> (self-signed, trusted by itself) -verify_hostname|-verify_ip <name> <leaf>
+# case<TAB>openssl result (OK or the error text). Run once, 2026-12-04; subjects: CN=host except cnonly and cnsan (their names).
+host wild www.example.com	wild.pem: OK
+host wild example.com	CN=host error 62 at 0 depth lookup: hostname mismatch error wild.pem: verification failed
+host wild a.b.example.com	CN=host error 62 at 0 depth lookup: hostname mismatch error wild.pem: verification failed
+host wild EXAMPLE.ORG	wild.pem: OK
+host partial foo.example.net	partial.pem: OK
+host partial f.example.net	partial.pem: OK
+host cnonly www.cn-only.example	cnonly.pem: OK
+host cnsan www.cn-san.example	CN=www.cn-san.example error 62 at 0 depth lookup: hostname mismatch error cnsan.pem: verification failed
+host cnsan other.example	cnsan.pem: OK
+host upper www.example.com	upper.pem: OK
+host uri voice.college.example	CN=host error 62 at 0 depth lookup: hostname mismatch error uri.pem: verification failed
+host wild2 a.b.example.com	CN=host error 62 at 0 depth lookup: hostname mismatch error wild2.pem: verification failed
+host wild2 a.b.example.org	CN=host error 62 at 0 depth lookup: hostname mismatch error wild2.pem: verification failed
+ip ip 192.0.2.1	ip.pem: OK
+ip ip 192.0.2.2	CN=host error 64 at 0 depth lookup: IP address mismatch error ip.pem: verification failed
+ip ip 2001:db8::1	ip.pem: OK
+ip ip 2001:0db8:0:0:0:0:0:1	ip.pem: OK
+ip ip ::ffff:192.0.2.1	CN=host error 64 at 0 depth lookup: IP address mismatch error ip.pem: verification failed
+ip ip 2001:db8::2	CN=host error 64 at 0 depth lookup: IP address mismatch error ip.pem: verification failed

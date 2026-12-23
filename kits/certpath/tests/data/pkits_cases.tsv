@@ -1,0 +1,58 @@
+# NIST PKITS 1.0.1 section 4 cases that need no revocation data, as recorded by pkix (D:/code/pkix/tests/pkits_cases.py, read there from PKITS.pdf on 2026-11-13). id, expected (V valid, I invalid), certificate stems nearest the anchor first, title.
+4.1.1	V	GoodCACert,ValidCertificatePathTest1EE	Valid Signatures Test1
+4.1.2	I	BadSignedCACert,InvalidCASignatureTest2EE	Invalid CA Signature Test2
+4.1.3	I	GoodCACert,InvalidEESignatureTest3EE	Invalid EE Signature Test3
+4.1.4	V	DSACACert,ValidDSASignaturesTest4EE	Valid DSA Signatures Test4
+4.1.5	V	DSACACert,DSAParametersInheritedCACert,ValidDSAParameterInheritanceTest5EE	Valid DSA Parameter Inheritance Test5
+4.1.6	I	DSACACert,InvalidDSASignatureTest6EE	Invalid DSA Signature Test6
+4.2.1	I	BadnotBeforeDateCACert,InvalidCAnotBeforeDateTest1EE	Invalid CA notBefore Date Test1
+4.2.2	I	GoodCACert,InvalidEEnotBeforeDateTest2EE	Invalid EE notBefore Date Test2
+4.2.3	V	GoodCACert,Validpre2000UTCnotBeforeDateTest3EE	Valid pre2000 UTC notBefore Date Test3
+4.2.4	V	GoodCACert,ValidGeneralizedTimenotBeforeDateTest4EE	Valid GeneralizedTime notBefore Date Test4
+4.2.5	I	BadnotAfterDateCACert,InvalidCAnotAfterDateTest5EE	Invalid CA notAfter Date Test5
+4.2.6	I	GoodCACert,InvalidEEnotAfterDateTest6EE	Invalid EE notAfter Date Test6
+4.2.7	I	GoodCACert,Invalidpre2000UTCEEnotAfterDateTest7EE	Invalid pre2000 UTC EE notAfter Date Test7
+4.2.8	V	GoodCACert,ValidGeneralizedTimenotAfterDateTest8EE	Valid GeneralizedTime notAfter Date Test8
+4.3.1	I	GoodCACert,InvalidNameChainingTest1EE	Invalid Name Chaining EE Test1
+4.3.2	I	NameOrderingCACert,InvalidNameChainingOrderTest2EE	Invalid Name Chaining Order Test2
+4.3.3	V	GoodCACert,ValidNameChainingWhitespaceTest3EE	Valid Name Chaining Whitespace Test3
+4.3.4	V	GoodCACert,ValidNameChainingWhitespaceTest4EE	Valid Name Chaining Whitespace Test4
+4.3.5	V	GoodCACert,ValidNameChainingCapitalizationTest5EE	Valid Name Chaining Capitalization Test5
+4.3.6	V	UIDCACert,ValidNameUIDsTest6EE	Valid Name Chaining UIDs Test6
+4.3.7	V	RFC3280MandatoryAttributeTypesCACert,ValidRFC3280MandatoryAttributeTypesTest7EE	Valid RFC3280 Mandatory Attribute Types Test7
+4.3.8	V	RFC3280OptionalAttributeTypesCACert,ValidRFC3280OptionalAttributeTypesTest8EE	Valid RFC3280 Optional Attribute Types Test8
+4.3.9	V	UTF8StringEncodedNamesCACert,ValidUTF8StringEncodedNamesTest9EE	Valid UTF8String Encoded Names Test9
+4.3.10	V	RolloverfromPrintableStringtoUTF8StringCACert,ValidRolloverfromPrintableStringtoUTF8StringTest10EE	Valid Rollover from PrintableString to UTF8String Test10
+4.3.11	V	UTF8StringCaseInsensitiveMatchCACert,ValidUTF8StringCaseInsensitiveMatchTest11EE	Valid UTF8String Case Insensitive Match Test11
+4.5.1	V	BasicSelfIssuedNewKeyCACert,BasicSelfIssuedNewKeyOldWithNewCACert,ValidBasicSelfIssuedOldWithNewTest1EE	Valid Basic Self-Issued Old With New Test1
+4.5.2	I	BasicSelfIssuedNewKeyCACert,BasicSelfIssuedNewKeyOldWithNewCACert,InvalidBasicSelfIssuedOldWithNewTest2EE	Invalid Basic Self-Issued Old With New Test2
+4.5.3	V	BasicSelfIssuedOldKeyCACert,BasicSelfIssuedOldKeyNewWithOldCACert,ValidBasicSelfIssuedNewWithOldTest3EE	Valid Basic Self-Issued New With Old Test3
+4.5.4	V	BasicSelfIssuedOldKeyCACert,BasicSelfIssuedOldKeyNewWithOldCACert,ValidBasicSelfIssuedNewWithOldTest4EE	Valid Basic Self-Issued New With Old Test4
+4.5.5	I	BasicSelfIssuedOldKeyCACert,BasicSelfIssuedOldKeyNewWithOldCACert,InvalidBasicSelfIssuedNewWithOldTest5EE	Invalid Basic Self-Issued New With Old Test5
+4.5.6	V	BasicSelfIssuedCRLSigningKeyCACert,BasicSelfIssuedCRLSigningKeyCRLCert,ValidBasicSelfIssuedCRLSigningKeyTest6EE	Valid Basic Self-Issued CRL Signing Key Test6
+4.5.7	I	BasicSelfIssuedCRLSigningKeyCACert,BasicSelfIssuedCRLSigningKeyCRLCert,InvalidBasicSelfIssuedCRLSigningKeyTest7EE	Invalid Basic Self-Issued CRL Signing Key Test7
+4.5.8	I	BasicSelfIssuedCRLSigningKeyCACert,BasicSelfIssuedCRLSigningKeyCRLCert,InvalidBasicSelfIssuedCRLSigningKeyTest8EE	Invalid Basic Self-Issued CRL Signing Key Test8
+4.6.1	I	MissingbasicConstraintsCACert,InvalidMissingbasicConstraintsTest1EE	Invalid Missing basicConstraints Test1
+4.6.2	I	basicConstraintsCriticalcAFalseCACert,InvalidcAFalseTest2EE	Invalid cA False Test2
+4.6.3	I	basicConstraintsNotCriticalcAFalseCACert,InvalidcAFalseTest3EE	Invalid cA False Test3
+4.6.4	V	basicConstraintsNotCriticalCACert,ValidbasicConstraintsNotCriticalTest4EE	Valid basicConstraints Not Critical Test4
+4.6.5	I	pathLenConstraint0CACert,pathLenConstraint0subCACert,InvalidpathLenConstraintTest5EE	Invalid pathLenConstraint Test5
+4.6.6	I	pathLenConstraint0CACert,pathLenConstraint0subCACert,InvalidpathLenConstraintTest6EE	Invalid pathLenConstraint Test6
+4.6.7	V	pathLenConstraint0CACert,ValidpathLenConstraintTest7EE	Valid pathLenConstraint Test7
+4.6.8	V	pathLenConstraint0CACert,ValidpathLenConstraintTest8EE	Valid pathLenConstraint Test8
+4.6.9	I	pathLenConstraint6CACert,pathLenConstraint6subCA0Cert,pathLenConstraint6subsubCA00Cert,InvalidpathLenConstraintTest9EE	Invalid pathLenConstraint Test9
+4.6.10	I	pathLenConstraint6CACert,pathLenConstraint6subCA0Cert,pathLenConstraint6subsubCA00Cert,InvalidpathLenConstraintTest10EE	Invalid pathLenConstraint Test10
+4.6.11	I	pathLenConstraint6CACert,pathLenConstraint6subCA1Cert,pathLenConstraint6subsubCA11Cert,pathLenConstraint6subsubsubCA11XCert,InvalidpathLenConstraintTest11EE	Invalid pathLenConstraint Test11
+4.6.12	I	pathLenConstraint6CACert,pathLenConstraint6subCA1Cert,pathLenConstraint6subsubCA11Cert,pathLenConstraint6subsubsubCA11XCert,InvalidpathLenConstraintTest12EE	Invalid pathLenConstraint Test12
+4.6.13	V	pathLenConstraint6CACert,pathLenConstraint6subCA4Cert,pathLenConstraint6subsubCA41Cert,pathLenConstraint6subsubsubCA41XCert,ValidpathLenConstraintTest13EE	Valid pathLenConstraint Test13
+4.6.14	V	pathLenConstraint6CACert,pathLenConstraint6subCA4Cert,pathLenConstraint6subsubCA41Cert,pathLenConstraint6subsubsubCA41XCert,ValidpathLenConstraintTest14EE	Valid pathLenConstraint Test14
+4.6.15	V	pathLenConstraint0CACert,pathLenConstraint0SelfIssuedCACert,ValidSelfIssuedpathLenConstraintTest15EE	Valid Self-Issued pathLenConstraint Test15
+4.6.16	I	pathLenConstraint0CACert,pathLenConstraint0SelfIssuedCACert,pathLenConstraint0subCA2Cert,InvalidSelfIssuedpathLenConstraintTest16EE	Invalid Self-Issued pathLenConstraint Test16
+4.6.17	V	pathLenConstraint1CACert,pathLenConstraint1SelfIssuedCACert,pathLenConstraint1subCACert,pathLenConstraint1SelfIssuedsubCACert,ValidSelfIssuedpathLenConstraintTest17EE	Valid Self-Issued pathLenConstraint Test17
+4.7.1	I	keyUsageCriticalkeyCertSignFalseCACert,InvalidkeyUsageCriticalkeyCertSignFalseTest1EE	Invalid keyUsage Critical keyCertSign False Test1
+4.7.2	I	keyUsageNotCriticalkeyCertSignFalseCACert,InvalidkeyUsageNotCriticalkeyCertSignFalseTest2EE	Invalid keyUsage Not Critical keyCertSign False Test2
+4.7.3	V	keyUsageNotCriticalCACert,ValidkeyUsageNotCriticalTest3EE	Valid keyUsage Not Critical Test3
+4.7.4	I	keyUsageCriticalcRLSignFalseCACert,InvalidkeyUsageCriticalcRLSignFalseTest4EE	Invalid keyUsage Critical cRLSign False Test4
+4.7.5	I	keyUsageNotCriticalcRLSignFalseCACert,InvalidkeyUsageNotCriticalcRLSignFalseTest5EE	Invalid keyUsage Not Critical cRLSign False Test5
+4.16.1	V	ValidUnknownNotCriticalCertificateExtensionTest1EE	Valid Unknown Not Critical Certificate Extension Test1
+4.16.2	I	InvalidUnknownCriticalCertificateExtensionTest2EE	Invalid Unknown Critical Certificate Extension Test2

@@ -1,0 +1,17 @@
+[package]
+name = "symsrvkit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Caching symbol-server proxy with an MCP interface: resolves PDBs by GUID and age from local stores, a cache or an allow-listed upstream"
+readme = "../../README.md"
+publish = false # the name is a 0.0.1 placeholder owned by the maintainer; see own.name and own.publish in ROADMAP.md
+
+[dependencies]
+cabkit = { path = "../../../cabkit/crates/cabkit" }
+cryptokit = { path = "../../../cryptokit", default-features = false, features = ["sha2"] }
+pdbkit = { path = "../../../pdbkit" }
+
+[lints]
+workspace = true

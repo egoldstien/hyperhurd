@@ -1,0 +1,31 @@
+[package]
+name = "certpath"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "First-party no_std RFC 5280 certification path validator with RFC 9525 hostname checks and revocation inputs; no I/O, no third-party dependencies."
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/b1tninja-labs/certpath"
+keywords = ["x509", "certificate", "pki", "rfc5280", "validation"]
+categories = ["cryptography", "no-std"]
+# What `cargo package` ships (docs/notes/packaging.md): the library source, including the generated Unicode and IDNA tables
+# (code, not data), the README, the licence and the manifest. Not the test corpora, the Python generators, the notes or the extras.
+include = ["/src/**", "/README.md", "/LICENSE", "/Cargo.toml"]
+
+# First-party sibling path dependencies only, no crates.io dependency of any kind: `x509kit` (the X.509 reader, itself
+# built on berkit) and `berkit` (the DER reader, named directly because the OCSP reader, src/ocsp.rs, walks structures
+# x509kit has no public decoder for) are sibling checkouts at ../x509kit and ../berkit, each of them beside this
+# repository (the portfolio convention, PORTFOLIO.md 2026-12-04; docs/notes/dependencies.md). certpath does not depend
+# on tlskit: the signature adapter lives in extras/certpath-tlskit, outside this package's dependency graph.
+[dependencies]
+berkit = { version = "0.1.0", path = "../berkit/crates/berkit" }
+x509kit = { version = "0.1.0", path = "../x509kit" }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

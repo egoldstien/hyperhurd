@@ -1,0 +1,58 @@
+== req-good-nononce.der
+          Hash Algorithm: sha1
+          Issuer Name Hash: BEAB471A6333BF885E44928A3BD1345823BC04F1
+          Issuer Key Hash: CB0EF89907B5693C7A7F1E2CF9C68478BB05E862
+          Serial Number: 1001
+== req-good-sha256.der
+          Hash Algorithm: sha256
+          Issuer Name Hash: 7C87A2DFA8316813AF4CC10FC8ABA86FD72316133415734DA4E6F21E2A6933F6
+          Issuer Key Hash: 5A96FB5CED7DBE5D5604F3866F2D6CB76A31B6F8D9244305624D05ED226B0A14
+          Serial Number: 1001
+        OCSP Nonce: 
+            0410D5D97C03127187B4C7B43DFD3EDFD579
+== req-good.der
+          Hash Algorithm: sha1
+          Issuer Name Hash: BEAB471A6333BF885E44928A3BD1345823BC04F1
+          Issuer Key Hash: CB0EF89907B5693C7A7F1E2CF9C68478BB05E862
+          Serial Number: 1001
+        OCSP Nonce: 
+            0410B85CCA5E2BBB1B5D40B326EF4CA4E8EA
+== req-other.der
+          Hash Algorithm: sha1
+          Issuer Name Hash: A9BB3C19E11F6F2CEE50E5F522FC1E173F1B3A5E
+          Issuer Key Hash: DF3EB61F7025CD66D8BEB8DADF092D425252B788
+          Serial Number: 1001
+        OCSP Nonce: 
+            04106C0DD7235DFE8E545E302D5263BBDEC4
+== req-revoked.der
+          Hash Algorithm: sha1
+          Issuer Name Hash: BEAB471A6333BF885E44928A3BD1345823BC04F1
+          Issuer Key Hash: CB0EF89907B5693C7A7F1E2CF9C68478BB05E862
+          Serial Number: 1002
+        OCSP Nonce: 
+            0410130467662894B4E77A10D9C539F1B709
+== req-rsa.der
+          Hash Algorithm: sha1
+          Issuer Name Hash: F16FA7DD0550C778F83B43612FE91E3AB3C8D6AB
+          Issuer Key Hash: 5145F5E3EBAE10FCEFF6376F35AE741ECA7EC9F2
+          Serial Number: 1004
+        OCSP Nonce: 
+            0410CDB949277341CC09F2209E742E00F77D
+== req-two.der
+          Hash Algorithm: sha1
+          Issuer Name Hash: BEAB471A6333BF885E44928A3BD1345823BC04F1
+          Issuer Key Hash: CB0EF89907B5693C7A7F1E2CF9C68478BB05E862
+          Serial Number: 1001
+          Hash Algorithm: sha1
+          Issuer Name Hash: BEAB471A6333BF885E44928A3BD1345823BC04F1
+          Issuer Key Hash: CB0EF89907B5693C7A7F1E2CF9C68478BB05E862
+          Serial Number: 1002
+        OCSP Nonce: 
+            04101E3307DD38255E810C73875031030A9D
+== req-unknown.der
+          Hash Algorithm: sha1
+          Issuer Name Hash: BEAB471A6333BF885E44928A3BD1345823BC04F1
+          Issuer Key Hash: CB0EF89907B5693C7A7F1E2CF9C68478BB05E862
+          Serial Number: 1003
+        OCSP Nonce: 
+            0410B66510AC6654629914FF8ACD2218134A

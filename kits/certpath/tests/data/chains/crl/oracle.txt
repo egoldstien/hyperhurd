@@ -1,0 +1,30 @@
+== leaf-good, crl_check_all, both CRLs
+leaf-good.pem: OK
+== leaf-revoked, crl_check_all, both CRLs
+CN=oracle leaf-revoked
+error 23 at 0 depth lookup: certificate revoked
+error leaf-revoked.pem: verification failed
+== leaf-hold, crl_check_all, both CRLs
+CN=oracle leaf-hold
+error 23 at 0 depth lookup: certificate revoked
+error leaf-hold.pem: verification failed
+== leaf-good, crl_check_all, intermediate CRL only
+CN=oracle Int
+error 3 at 1 depth lookup: unable to get certificate CRL
+error leaf-good.pem: verification failed
+== leaf-good, crl_check (leaf only), intermediate CRL only
+leaf-good.pem: OK
+== leaf-good, crl_check, no CRL
+CN=oracle leaf-good
+error 3 at 0 depth lookup: unable to get certificate CRL
+error leaf-good.pem: verification failed
+== leaf-good, crl_check_all, both CRLs, no checking requested
+leaf-good.pem: OK
+== leaf-good, crl_check_all, both CRLs, time 2028-01-01 (past nextUpdate)
+CN=oracle leaf-good
+error 12 at 0 depth lookup: CRL has expired
+CN=oracle Int
+error 12 at 1 depth lookup: CRL has expired
+CN=oracle Root
+error 12 at 2 depth lookup: CRL has expired
+error leaf-good.pem: verification failed

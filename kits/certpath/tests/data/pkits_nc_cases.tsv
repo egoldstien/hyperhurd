@@ -1,0 +1,39 @@
+# NIST PKITS 1.0.1 section 4.13 (name constraints), as recorded by pkix (D:/code/pkix/tests/pkits_cases.py, read there from PKITS.pdf on 2026-11-13). id, expected (V valid, I invalid), certificate stems nearest the anchor first, title. Default settings of PKITS section 3: no policy input is set.
+4.13.1	V	nameConstraintsDN1CACert,ValidDNnameConstraintsTest1EE	Valid DN nameConstraints Test1
+4.13.2	I	nameConstraintsDN1CACert,InvalidDNnameConstraintsTest2EE	Invalid DN nameConstraints Test2
+4.13.3	I	nameConstraintsDN1CACert,InvalidDNnameConstraintsTest3EE	Invalid DN nameConstraints Test3
+4.13.4	V	nameConstraintsDN1CACert,ValidDNnameConstraintsTest4EE	Valid DN nameConstraints Test4
+4.13.5	V	nameConstraintsDN2CACert,ValidDNnameConstraintsTest5EE	Valid DN nameConstraints Test5
+4.13.6	V	nameConstraintsDN3CACert,ValidDNnameConstraintsTest6EE	Valid DN nameConstraints Test6
+4.13.7	I	nameConstraintsDN3CACert,InvalidDNnameConstraintsTest7EE	Invalid DN nameConstraints Test7
+4.13.8	I	nameConstraintsDN4CACert,InvalidDNnameConstraintsTest8EE	Invalid DN nameConstraints Test8
+4.13.9	I	nameConstraintsDN4CACert,InvalidDNnameConstraintsTest9EE	Invalid DN nameConstraints Test9
+4.13.10	I	nameConstraintsDN5CACert,InvalidDNnameConstraintsTest10EE	Invalid DN nameConstraints Test10
+4.13.11	V	nameConstraintsDN5CACert,ValidDNnameConstraintsTest11EE	Valid DN nameConstraints Test11
+4.13.12	I	nameConstraintsDN1CACert,nameConstraintsDN1subCA1Cert,InvalidDNnameConstraintsTest12EE	Invalid DN nameConstraints Test12
+4.13.13	I	nameConstraintsDN1CACert,nameConstraintsDN1subCA2Cert,InvalidDNnameConstraintsTest13EE	Invalid DN nameConstraints Test13
+4.13.14	V	nameConstraintsDN1CACert,nameConstraintsDN1subCA2Cert,ValidDNnameConstraintsTest14EE	Valid DN nameConstraints Test14
+4.13.15	I	nameConstraintsDN3CACert,nameConstraintsDN3subCA1Cert,InvalidDNnameConstraintsTest15EE	Invalid DN nameConstraints Test15
+4.13.16	I	nameConstraintsDN3CACert,nameConstraintsDN3subCA1Cert,InvalidDNnameConstraintsTest16EE	Invalid DN nameConstraints Test16
+4.13.17	I	nameConstraintsDN3CACert,nameConstraintsDN3subCA2Cert,InvalidDNnameConstraintsTest17EE	Invalid DN nameConstraints Test17
+4.13.18	V	nameConstraintsDN3CACert,nameConstraintsDN3subCA2Cert,ValidDNnameConstraintsTest18EE	Valid DN nameConstraints Test18
+4.13.19	V	nameConstraintsDN1CACert,nameConstraintsDN1SelfIssuedCACert,ValidDNnameConstraintsTest19EE	Valid Self-Issued DN nameConstraints Test19
+4.13.20	I	nameConstraintsDN1CACert,InvalidDNnameConstraintsTest20EE	Invalid Self-Issued DN nameConstraints Test20
+4.13.21	V	nameConstraintsRFC822CA1Cert,ValidRFC822nameConstraintsTest21EE	Valid RFC822 nameConstraints Test21
+4.13.22	I	nameConstraintsRFC822CA1Cert,InvalidRFC822nameConstraintsTest22EE	Invalid RFC822 nameConstraints Test22
+4.13.23	V	nameConstraintsRFC822CA2Cert,ValidRFC822nameConstraintsTest23EE	Valid RFC822 nameConstraints Test23
+4.13.24	I	nameConstraintsRFC822CA2Cert,InvalidRFC822nameConstraintsTest24EE	Invalid RFC822 nameConstraints Test24
+4.13.25	V	nameConstraintsRFC822CA3Cert,ValidRFC822nameConstraintsTest25EE	Valid RFC822 nameConstraints Test25
+4.13.26	I	nameConstraintsRFC822CA3Cert,InvalidRFC822nameConstraintsTest26EE	Invalid RFC822 nameConstraints Test26
+4.13.27	V	nameConstraintsDN1CACert,nameConstraintsDN1subCA3Cert,ValidDNandRFC822nameConstraintsTest27EE	Valid DN and RFC822 nameConstraints Test27
+4.13.28	I	nameConstraintsDN1CACert,nameConstraintsDN1subCA3Cert,InvalidDNandRFC822nameConstraintsTest28EE	Invalid DN and RFC822 nameConstraints Test28
+4.13.29	I	nameConstraintsDN1CACert,nameConstraintsDN1subCA3Cert,InvalidDNandRFC822nameConstraintsTest29EE	Invalid DN and RFC822 nameConstraints Test29
+4.13.30	V	nameConstraintsDNS1CACert,ValidDNSnameConstraintsTest30EE	Valid DNS nameConstraints Test30
+4.13.31	I	nameConstraintsDNS1CACert,InvalidDNSnameConstraintsTest31EE	Invalid DNS nameConstraints Test31
+4.13.32	V	nameConstraintsDNS2CACert,ValidDNSnameConstraintsTest32EE	Valid DNS nameConstraints Test32
+4.13.33	I	nameConstraintsDNS2CACert,InvalidDNSnameConstraintsTest33EE	Invalid DNS nameConstraints Test33
+4.13.34	V	nameConstraintsURI1CACert,ValidURInameConstraintsTest34EE	Valid URI nameConstraints Test34
+4.13.35	I	nameConstraintsURI1CACert,InvalidURInameConstraintsTest35EE	Invalid URI nameConstraints Test35
+4.13.36	V	nameConstraintsURI2CACert,ValidURInameConstraintsTest36EE	Valid URI nameConstraints Test36
+4.13.37	I	nameConstraintsURI2CACert,InvalidURInameConstraintsTest37EE	Invalid URI nameConstraints Test37
+4.13.38	I	nameConstraintsDNS1CACert,InvalidDNSnameConstraintsTest38EE	Invalid DNS nameConstraints Test38

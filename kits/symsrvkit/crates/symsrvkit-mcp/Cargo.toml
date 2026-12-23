@@ -1,0 +1,16 @@
+[package]
+name = "symsrvkit-mcp"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "The symsrvkit MCP server"
+publish = false
+
+[dependencies]
+jsoncore = { path = "../../../jsoncore/crates/jsoncore" }
+pdbkit = { path = "../../../pdbkit" }
+symsrvkit = { path = "../symsrvkit" }
+
+[lints]
+workspace = true

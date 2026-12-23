@@ -1,0 +1,28 @@
+Certificate Revocation List (CRL):
+        Version 2 (0x1)
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: CN=oracle Int
+        Last Update: Nov  1 00:00:00 2026 GMT
+        Next Update: Nov  1 00:00:00 2027 GMT
+        CRL extensions:
+            X509v3 Authority Key Identifier: 
+                7B:D0:B3:25:55:EA:41:9D:D3:9C:50:C6:E1:B7:B5:32:0E:81:4C:29
+            X509v3 CRL Number: 
+                1
+Revoked Certificates:
+    Serial Number: 06
+        Revocation Date: Nov  1 00:00:00 2026 GMT
+        CRL entry extensions:
+            X509v3 CRL Reason Code: 
+                Key Compromise
+    Serial Number: 07
+        Revocation Date: Nov  1 00:00:00 2026 GMT
+        CRL entry extensions:
+            X509v3 CRL Reason Code: 
+                Certificate Hold
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:45:02:20:62:9c:ae:06:72:75:eb:51:87:ff:02:04:92:4b:
+        e0:f3:4d:89:be:6e:80:a2:11:04:a6:e4:c9:ee:94:db:e8:2a:
+        02:21:00:ef:2f:72:6e:0a:6a:c0:59:7e:01:97:6e:59:ef:cb:
+        81:3a:1c:0b:f9:0f:d3:d6:c3:38:af:ca:91:7d:25:b8:b9

@@ -24,7 +24,32 @@ dependencies = [
  "diskkit 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "fatkit 0.1.0",
  "ntfskit 0.1.1 (registry+https://github.com/rust-lang/crates.io-index)",
- "pekit 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "pekit 0.1.0",
+]
+
+[[package]]
+name = "cabkit"
+version = "0.1.0"
+
+[[package]]
+name = "cabkit-import-placeholder"
+version = "0.0.0"
+
+[[package]]
+name = "certpath"
+version = "0.1.0"
+dependencies = [
+ "berkit",
+ "x509kit",
+]
+
+[[package]]
+name = "certpath-tlskit"
+version = "0.1.0"
+dependencies = [
+ "certpath",
+ "tlskit",
+ "x509kit",
 ]
 
 [[package]]
@@ -235,14 +260,21 @@ name = "pcapkit-import-placeholder"
 version = "0.0.0"
 
 [[package]]
-name = "pekit"
+name = "pdbkit"
 version = "0.1.0"
+dependencies = [
+ "pekit 0.2.0",
+]
 
 [[package]]
 name = "pekit"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "91d312e80370ae34fa873b0f145b47e72af7e1e157ebff4d420a082871c129ef"
+
+[[package]]
+name = "pekit"
+version = "0.2.0"
 
 [[package]]
 name = "pemkit"
@@ -256,39 +288,49 @@ name = "sbkit"
 version = "0.1.0"
 
 [[package]]
-name = "symkit"
+name = "symsrvkit"
 version = "0.1.0"
 dependencies = [
+ "cabkit",
  "cryptokit 0.1.0",
- "pekit 0.1.0",
+ "pdbkit",
 ]
 
 [[package]]
-name = "symkit-cli"
+name = "symsrvkit-cli"
 version = "0.1.0"
 dependencies = [
- "symkit-mcp",
- "symkit-net",
+ "symsrvkit",
+ "symsrvkit-mcp",
+ "symsrvkit-net",
 ]
 
 [[package]]
-name = "symkit-import-placeholder"
+name = "symsrvkit-import-placeholder"
 version = "0.0.0"
 
 [[package]]
-name = "symkit-mcp"
+name = "symsrvkit-mcp"
 version = "0.1.0"
 dependencies = [
  "jsoncore",
- "symkit",
+ "pdbkit",
+ "symsrvkit",
 ]
 
 [[package]]
-name = "symkit-net"
+name = "symsrvkit-net"
 version = "0.1.0"
 dependencies = [
+ "certpath",
+ "certpath-tlskit",
  "httpkit",
- "symkit",
+ "pdbkit",
+ "pemkit",
+ "symsrvkit",
+ "tlskit",
+ "tlskit-io",
+ "x509kit",
 ]
 
 [[package]]

@@ -1,0 +1,21 @@
+[package]
+name = "symsrvkit-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "The symsrvkit command: the HTTP symbol server and the MCP server"
+publish = false
+
+[[bin]]
+name = "symsrvkit"
+path = "src/main.rs"
+doc = false # the binary shares its name with the `symsrvkit` library
+
+[dependencies]
+symsrvkit = { path = "../symsrvkit" }
+symsrvkit-mcp = { path = "../symsrvkit-mcp" }
+symsrvkit-net = { path = "../symsrvkit-net" }
+
+[lints]
+workspace = true

@@ -8,6 +8,7 @@ use crate::error::{Error, Result};
 
 /// Size of one debug directory entry in bytes (P25).
 pub const DEBUG_ENTRY_SIZE: u64 = 28;
+const ENTRY_LEN: usize = 28;
 
 /// Index of the debug directory among the data directories. Derived from the page's row order,
 /// like the certificate table's index (P13), not printed by the page (P25).
@@ -138,7 +139,7 @@ impl<'a> DebugDirectory<'a> {
     /// Number of entries.
     #[must_use]
     pub fn len(&self) -> usize {
-        self.raw.len() / 28
+        self.raw.len() / ENTRY_LEN
     }
 
     /// True when there are no entries.

@@ -1,0 +1,26 @@
+# id	kind	expected(S/F)	validation_time(epoch|-)	expected_peer_name	features	eku_oids	key_usage	max_chain_depth	trusted	untrusted	peer
+webpki::cn::ipv4-hex-mismatch	SERVER	F	-	IP:192.168.1.1	-	-	-	-	fe3c3d42aec2be10	-	6b58690390022d6b
+webpki::cn::ipv4-leading-zeros-mismatch	SERVER	F	-	IP:192.168.1.1	-	-	-	-	697cdca30274e784	-	ded66546906ccae1
+webpki::cn::ipv6-uppercase-mismatch	SERVER	F	-	IP:2001:db8::8a2e:370:7334	-	-	-	-	6849fbdc64bb1042	-	1525dc5212abc2a9
+webpki::cn::ipv6-uncompressed-mismatch	SERVER	F	-	IP:2001:db8::1	-	-	-	-	2cdd839e3fe2c4c3	-	57c452cf3ba4a645
+webpki::cn::ipv6-non-rfc5952-mismatch	SERVER	F	-	IP:2001:db8::1:0:0:1	-	-	-	-	9042c749f6d28cf7	-	9d6cd035dda5715f
+webpki::cn::punycode-not-in-san	SERVER	F	-	DNS:xn--n3h.com	-	-	-	-	303632543e490f62	-	102302a33e187f16
+webpki::cn::utf8-vs-punycode-mismatch	SERVER	F	-	DNS:xn--test--wg5h0h.com	-	-	-	-	c88e11196f2445e2	-	5d063c6053fbfc05
+webpki::cn::not-in-san	SERVER	F	-	DNS:valid.example.com	-	-	-	-	cc40931c175c5617	-	d7504da24c2a8706
+webpki::cn::case-mismatch	SERVER	F	-	DNS:example.com	-	-	-	-	9e2977d66f330101	-	572db56be38329b7
+webpki::san::exact-dns-san	SERVER	S	-	DNS:example.com	-	-	-	-	a680a163f85e5367	-	ce3802afe03b6edc
+webpki::san::exact-localhost-ip-san	SERVER	S	-	IP:127.0.0.1	-	-	-	-	498d54249f437203	-	a7adc3ec226cf150
+webpki::san::mismatch-domain-san	SERVER	F	-	DNS:example2.com	-	-	-	-	9fbe59337658612c	-	7e436747ebd42747
+webpki::san::mismatch-subdomain-san	SERVER	F	-	DNS:def.example.com	-	-	-	-	8a585bd347600fd8	-	70b27084099745e3
+webpki::san::mismatch-subdomain-apex-san	SERVER	F	-	DNS:abc.example.com	-	-	-	-	1c0adb92c0ba88a7	-	93ac00e63c9b3b89
+webpki::san::mismatch-apex-subdomain-san	SERVER	F	-	DNS:example.com	-	-	-	-	70b67bae9b3baee4	-	ebc6dc4aa5e0706a
+webpki::san::leftmost-wildcard-san	SERVER	S	-	DNS:foo.example.com	-	-	-	-	8a3ce8c022fe197f	-	3a4efb35b7df19b3
+webpki::san::wildcard-embedded-leftmost-san	SERVER	F	-	DNS:baz.example.com	-	-	-	-	5a4812dad567607f	-	970bfe1c1d1b3b3c
+webpki::san::wildcard-not-in-leftmost-san	SERVER	F	-	DNS:foo.bar.example.com	-	-	-	-	0da088c96619675d	-	495d0d7f0c9c4e0a
+webpki::san::wildcard-match-across-labels-san	SERVER	F	-	DNS:foo.bar.example.com	-	-	-	-	25e27a8e9b90f776	-	e804797a2f255a72
+webpki::san::wildcard-embedded-ulabel-san	SERVER	F	-	DNS:xn--bliss-1b3c148a.example.com	-	-	-	-	eb3bf2de8967e84b	-	82daa9953c863593
+webpki::san::unicode-emoji-san	SERVER	F	-	DNS:xn--628h.example.com	-	-	-	-	84f50ecf84576563	-	0bd4593580ce0e92
+webpki::san::no-san	SERVER	F	-	DNS:example.com	-	-	-	-	8805f93247f44a10	-	4435c6a25127f466
+webpki::san::san-critical-with-nonempty-subject	SERVER	F	-	DNS:example.com	-	-	-	-	b28731a02d3a07f4	-	3a8139d8d8eab52d
+webpki::san::san-wildcard-only	SERVER	F	-	DNS:example.com	-	-	-	-	ec720e6db3ebfd3f	-	0ffdb102c0898835
+webpki::san::san-wildcard-only-tld	SERVER	F	-	DNS:com	-	-	-	-	2fc44acebc141ab7	-	dfaace55996a7cce

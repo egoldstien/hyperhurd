@@ -17,9 +17,7 @@ header, `AGENTS.md`). The rename is mechanical but touches every crate; do it as
 All 21 `*kit` repositories under `D:\code` are imported into `kits/` (placeholder root + `crates/*`
 for the multi-crate ones; direct crates for the single-crate ones). The workspace root
 `Cargo.toml` lists every kit's crates explicitly. `cargo check --workspace` passes with 50
-packages. The `symkit` family (`symkit`, `symkit-net`, `symkit-mcp`, `symkit-cli`) now resolves its
-`jsoncore` and `httpkit` path dependencies inside the workspace instead of escaping to sibling
-repos. `cargo test -p symkit -p symkit-mcp -p symkit-net -p symkit-cli` passes.
+packages. The `symkit` kit was renamed `symsrvkit` (2026-12-22; `symsrvkit`, `symsrvkit-net`, `symsrvkit-mcp`, `symsrvkit-cli`) and its key, PE and PDB code split into the new `pdbkit` kit; both resolve their path dependencies inside the workspace. `symsrvkit` also needed `cabkit` and `certpath` (partial import, see `kits/certpath/IMPORT.md`), and `kits/pekit` was refreshed to 0.2.0. `cargo test -p symsrvkit -p symsrvkit-net -p symsrvkit-mcp -p symsrvkit-cli -p pdbkit -p cabkit -p certpath -p certpath-tlskit -p pekit@0.2.0` passes.
 
 What remains for the Hurd chain specifically: wire the kit crates into `hvworker-boot` (bootkit,
 elfobjkit, diskkit) and the image readers (fatkit, isokit, vhdkit, imgkit) as actual path

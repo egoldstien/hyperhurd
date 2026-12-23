@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 - 2026-12-21
+
+Changes since the published 0.1.0: the `debug` module. Breaking: `Limits` has a new field, `max_debug_entries`. `Image::parse` now reports overlapping sections and a bad certificate directory as violations instead of errors.
+
 ## 0.1.0 (unreleased, initial MVP)
 
 - Headers (DOS, PE signature, COFF, PE32 and PE32+ optional header), the section table and the data directories, with

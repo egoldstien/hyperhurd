@@ -121,31 +121,33 @@ impl<'a> Image<'a> {
         self.sections.rva_to_file_offset(rva, len, self.buf.len())
     }
 
-    /// The debug directory (data directory 6), or `Ok(None)` when the image has no such entry or
-    /// its size is zero.
+    /// The debug directory (data directory 6), or `Ok(None)` when there is none to read: the image
+    /// has no such entry, its size is zero, fewer than 28 bytes (no whole entry), or its address
+    /// cannot be mapped to file bytes.
     ///
-    /// The entry's address is an RVA, mapped to the file through the section table (P25). The
-    /// page allows a debug directory outside every section; such a directory is reported as
-    /// [`Error::Invalid`] here, as is one whose RVA is in no section.
+    /// The entry's address is an RVA, mapped to the file through the section table (P25). The page
+    /// allows a debug directory in no section (P25), and this crate does not guess where such a
+    /// directory is in the file: an RVA in no section, a range crossing a section's file-backed end
+    /// or one leaving the file is `Ok(None)`. The raw entry stays available from
+    /// [`Headers::directory`](crate::header::Headers::directory).
     ///
     /// # Errors
-    /// [`Error::Limit`] above `Limits::max_debug_entries`; [`Error::Invalid`] when the RVA maps to
-    /// no file range.
+    /// [`Error::Limit`] when the entry count exceeds `Limits::max_debug_entries`, checked before
+    /// any mapping or read.
     pub fn debug_directory(&self) -> Result<Option<DebugDirectory<'a>>> {
         let Some(d) = self.headers.directory(DEBUG_DIRECTORY_INDEX) else {
             return Ok(None);
         };
-        if d.size == 0 {
+        let count = d.size / 28;
+        if count == 0 {
             return Ok(None);
         }
-        // Check the cap before mapping, so an oversized claim is a Limit error, not a range error.
-        let whole = (d.size / 28) * 28;
-        if u64::from(d.size / 28) > u64::from(self.limits.max_debug_entries) {
+        if count > self.limits.max_debug_entries {
             return Err(Error::Limit("debug directory entries above the cap"));
         }
-        let off = self
-            .rva_to_file_offset(d.virtual_address, whole)
-            .ok_or(Error::Invalid("debug directory RVA maps to no file range"))?;
+        let Some(off) = self.rva_to_file_offset(d.virtual_address, count * 28) else {
+            return Ok(None);
+        };
         DebugDirectory::parse(self.buf, off, d.size, self.limits.max_debug_entries).map(Some)
     }
 

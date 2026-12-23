@@ -1,0 +1,43 @@
+== lg-bmp-leaf.der
+subject=
+    countryName               = PRINTABLESTRING:US
+    commonName                = PRINTABLESTRING:Leaf bmp
+issuer=
+    countryName               = PRINTABLESTRING:US
+    organizationName          = UTF8STRING:Caf\E9 \DCn\EFcode
+    commonName                = UTF8STRING:Legacy Root
+== lg-bmp-root.der
+subject=
+    countryName               = PRINTABLESTRING:US
+    organizationName          = BMPSTRING:Caf\E9 \DCn\EFcode
+    commonName                = PRINTABLESTRING:Legacy Root
+issuer=
+    countryName               = PRINTABLESTRING:US
+    organizationName          = BMPSTRING:Caf\E9 \DCn\EFcode
+    commonName                = PRINTABLESTRING:Legacy Root
+== lg-t61-leaf.der
+subject=
+    countryName               = PRINTABLESTRING:US
+    commonName                = PRINTABLESTRING:Leaf t61
+issuer=
+    countryName               = PRINTABLESTRING:US
+    organizationName          = UTF8STRING:Caf\E9 \DCn\EFcode
+    commonName                = UTF8STRING:Legacy Root
+== lg-t61-root.der
+subject=
+    countryName               = PRINTABLESTRING:US
+    organizationName          = T61STRING:Caf\E9 \DCn\EFcode
+    commonName                = PRINTABLESTRING:Legacy Root
+issuer=
+    countryName               = PRINTABLESTRING:US
+    organizationName          = T61STRING:Caf\E9 \DCn\EFcode
+    commonName                = PRINTABLESTRING:Legacy Root
+== lg-t61c-root.der
+subject=
+    countryName               = PRINTABLESTRING:US
+    organizationName          = T61STRING:CAF\C9 \DCN\CFCODE
+    commonName                = PRINTABLESTRING:Legacy Root
+issuer=
+    countryName               = PRINTABLESTRING:US
+    organizationName          = T61STRING:CAF\C9 \DCN\CFCODE
+    commonName                = PRINTABLESTRING:Legacy Root

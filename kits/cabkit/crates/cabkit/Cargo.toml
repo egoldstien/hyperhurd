@@ -1,0 +1,12 @@
+[package]
+name = "cabkit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "A bounded, sans-I/O reader for Microsoft cabinet (MSCF) files: MSZIP and LZX, in safe Rust"
+readme = "../../README.md"
+publish = false # remove once the name is confirmed free: python names.py --crates cabkit
+
+[lints]
+workspace = true

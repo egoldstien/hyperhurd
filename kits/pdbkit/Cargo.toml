@@ -1,0 +1,23 @@
+[package]
+name = "pdbkit"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0"
+description = "Sans-I/O symbol-store keys, PE CodeView identification and PDB binding-key reading, over bounded hostile input"
+readme = "README.md"
+repository = "https://github.com/b1tninja-labs/pdbkit"
+# Not published: the name is a 0.0.1 placeholder owned by the maintainer; publishing is an open owner decision (ROADMAP.md, own.publish).
+publish = false
+
+[dependencies]
+# By path until `pekit` and this crate are published (ROADMAP.md, own.publish).
+pekit = { path = "../pekit" }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

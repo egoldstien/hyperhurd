@@ -1,0 +1,87 @@
+# NIST PKITS 1.0.1 sections 4.8 to 4.12 (policy), as recorded by pkix (D:/code/pkix/tests/pkits_cases.py, read there from PKITS.pdf on 2026-11-13): second-hand, not read from PKITS.pdf here. Columns: id, expected (V valid, I invalid), certificate stems nearest the anchor first, flags (comma list of explicit, mapping_inhibit, inhibit_any; - for none), initial-policy-set as dotted OIDs (- for any-policy), title. The expected results are those pkix derived under its default settings.
+4.8.1/1	V	GoodCACert,ValidCertificatePathTest1EE	explicit	-	All Certificates Same Policy Test1
+4.8.1/2	V	GoodCACert,ValidCertificatePathTest1EE	explicit	2.16.840.1.101.3.2.1.48.1	All Certificates Same Policy Test1
+4.8.1/3	I	GoodCACert,ValidCertificatePathTest1EE	explicit	2.16.840.1.101.3.2.1.48.2	All Certificates Same Policy Test1
+4.8.1/4	V	GoodCACert,ValidCertificatePathTest1EE	explicit	2.16.840.1.101.3.2.1.48.1,2.16.840.1.101.3.2.1.48.2	All Certificates Same Policy Test1
+4.8.2/1	V	NoPoliciesCACert,AllCertificatesNoPoliciesTest2EE	-	-	All Certificates No Policies Test2
+4.8.2/2	I	NoPoliciesCACert,AllCertificatesNoPoliciesTest2EE	explicit	-	All Certificates No Policies Test2
+4.8.3/1	V	GoodCACert,PoliciesP2subCACert,DifferentPoliciesTest3EE	-	-	Different Policies Test3
+4.8.3/2	I	GoodCACert,PoliciesP2subCACert,DifferentPoliciesTest3EE	explicit	-	Different Policies Test3
+4.8.3/3	I	GoodCACert,PoliciesP2subCACert,DifferentPoliciesTest3EE	explicit	2.16.840.1.101.3.2.1.48.1,2.16.840.1.101.3.2.1.48.2	Different Policies Test3
+4.8.4	I	GoodCACert,GoodsubCACert,DifferentPoliciesTest4EE	-	-	Different Policies Test4
+4.8.5	I	GoodCACert,PoliciesP2subCA2Cert,DifferentPoliciesTest5EE	-	-	Different Policies Test5
+4.8.6/1	V	PoliciesP1234CACert,PoliciesP1234subCAP123Cert,PoliciesP1234subsubCAP123P12Cert,OverlappingPoliciesTest6EE	-	-	Overlapping Policies Test6
+4.8.6/2	V	PoliciesP1234CACert,PoliciesP1234subCAP123Cert,PoliciesP1234subsubCAP123P12Cert,OverlappingPoliciesTest6EE	-	2.16.840.1.101.3.2.1.48.1	Overlapping Policies Test6
+4.8.6/3	I	PoliciesP1234CACert,PoliciesP1234subCAP123Cert,PoliciesP1234subsubCAP123P12Cert,OverlappingPoliciesTest6EE	-	2.16.840.1.101.3.2.1.48.2	Overlapping Policies Test6
+4.8.7	I	PoliciesP123CACert,PoliciesP123subCAP12Cert,PoliciesP123subsubCAP12P1Cert,DifferentPoliciesTest7EE	-	-	Different Policies Test7
+4.8.8	I	PoliciesP12CACert,PoliciesP12subCAP1Cert,PoliciesP12subsubCAP1P2Cert,DifferentPoliciesTest8EE	-	-	Different Policies Test8
+4.8.9	I	PoliciesP123CACert,PoliciesP123subCAP12Cert,PoliciesP123subsubCAP12P2Cert,PoliciesP123subsubsubCAP12P2P1Cert,DifferentPoliciesTest9EE	-	-	Different Policies Test9
+4.8.10/1	V	PoliciesP12CACert,AllCertificatesSamePoliciesTest10EE	-	-	All Certificates Same Policies Test10
+4.8.10/2	V	PoliciesP12CACert,AllCertificatesSamePoliciesTest10EE	-	2.16.840.1.101.3.2.1.48.1	All Certificates Same Policies Test10
+4.8.10/3	V	PoliciesP12CACert,AllCertificatesSamePoliciesTest10EE	-	2.16.840.1.101.3.2.1.48.2	All Certificates Same Policies Test10
+4.8.11/1	V	anyPolicyCACert,AllCertificatesanyPolicyTest11EE	-	-	All Certificates AnyPolicy Test11
+4.8.11/2	V	anyPolicyCACert,AllCertificatesanyPolicyTest11EE	-	2.16.840.1.101.3.2.1.48.1	All Certificates AnyPolicy Test11
+4.8.12	I	PoliciesP3CACert,DifferentPoliciesTest12EE	-	-	Different Policies Test12
+4.8.13/1	V	PoliciesP123CACert,AllCertificatesSamePoliciesTest13EE	-	2.16.840.1.101.3.2.1.48.1	All Certificates Same Policies Test13
+4.8.13/2	V	PoliciesP123CACert,AllCertificatesSamePoliciesTest13EE	-	2.16.840.1.101.3.2.1.48.2	All Certificates Same Policies Test13
+4.8.13/3	V	PoliciesP123CACert,AllCertificatesSamePoliciesTest13EE	-	2.16.840.1.101.3.2.1.48.3	All Certificates Same Policies Test13
+4.8.14/1	V	anyPolicyCACert,AnyPolicyTest14EE	-	2.16.840.1.101.3.2.1.48.1	AnyPolicy Test14
+4.8.14/2	I	anyPolicyCACert,AnyPolicyTest14EE	-	2.16.840.1.101.3.2.1.48.2	AnyPolicy Test14
+4.8.15	V	UserNoticeQualifierTest15EE	-	-	User Notice Qualifier Test15
+4.8.16	V	GoodCACert,UserNoticeQualifierTest16EE	-	-	User Notice Qualifier Test16
+4.8.17	V	GoodCACert,UserNoticeQualifierTest17EE	-	-	User Notice Qualifier Test17
+4.8.18/1	V	PoliciesP12CACert,UserNoticeQualifierTest18EE	-	2.16.840.1.101.3.2.1.48.1	User Notice Qualifier Test18
+4.8.18/2	V	PoliciesP12CACert,UserNoticeQualifierTest18EE	-	2.16.840.1.101.3.2.1.48.2	User Notice Qualifier Test18
+4.8.19	V	UserNoticeQualifierTest19EE	-	-	User Notice Qualifier Test19
+4.8.20	V	GoodCACert,CPSPointerQualifierTest20EE	explicit	-	CPS Pointer Qualifier Test20
+4.9.1	V	requireExplicitPolicy10CACert,requireExplicitPolicy10subCACert,requireExplicitPolicy10subsubCACert,requireExplicitPolicy10subsubsubCACert,ValidrequireExplicitPolicyTest1EE	-	-	Valid RequireExplicitPolicy Test1
+4.9.2	V	requireExplicitPolicy5CACert,requireExplicitPolicy5subCACert,requireExplicitPolicy5subsubCACert,requireExplicitPolicy5subsubsubCACert,ValidrequireExplicitPolicyTest2EE	-	-	Valid RequireExplicitPolicy Test2
+4.9.3	I	requireExplicitPolicy4CACert,requireExplicitPolicy4subCACert,requireExplicitPolicy4subsubCACert,requireExplicitPolicy4subsubsubCACert,InvalidrequireExplicitPolicyTest3EE	-	-	Invalid RequireExplicitPolicy Test3
+4.9.4	V	requireExplicitPolicy0CACert,requireExplicitPolicy0subCACert,requireExplicitPolicy0subsubCACert,requireExplicitPolicy0subsubsubCACert,ValidrequireExplicitPolicyTest4EE	-	-	Valid RequireExplicitPolicy Test4
+4.9.5	I	requireExplicitPolicy7CACert,requireExplicitPolicy7subCARE2Cert,requireExplicitPolicy7subsubCARE2RE4Cert,requireExplicitPolicy7subsubsubCARE2RE4Cert,InvalidrequireExplicitPolicyTest5EE	-	-	Invalid RequireExplicitPolicy Test5
+4.9.6	V	requireExplicitPolicy2CACert,requireExplicitPolicy2SelfIssuedCACert,ValidSelfIssuedrequireExplicitPolicyTest6EE	-	-	Valid Self-Issued requireExplicitPolicy Test6
+4.9.7	I	requireExplicitPolicy2CACert,requireExplicitPolicy2SelfIssuedCACert,requireExplicitPolicy2subCACert,InvalidSelfIssuedrequireExplicitPolicyTest7EE	-	-	Invalid Self-Issued requireExplicitPolicy Test7
+4.9.8	I	requireExplicitPolicy2CACert,requireExplicitPolicy2SelfIssuedCACert,requireExplicitPolicy2subCACert,requireExplicitPolicy2SelfIssuedsubCACert,InvalidSelfIssuedrequireExplicitPolicyTest8EE	-	-	Invalid Self-Issued requireExplicitPolicy Test8
+4.10.1/1	V	Mapping1to2CACert,ValidPolicyMappingTest1EE	-	2.16.840.1.101.3.2.1.48.1	Valid Policy Mapping Test1
+4.10.1/2	I	Mapping1to2CACert,ValidPolicyMappingTest1EE	-	2.16.840.1.101.3.2.1.48.2	Valid Policy Mapping Test1
+4.10.1/3	I	Mapping1to2CACert,ValidPolicyMappingTest1EE	mapping_inhibit	-	Valid Policy Mapping Test1
+4.10.2/1	I	Mapping1to2CACert,InvalidPolicyMappingTest2EE	-	-	Invalid Policy Mapping Test2
+4.10.2/2	I	Mapping1to2CACert,InvalidPolicyMappingTest2EE	mapping_inhibit	-	Invalid Policy Mapping Test2
+4.10.3/1	I	P12Mapping1to3CACert,P12Mapping1to3subCACert,P12Mapping1to3subsubCACert,ValidPolicyMappingTest3EE	-	2.16.840.1.101.3.2.1.48.1	Valid Policy Mapping Test3
+4.10.3/2	V	P12Mapping1to3CACert,P12Mapping1to3subCACert,P12Mapping1to3subsubCACert,ValidPolicyMappingTest3EE	-	2.16.840.1.101.3.2.1.48.2	Valid Policy Mapping Test3
+4.10.4	I	P12Mapping1to3CACert,P12Mapping1to3subCACert,P12Mapping1to3subsubCACert,InvalidPolicyMappingTest4EE	-	-	Invalid Policy Mapping Test4
+4.10.5/1	V	P1Mapping1to234CACert,P1Mapping1to234subCACert,ValidPolicyMappingTest5EE	-	2.16.840.1.101.3.2.1.48.1	Valid Policy Mapping Test5
+4.10.5/2	I	P1Mapping1to234CACert,P1Mapping1to234subCACert,ValidPolicyMappingTest5EE	-	2.16.840.1.101.3.2.1.48.6	Valid Policy Mapping Test5
+4.10.6/1	V	P1Mapping1to234CACert,P1Mapping1to234subCACert,ValidPolicyMappingTest6EE	-	2.16.840.1.101.3.2.1.48.1	Valid Policy Mapping Test6
+4.10.6/2	I	P1Mapping1to234CACert,P1Mapping1to234subCACert,ValidPolicyMappingTest6EE	-	2.16.840.1.101.3.2.1.48.6	Valid Policy Mapping Test6
+4.10.7	I	MappingFromanyPolicyCACert,InvalidMappingFromanyPolicyTest7EE	-	-	Invalid Mapping From anyPolicy Test7
+4.10.8	I	MappingToanyPolicyCACert,InvalidMappingToanyPolicyTest8EE	-	-	Invalid Mapping To anyPolicy Test8
+4.10.9	V	PanyPolicyMapping1to2CACert,ValidPolicyMappingTest9EE	-	-	Valid Policy Mapping Test9
+4.10.10	I	GoodCACert,GoodsubCAPanyPolicyMapping1to2CACert,InvalidPolicyMappingTest10EE	-	-	Invalid Policy Mapping Test10
+4.10.11	V	GoodCACert,GoodsubCAPanyPolicyMapping1to2CACert,ValidPolicyMappingTest11EE	-	-	Valid Policy Mapping Test11
+4.10.12/1	V	P12Mapping1to3CACert,ValidPolicyMappingTest12EE	-	2.16.840.1.101.3.2.1.48.1	Valid Policy Mapping Test12
+4.10.12/2	V	P12Mapping1to3CACert,ValidPolicyMappingTest12EE	-	2.16.840.1.101.3.2.1.48.2	Valid Policy Mapping Test12
+4.10.13	V	P1anyPolicyMapping1to2CACert,ValidPolicyMappingTest13EE	-	-	Valid Policy Mapping Test13
+4.10.14	V	P1anyPolicyMapping1to2CACert,ValidPolicyMappingTest14EE	-	-	Valid Policy Mapping Test14
+4.11.1	I	inhibitPolicyMapping0CACert,inhibitPolicyMapping0subCACert,InvalidinhibitPolicyMappingTest1EE	-	-	Invalid inhibitPolicyMapping Test1
+4.11.2	V	inhibitPolicyMapping1P12CACert,inhibitPolicyMapping1P12subCACert,ValidinhibitPolicyMappingTest2EE	-	-	Valid inhibitPolicyMapping Test2
+4.11.3	I	inhibitPolicyMapping1P12CACert,inhibitPolicyMapping1P12subCACert,inhibitPolicyMapping1P12subsubCACert,InvalidinhibitPolicyMappingTest3EE	-	-	Invalid inhibitPolicyMapping Test3
+4.11.4	V	inhibitPolicyMapping1P12CACert,inhibitPolicyMapping1P12subCACert,inhibitPolicyMapping1P12subsubCACert,ValidinhibitPolicyMappingTest4EE	-	-	Valid inhibitPolicyMapping Test4
+4.11.5	I	inhibitPolicyMapping5CACert,inhibitPolicyMapping5subCACert,inhibitPolicyMapping5subsubCACert,inhibitPolicyMapping5subsubsubCACert,InvalidinhibitPolicyMappingTest5EE	-	-	Invalid inhibitPolicyMapping Test5
+4.11.6	I	inhibitPolicyMapping1P12CACert,inhibitPolicyMapping1P12subCAIPM5Cert,inhibitPolicyMapping1P12subsubCAIPM5Cert,InvalidinhibitPolicyMappingTest6EE	-	-	Invalid inhibitPolicyMapping Test6
+4.11.7	V	inhibitPolicyMapping1P1CACert,inhibitPolicyMapping1P1SelfIssuedCACert,inhibitPolicyMapping1P1subCACert,ValidSelfIssuedinhibitPolicyMappingTest7EE	-	-	Valid Self-Issued inhibitPolicyMapping Test7
+4.11.8	I	inhibitPolicyMapping1P1CACert,inhibitPolicyMapping1P1SelfIssuedCACert,inhibitPolicyMapping1P1subCACert,inhibitPolicyMapping1P1subsubCACert,InvalidSelfIssuedinhibitPolicyMappingTest8EE	-	-	Invalid Self-Issued inhibitPolicyMapping Test8
+4.11.9	I	inhibitPolicyMapping1P1CACert,inhibitPolicyMapping1P1SelfIssuedCACert,inhibitPolicyMapping1P1subCACert,inhibitPolicyMapping1P1subsubCACert,InvalidSelfIssuedinhibitPolicyMappingTest9EE	-	-	Invalid Self-Issued inhibitPolicyMapping Test9
+4.11.10	I	inhibitPolicyMapping1P1CACert,inhibitPolicyMapping1P1SelfIssuedCACert,inhibitPolicyMapping1P1subCACert,inhibitPolicyMapping1P1SelfIssuedsubCACert,InvalidSelfIssuedinhibitPolicyMappingTest10EE	-	-	Invalid Self-Issued inhibitPolicyMapping Test10
+4.11.11	I	inhibitPolicyMapping1P1CACert,inhibitPolicyMapping1P1SelfIssuedCACert,inhibitPolicyMapping1P1subCACert,inhibitPolicyMapping1P1SelfIssuedsubCACert,InvalidSelfIssuedinhibitPolicyMappingTest11EE	-	-	Invalid Self-Issued inhibitPolicyMapping Test11
+4.12.1	I	inhibitAnyPolicy0CACert,InvalidinhibitAnyPolicyTest1EE	-	-	Invalid inhibitAnyPolicy Test1
+4.12.2	V	inhibitAnyPolicy0CACert,ValidinhibitAnyPolicyTest2EE	-	-	Valid inhibitAnyPolicy Test2
+4.12.3/1	V	inhibitAnyPolicy1CACert,inhibitAnyPolicy1subCA1Cert,inhibitAnyPolicyTest3EE	-	-	inhibitAnyPolicy Test3
+4.12.3/2	I	inhibitAnyPolicy1CACert,inhibitAnyPolicy1subCA1Cert,inhibitAnyPolicyTest3EE	inhibit_any	-	inhibitAnyPolicy Test3
+4.12.4	I	inhibitAnyPolicy1CACert,inhibitAnyPolicy1subCA1Cert,InvalidinhibitAnyPolicyTest4EE	-	-	Invalid inhibitAnyPolicy Test4
+4.12.5	I	inhibitAnyPolicy5CACert,inhibitAnyPolicy5subCACert,inhibitAnyPolicy5subsubCACert,InvalidinhibitAnyPolicyTest5EE	-	-	Invalid inhibitAnyPolicy Test5
+4.12.6	I	inhibitAnyPolicy1CACert,inhibitAnyPolicy1subCAIAP5Cert,InvalidinhibitAnyPolicyTest6EE	-	-	Invalid inhibitAnyPolicy Test6
+4.12.7	V	inhibitAnyPolicy1CACert,inhibitAnyPolicy1SelfIssuedCACert,inhibitAnyPolicy1subCA2Cert,ValidSelfIssuedinhibitAnyPolicyTest7EE	-	-	Valid Self-Issued inhibitAnyPolicy Test7
+4.12.8	I	inhibitAnyPolicy1CACert,inhibitAnyPolicy1SelfIssuedCACert,inhibitAnyPolicy1subCA2Cert,inhibitAnyPolicy1subsubCA2Cert,InvalidSelfIssuedinhibitAnyPolicyTest8EE	-	-	Invalid Self-Issued inhibitAnyPolicy Test8
+4.12.9	V	inhibitAnyPolicy1CACert,inhibitAnyPolicy1SelfIssuedCACert,inhibitAnyPolicy1subCA2Cert,inhibitAnyPolicy1SelfIssuedsubCA2Cert,ValidSelfIssuedinhibitAnyPolicyTest9EE	-	-	Valid Self-Issued inhibitAnyPolicy Test9
+4.12.10	I	inhibitAnyPolicy1CACert,inhibitAnyPolicy1SelfIssuedCACert,inhibitAnyPolicy1subCA2Cert,InvalidSelfIssuedinhibitAnyPolicyTest10EE	-	-	Invalid Self-Issued inhibitAnyPolicy Test10

@@ -1,0 +1,14 @@
+nc-leaf-dn-deep: nc-leaf-dn-deep.pem: OK 
+nc-leaf-dn-other: C=DE, O=Test, CN=leaf dn error 47 at 0 depth lookup: permitted subtree violation error nc-leaf-dn-other.pem: verification failed 
+nc-leaf-dns-excluded: C=US, O=Test, CN=leaf dns-excluded error 48 at 0 depth lookup: excluded subtree violation error nc-leaf-dns-excluded.pem: verification failed 
+nc-leaf-dns-ok: nc-leaf-dns-ok.pem: OK 
+nc-leaf-dns-other: C=US, O=Test, CN=leaf dns-other error 47 at 0 depth lookup: permitted subtree violation error nc-leaf-dns-other.pem: verification failed 
+nc-leaf-email-ok: nc-leaf-email-ok.pem: OK 
+nc-leaf-email-sub: C=US, O=Test, CN=leaf email-sub error 47 at 0 depth lookup: permitted subtree violation error nc-leaf-email-sub.pem: verification failed 
+nc-leaf-ip-excluded: C=US, O=Test, CN=leaf ip-excluded error 48 at 0 depth lookup: excluded subtree violation error nc-leaf-ip-excluded.pem: verification failed 
+nc-leaf-ip-ok: nc-leaf-ip-ok.pem: OK 
+nc-leaf-ip-outside: C=US, O=Test, CN=leaf ip-outside error 47 at 0 depth lookup: permitted subtree violation error nc-leaf-ip-outside.pem: verification failed 
+nc-leaf-nosan: nc-leaf-nosan.pem: OK 
+nc-leaf-uri-bare: C=US, O=Test, CN=leaf uri-bare error 47 at 0 depth lookup: permitted subtree violation error nc-leaf-uri-bare.pem: verification failed 
+nc-leaf-uri-ip: C=US, O=Test, CN=leaf uri-ip error 47 at 0 depth lookup: permitted subtree violation error nc-leaf-uri-ip.pem: verification failed 
+nc-leaf-uri-ok: nc-leaf-uri-ok.pem: OK 

@@ -1,0 +1,22 @@
+[package]
+name = "symsrvkit-net"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "The symsrvkit HTTP symbol server"
+publish = false
+
+[dependencies]
+certpath = { path = "../../../certpath" }
+certpath-tlskit = { path = "../../../certpath/extras/certpath-tlskit" }
+httpkit = { path = "../../../httpkit/crates/httpkit" }
+pemkit = { path = "../../../pemkit" }
+pdbkit = { path = "../../../pdbkit" }
+symsrvkit = { path = "../symsrvkit" }
+tlskit = { path = "../../../tlskit" }
+tlskit-io = { path = "../../../tlskit/tlskit-io" }
+x509kit = { path = "../../../x509kit" }
+
+[lints]
+workspace = true

@@ -1,0 +1,24 @@
+same	-policy_check -policy 2.5.29.32.0	pol-same-leaf.pem: OK 
+same	-policy_check -explicit_policy -policy 2.5.29.32.0	pol-same-leaf.pem: OK 
+same	-policy_check -explicit_policy -policy 2.5.29.32.0 -inhibit_any	pol-same-leaf.pem: OK 
+same	-policy_check -explicit_policy -policy 2.5.29.32.0 -inhibit_map	pol-same-leaf.pem: OK 
+map	-policy_check -policy 2.5.29.32.0	pol-map-leaf.pem: OK 
+map	-policy_check -explicit_policy -policy 2.5.29.32.0	pol-map-leaf.pem: OK 
+map	-policy_check -explicit_policy -policy 2.5.29.32.0 -inhibit_any	pol-map-leaf.pem: OK 
+map	-policy_check -explicit_policy -policy 2.5.29.32.0 -inhibit_map	error 43 at 0 depth lookup: no explicit policy Require explicit Policy: True Authority Policies: <empty> User Policies: <empty> error pol-map-leaf.pem: verification failed 
+any	-policy_check -policy 2.5.29.32.0	pol-any-leaf.pem: OK 
+any	-policy_check -explicit_policy -policy 2.5.29.32.0	pol-any-leaf.pem: OK 
+any	-policy_check -explicit_policy -policy 2.5.29.32.0 -inhibit_any	error 43 at 0 depth lookup: no explicit policy Require explicit Policy: True Authority Policies: <empty> User Policies: <empty> error pol-any-leaf.pem: verification failed 
+any	-policy_check -explicit_policy -policy 2.5.29.32.0 -inhibit_map	pol-any-leaf.pem: OK 
+require	-policy_check -policy 2.5.29.32.0	error 43 at 0 depth lookup: no explicit policy Require explicit Policy: True Authority Policies: <empty> User Policies: <empty> error pol-require-leaf.pem: verification failed 
+require	-policy_check -explicit_policy -policy 2.5.29.32.0	error 43 at 0 depth lookup: no explicit policy Require explicit Policy: True Authority Policies: <empty> User Policies: <empty> error pol-require-leaf.pem: verification failed 
+require	-policy_check -explicit_policy -policy 2.5.29.32.0 -inhibit_any	error 43 at 0 depth lookup: no explicit policy Require explicit Policy: True Authority Policies: <empty> User Policies: <empty> error pol-require-leaf.pem: verification failed 
+require	-policy_check -explicit_policy -policy 2.5.29.32.0 -inhibit_map	error 43 at 0 depth lookup: no explicit policy Require explicit Policy: True Authority Policies: <empty> User Policies: <empty> error pol-require-leaf.pem: verification failed 
+requirea	-policy_check -policy 2.5.29.32.0	pol-requirea-leaf.pem: OK 
+requirea	-policy_check -explicit_policy -policy 2.5.29.32.0	pol-requirea-leaf.pem: OK 
+requirea	-policy_check -explicit_policy -policy 2.5.29.32.0 -inhibit_any	pol-requirea-leaf.pem: OK 
+requirea	-policy_check -explicit_policy -policy 2.5.29.32.0 -inhibit_map	pol-requirea-leaf.pem: OK 
+inhmap	-policy_check -policy 2.5.29.32.0	pol-inhmap-leaf.pem: OK 
+inhmap	-policy_check -explicit_policy -policy 2.5.29.32.0	error 43 at 0 depth lookup: no explicit policy Require explicit Policy: True Authority Policies: <empty> User Policies: <empty> error pol-inhmap-leaf.pem: verification failed 
+inhany	-policy_check -policy 2.5.29.32.0	pol-inhany-leaf.pem: OK 
+inhany	-policy_check -explicit_policy -policy 2.5.29.32.0	error 43 at 0 depth lookup: no explicit policy Require explicit Policy: True Authority Policies: <empty> User Policies: <empty> error pol-inhany-leaf.pem: verification failed 

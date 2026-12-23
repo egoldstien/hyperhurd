@@ -1,0 +1,27 @@
+[package]
+name = "certpath-tlskit"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "The tlskit adapter for certpath: a SignatureVerifier over tlskit::sigverify. A separate package so the certpath core crate never depends on tlskit."
+license = "Apache-2.0"
+publish = false
+
+# First-party sibling path dependencies only, no crates.io dependency of any kind. The sibling checkouts sit beside
+# the certpath repository: this package is at certpath/extras/certpath-tlskit, so tlskit and x509kit are
+# `../../../tlskit` and `../../../x509kit`. `[workspace]` below detaches the package from any workspace above it, so
+# the certpath core crate's builds never resolve tlskit.
+[dependencies]
+certpath = { path = "../.." }
+tlskit = { path = "../../../tlskit" }
+x509kit = { path = "../../../x509kit" }
+
+# (hyperhurd import: the detaching workspace table is removed; the package is a member of the hyperhurd workspace.)
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

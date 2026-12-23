@@ -9,7 +9,7 @@ the slice and a cap in `Limits` before it sizes an allocation or a loop. pekit *
 the `WIN_CERTIFICATE` blob and the byte ranges to hash, and it names no hash algorithm (you supply the digest function).
 Parsing the PKCS #7 blob and checking the signature belong to other crates.
 
-Status: initial MVP, version 0.1.0, `publish = false`. See `CHANGELOG.md`, `ROADMAP.md` (all 35 rows `[ok]`) and
+Status: initial MVP, version 0.1.0, `publish = false`. See `CHANGELOG.md`, `ROADMAP.md` (all 35 rows of M1 to M4 and the later additions `[ok]`) and
 `docs/sources.md` (the specification spine and the measurements against 2,208 signed Windows files).
 
 ## Use

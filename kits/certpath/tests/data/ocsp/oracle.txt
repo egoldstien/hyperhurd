@@ -1,0 +1,179 @@
+== r-ca-good.der
+Response verify OK
+    Responder Id: C = US, O = Test, CN = OCSP Test CA
+    Produced At: Dec  5 06:30:26 2026 GMT
+      Hash Algorithm: sha1
+      Serial Number: 1001
+    Cert Status: good
+    This Update: Dec  5 06:30:26 2026 GMT
+    Next Update: Dec 12 06:30:26 2026 GMT
+    Signature Algorithm: ecdsa-with-SHA256
+== r-del-badeku.der
+100000000A000000:error:13800067:OCSP routines:ocsp_check_delegated:missing ocspsigning usage:crypto/ocsp/ocsp_vfy.c:374:
+100000000A000000:error:13800070:OCSP routines:OCSP_basic_verify:root ca not trusted:crypto/ocsp/ocsp_vfy.c:149:
+    Responder Id: C = US, O = Test, CN = Not A Responder
+    Produced At: Dec  5 06:30:26 2026 GMT
+      Hash Algorithm: sha1
+      Serial Number: 1001
+    Cert Status: good
+    This Update: Dec  5 06:30:26 2026 GMT
+    Next Update: Dec 12 06:30:26 2026 GMT
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Algorithm: ecdsa-with-SHA256
+== r-del-expired.der
+100000000A000000:error:13800065:OCSP routines:ocsp_verify_signer:certificate verify error:crypto/ocsp/ocsp_vfy.c:64:Verify error: certificate has expired
+    Responder Id: C = US, O = Test, CN = Expired Responder
+    Produced At: Dec  5 06:30:27 2026 GMT
+      Hash Algorithm: sha1
+      Serial Number: 1001
+    Cert Status: good
+    This Update: Dec  5 06:30:27 2026 GMT
+    Next Update: Dec 12 06:30:27 2026 GMT
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Algorithm: ecdsa-with-SHA256
+== r-del-good-bykey.der
+Response verify OK
+    Responder Id: F13810B006281B1D271B860D201AD76288835008
+    Produced At: Dec  5 06:30:26 2026 GMT
+      Hash Algorithm: sha1
+      Serial Number: 1001
+    Cert Status: good
+    This Update: Dec  5 06:30:26 2026 GMT
+    Next Update: Dec 12 06:30:26 2026 GMT
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Algorithm: ecdsa-with-SHA256
+== r-del-good-nonext.der
+Response verify OK
+    Responder Id: C = US, O = Test, CN = OCSP Responder
+    Produced At: Dec  5 06:30:26 2026 GMT
+      Hash Algorithm: sha1
+      Serial Number: 1001
+    Cert Status: good
+    This Update: Dec  5 06:30:26 2026 GMT
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Algorithm: ecdsa-with-SHA256
+== r-del-good-nononce.der
+Response verify OK
+    Responder Id: C = US, O = Test, CN = OCSP Responder
+    Produced At: Dec  5 06:30:26 2026 GMT
+      Hash Algorithm: sha1
+      Serial Number: 1001
+    Cert Status: good
+    This Update: Dec  5 06:30:26 2026 GMT
+    Next Update: Dec 12 06:30:26 2026 GMT
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Algorithm: ecdsa-with-SHA256
+== r-del-good-sha256.der
+Response verify OK
+    Responder Id: C = US, O = Test, CN = OCSP Responder
+    Produced At: Dec  5 06:30:26 2026 GMT
+      Hash Algorithm: sha256
+      Serial Number: 1001
+    Cert Status: good
+    This Update: Dec  5 06:30:26 2026 GMT
+    Next Update: Dec 12 06:30:26 2026 GMT
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Algorithm: ecdsa-with-SHA256
+== r-del-good.der
+Response verify OK
+    Responder Id: C = US, O = Test, CN = OCSP Responder
+    Produced At: Dec  5 06:30:26 2026 GMT
+      Hash Algorithm: sha1
+      Serial Number: 1001
+    Cert Status: good
+    This Update: Dec  5 06:30:26 2026 GMT
+    Next Update: Dec 12 06:30:26 2026 GMT
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Algorithm: ecdsa-with-SHA256
+== r-del-noeku.der
+100000000A000000:error:13800067:OCSP routines:ocsp_check_delegated:missing ocspsigning usage:crypto/ocsp/ocsp_vfy.c:374:
+100000000A000000:error:13800070:OCSP routines:OCSP_basic_verify:root ca not trusted:crypto/ocsp/ocsp_vfy.c:149:
+    Responder Id: C = US, O = Test, CN = No Eku Responder
+    Produced At: Dec  5 06:30:27 2026 GMT
+      Hash Algorithm: sha1
+      Serial Number: 1001
+    Cert Status: good
+    This Update: Dec  5 06:30:27 2026 GMT
+    Next Update: Dec 12 06:30:27 2026 GMT
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Algorithm: ecdsa-with-SHA256
+== r-del-nonocheck.der
+Response verify OK
+    Responder Id: C = US, O = Test, CN = OCSP Responder No Check
+    Produced At: Dec  5 06:30:26 2026 GMT
+      Hash Algorithm: sha1
+      Serial Number: 1001
+    Cert Status: good
+    This Update: Dec  5 06:30:26 2026 GMT
+    Next Update: Dec 12 06:30:26 2026 GMT
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Algorithm: ecdsa-with-SHA256
+== r-del-othercaresp.der
+100000000A000000:error:13800065:OCSP routines:ocsp_verify_signer:certificate verify error:crypto/ocsp/ocsp_vfy.c:64:Verify error: unable to get local issuer certificate
+    Responder Id: C = US, O = Test, CN = Other CA Responder
+    Produced At: Dec  5 06:30:27 2026 GMT
+      Hash Algorithm: sha1
+      Serial Number: 1001
+    Cert Status: good
+    This Update: Dec  5 06:30:27 2026 GMT
+    Next Update: Dec 12 06:30:27 2026 GMT
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Algorithm: ecdsa-with-SHA256
+== r-del-revoked.der
+Response verify OK
+    Responder Id: C = US, O = Test, CN = OCSP Responder
+    Produced At: Dec  5 06:30:26 2026 GMT
+      Hash Algorithm: sha1
+      Serial Number: 1002
+    Cert Status: revoked
+    This Update: Dec  5 06:30:26 2026 GMT
+    Next Update: Dec 12 06:30:26 2026 GMT
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Algorithm: ecdsa-with-SHA256
+== r-del-two.der
+Response verify OK
+    Responder Id: C = US, O = Test, CN = OCSP Responder
+    Produced At: Dec  5 06:30:26 2026 GMT
+      Hash Algorithm: sha1
+      Serial Number: 1001
+    Cert Status: good
+    This Update: Dec  5 06:30:26 2026 GMT
+    Next Update: Dec 12 06:30:26 2026 GMT
+      Hash Algorithm: sha1
+      Serial Number: 1002
+    Cert Status: revoked
+    This Update: Dec  5 06:30:26 2026 GMT
+    Next Update: Dec 12 06:30:26 2026 GMT
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Algorithm: ecdsa-with-SHA256
+== r-del-unknown.der
+Response verify OK
+    Responder Id: C = US, O = Test, CN = OCSP Responder
+    Produced At: Dec  5 06:30:26 2026 GMT
+      Hash Algorithm: sha1
+      Serial Number: 1003
+    Cert Status: unknown
+    This Update: Dec  5 06:30:26 2026 GMT
+    Next Update: Dec 12 06:30:26 2026 GMT
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Algorithm: ecdsa-with-SHA256
+== r-other-good.der
+Response verify OK
+    Responder Id: C = US, O = Test, CN = OCSP Other CA
+    Produced At: Dec  5 06:30:28 2026 GMT
+      Hash Algorithm: sha1
+      Serial Number: 1001
+    Cert Status: good
+    This Update: Dec  5 06:30:28 2026 GMT
+    Next Update: Dec 12 06:30:28 2026 GMT
+    Signature Algorithm: ecdsa-with-SHA256
+== r-rsa-good.der
+Response verify OK
+    Responder Id: C = US, O = Test, CN = OCSP RSA CA
+    Produced At: Dec  5 06:30:27 2026 GMT
+      Hash Algorithm: sha1
+      Serial Number: 1004
+    Cert Status: good
+    This Update: Dec  5 06:30:27 2026 GMT
+    Next Update: Dec 12 06:30:27 2026 GMT
+    Signature Algorithm: sha256WithRSAEncryption

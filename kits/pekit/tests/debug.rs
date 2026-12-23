@@ -154,10 +154,19 @@ fn absent_or_empty_directory_is_none() {
 }
 
 #[test]
-fn directory_outside_every_section_is_refused() {
+fn unmappable_or_sub_entry_directory_is_none_not_an_error() {
+    // RVA in no section.
     let buf = image(0x5000, 28, 0x200, &[], 0x400);
     let img = Image::parse(&buf, &Limits::default()).unwrap();
-    assert!(matches!(img.debug_directory(), Err(Error::Invalid(_))));
+    assert!(img.debug_directory().unwrap().is_none());
+    // Range crossing the end of the section's file-backed bytes.
+    let buf = image(0x11f0, 56, 0x200, &[], 0x400);
+    let img = Image::parse(&buf, &Limits::default()).unwrap();
+    assert!(img.debug_directory().unwrap().is_none());
+    // Fewer than 28 bytes: no whole entry.
+    let buf = image(0x1000, 27, 0x200, &[], 0x400);
+    let img = Image::parse(&buf, &Limits::default()).unwrap();
+    assert!(img.debug_directory().unwrap().is_none());
 }
 
 #[test]

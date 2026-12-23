@@ -1,0 +1,12 @@
+good-chain	OK 
+pathlen0-ok	OK 
+pathlen0-violated	CN=certpath Test Int ca0 error 25 at 2 depth lookup: path length constraint exceeded error verification failed 
+ca-false	CN=certpath Test Int noca error 79 at 1 depth lookup: invalid CA certificate error verification failed 
+no-basic-constraints	CN=certpath Test Int nobc error 79 at 1 depth lookup: invalid CA certificate error verification failed 
+no-keycertsign	CN=certpath Test Int noks error 79 at 1 depth lookup: invalid CA certificate CN=certpath Test Int noks error 32 at 1 depth lookup: key usage does not include certificate signing error verification failed 
+critical-unknown-leaf	CN=leaf critical unknown error 34 at 0 depth lookup: unhandled critical extension error verification failed 
+noncritical-unknown-leaf	OK 
+wrong-root	CN=certpath Test Int ca error 20 at 1 depth lookup: unable to get local issuer certificate error verification failed 
+rsa-chain	OK 
+name-constraints-intermediate	OK 
+policy-constraints-intermediate	OK 
