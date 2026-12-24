@@ -219,6 +219,286 @@ name = "hvworker-vmbus"
 version = "0.1.0"
 
 [[package]]
+name = "hypervkit"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-boot",
+ "hypervkit-initrd",
+ "hypervkit-monitor",
+ "hypervkit-netpeer",
+ "hypervkit-netport",
+ "hypervkit-term",
+ "hypervkit-vmbus-protocol",
+ "hypervkit-whv",
+ "hypervkit-winsys",
+]
+
+[[package]]
+name = "hypervkit-agent-protocol"
+version = "0.1.0"
+
+[[package]]
+name = "hypervkit-blk"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-winsys",
+]
+
+[[package]]
+name = "hypervkit-boot"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-mem",
+]
+
+[[package]]
+name = "hypervkit-broker"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-protocol",
+]
+
+[[package]]
+name = "hypervkit-chipset"
+version = "0.1.0"
+
+[[package]]
+name = "hypervkit-guestlink"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-agent-protocol",
+ "hypervkit-virtio",
+ "hypervkit-vmbus-protocol",
+]
+
+[[package]]
+name = "hypervkit-hv"
+version = "0.1.0"
+
+[[package]]
+name = "hypervkit-ic"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-hv",
+ "hypervkit-mem",
+ "hypervkit-vmbus-protocol",
+]
+
+[[package]]
+name = "hypervkit-initrd"
+version = "0.1.0"
+
+[[package]]
+name = "hypervkit-machine"
+version = "0.1.0"
+
+[[package]]
+name = "hypervkit-mem"
+version = "0.1.0"
+
+[[package]]
+name = "hypervkit-monitor"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-blk",
+ "hypervkit-boot",
+ "hypervkit-chipset",
+ "hypervkit-hv",
+ "hypervkit-ic",
+ "hypervkit-initrd",
+ "hypervkit-machine",
+ "hypervkit-mem",
+ "hypervkit-netvsc-protocol",
+ "hypervkit-netvsp",
+ "hypervkit-nic-legacy",
+ "hypervkit-pci",
+ "hypervkit-storvsc-protocol",
+ "hypervkit-storvsp",
+ "hypervkit-term",
+ "hypervkit-virtio",
+ "hypervkit-vmbus",
+ "hypervkit-vmbus-protocol",
+ "hypervkit-vmui",
+ "hypervkit-whv",
+]
+
+[[package]]
+name = "hypervkit-netpeer"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-mem",
+ "hypervkit-netport",
+ "hypervkit-netswitch",
+ "hypervkit-pci",
+ "hypervkit-testkit",
+ "hypervkit-virtio",
+]
+
+[[package]]
+name = "hypervkit-netport"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-mem",
+ "hypervkit-monitor",
+ "hypervkit-netswitch",
+ "hypervkit-netvsp",
+ "hypervkit-pci",
+ "hypervkit-testkit",
+ "hypervkit-virtio",
+ "hypervkit-whv",
+]
+
+[[package]]
+name = "hypervkit-netswitch"
+version = "0.1.0"
+
+[[package]]
+name = "hypervkit-netvsc"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-mem",
+ "hypervkit-netvsc-protocol",
+ "hypervkit-vmbus-guest",
+ "hypervkit-vmbus-protocol",
+]
+
+[[package]]
+name = "hypervkit-netvsc-protocol"
+version = "0.1.0"
+
+[[package]]
+name = "hypervkit-netvsp"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-mem",
+ "hypervkit-netvsc",
+ "hypervkit-netvsc-protocol",
+ "hypervkit-vmbus",
+ "hypervkit-vmbus-guest",
+ "hypervkit-vmbus-protocol",
+]
+
+[[package]]
+name = "hypervkit-nic-legacy"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-mem",
+ "hypervkit-pci",
+]
+
+[[package]]
+name = "hypervkit-pci"
+version = "0.1.0"
+
+[[package]]
+name = "hypervkit-protocol"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-machine",
+]
+
+[[package]]
+name = "hypervkit-storvsc"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-storvsc-protocol",
+ "hypervkit-vmbus-guest",
+ "hypervkit-vmbus-protocol",
+]
+
+[[package]]
+name = "hypervkit-storvsc-protocol"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-vmbus-protocol",
+]
+
+[[package]]
+name = "hypervkit-storvsp"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-blk",
+ "hypervkit-mem",
+ "hypervkit-storvsc",
+ "hypervkit-storvsc-protocol",
+ "hypervkit-vmbus",
+ "hypervkit-vmbus-guest",
+ "hypervkit-vmbus-protocol",
+]
+
+[[package]]
+name = "hypervkit-term"
+version = "0.1.0"
+
+[[package]]
+name = "hypervkit-testkit"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-mem",
+ "hypervkit-pci",
+ "hypervkit-virtio",
+]
+
+[[package]]
+name = "hypervkit-virtio"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-blk",
+ "hypervkit-mem",
+ "hypervkit-pci",
+ "hypervkit-testkit",
+]
+
+[[package]]
+name = "hypervkit-vmbus"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-hv",
+ "hypervkit-mem",
+ "hypervkit-vmbus-guest",
+ "hypervkit-vmbus-protocol",
+]
+
+[[package]]
+name = "hypervkit-vmbus-guest"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-mem",
+ "hypervkit-vmbus-protocol",
+]
+
+[[package]]
+name = "hypervkit-vmbus-protocol"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-mem",
+]
+
+[[package]]
+name = "hypervkit-vmui"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-vmbus",
+ "hypervkit-vmbus-protocol",
+]
+
+[[package]]
+name = "hypervkit-whv"
+version = "0.1.0"
+dependencies = [
+ "hypervkit-boot",
+ "hypervkit-hv",
+ "hypervkit-ic",
+ "hypervkit-mem",
+ "hypervkit-vmbus",
+ "hypervkit-vmbus-protocol",
+]
+
+[[package]]
+name = "hypervkit-winsys"
+version = "0.1.0"
+
+[[package]]
 name = "imgkit"
 version = "0.1.0"
 

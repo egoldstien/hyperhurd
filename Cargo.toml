@@ -1,7 +1,7 @@
 [workspace]
 resolver = "3"
 members = ["crates/*", "kits/*", "kits/berkit/crates/*", "kits/cabkit/crates/*", "kits/certpath/extras/certpath-tlskit", "kits/httpkit/crates/*", "kits/jsoncore/crates/*", "kits/pcapkit/crates/*", "kits/symsrvkit/crates/*", "kits/tlskit/tlskit-cli", "kits/tlskit/tlskit-io", "kits/tlskit/tlskit-pki"]
-exclude = ["crates/hvworker-viewer"]
+exclude = ["crates/hypervkit-viewer"]
 
 [workspace.package]
 version = "0.1.0"
