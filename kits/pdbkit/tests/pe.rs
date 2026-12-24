@@ -1,6 +1,6 @@
 //! ROADMAP rows of the `pe` area. Every image here is synthesised. The `RSDS` layout is unconfirmed (see `src/pe.rs`).
 
-use pdbkit::pe::{MAX_PDB_PATH, PeError, read};
+use pdbkit::pe::{MAX_PDB_PATH, PeError, debug_summary, read};
 
 const GUID: [u8; 16] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
 const LFANEW: usize = 0x80;
@@ -116,15 +116,31 @@ fn row_pe_limits() {
     assert!(read(&good()).unwrap().codeview.is_some());
     let dir = OPTIONAL + 96 + 48;
     // Counts and addresses out of range, and records cut short.
-    // A debug directory address no section maps is no debug directory (`pekit`), so no id; it is never a panic.
-    for v in [0x9000, u32::MAX] {
+    // A declared debug directory that cannot be read is refused, not reported as absent: an address no section maps,
+    // a range crossing the end of the section, and a size under one entry.
+    for (at, v) in [
+        (dir, 0x9000),
+        (dir, u32::MAX),
+        (dir, RVA + len32(RAW_LEN) - 10),
+        (dir + 4, 27),
+    ] {
         let mut file = good();
-        put32(&mut file, dir, v);
+        put32(&mut file, at, v);
         assert!(
-            read(&file).is_ok_and(|info| info.codeview.is_none()),
-            "{v:#x}"
+            matches!(read(&file), Err(PeError::Debug(_))),
+            "{at:#x} {v:#x}"
+        );
+        assert!(
+            matches!(debug_summary(&file), Err(PeError::Debug(_))),
+            "{at:#x} {v:#x}"
         );
     }
+    // A size of zero declares no directory, whatever the address says.
+    let mut empty = good();
+    put32(&mut empty, dir, 0x9000);
+    put32(&mut empty, dir + 4, 0);
+    assert_eq!(read(&empty).unwrap().codeview, None);
+    assert_eq!(debug_summary(&empty).unwrap().entries, Vec::new());
     for (at, v) in [
         (dir + 4, 28 * 65),
         (dir + 4, u32::MAX),

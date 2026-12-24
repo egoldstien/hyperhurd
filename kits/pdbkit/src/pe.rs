@@ -6,11 +6,16 @@
 //! and case of the id made by [`pe_id`] (row 8) and for the PDB id text (rows 6 and 7).
 //!
 //! Refusals beyond those of `pekit`, this crate's choice: an image with no sections; a `CodeView` entry whose data
-//! overlaps another entry's data; two `RSDS` records that disagree.
+//! overlaps another entry's data; two `RSDS` records that disagree; a debug directory the headers give a non-zero size
+//! but `pekit` finds nothing to read in (its address maps to no file bytes, or the size is under one entry). The PE page
+//! allows a directory in no section, so this also refuses such an image, rather than report that it names no PDB.
 
 use core::fmt;
 
-use pekit::debug::{DebugEntry, IMAGE_DEBUG_TYPE_CODEVIEW, IMAGE_DEBUG_TYPE_REPRO};
+use pekit::debug::{
+    DEBUG_DIRECTORY_INDEX, DebugDirectory, DebugEntry, IMAGE_DEBUG_TYPE_CODEVIEW,
+    IMAGE_DEBUG_TYPE_REPRO,
+};
 use pekit::{Image, Limits};
 
 use crate::key::{FileName, KeyError, SymbolId};
@@ -136,7 +141,7 @@ pub struct DebugSummary {
 /// [`PeError`] when `pekit` refuses the image or the directory.
 pub fn debug_summary(file: &[u8]) -> Result<DebugSummary, PeError> {
     let image = Image::parse(file, &Limits::default())?;
-    let entries = image.debug_directory()?.map_or_else(Vec::new, |d| {
+    let entries = debug_directory(&image)?.map_or_else(Vec::new, |d| {
         d.iter().map(|e| (e.kind, e.size_of_data)).collect()
     });
     Ok(DebugSummary {
@@ -162,7 +167,7 @@ pub fn read(file: &[u8]) -> Result<PeInfo<'_>, PeError> {
         reproducible: false,
         codeview: None,
     };
-    let Some(directory) = image.debug_directory()? else {
+    let Some(directory) = debug_directory(&image)? else {
         return Ok(info);
     };
     for (index, entry) in directory.iter().enumerate() {
@@ -191,6 +196,19 @@ pub fn read(file: &[u8]) -> Result<PeInfo<'_>, PeError> {
         }
     }
     Ok(info)
+}
+
+/// `Ok(None)` only when the image declares no debug directory.
+fn debug_directory<'a>(image: &Image<'a>) -> Result<Option<DebugDirectory<'a>>, PeError> {
+    let directory = image.debug_directory()?;
+    let declared = image
+        .headers()
+        .directory(DEBUG_DIRECTORY_INDEX)
+        .is_some_and(|d| d.size != 0);
+    if declared && directory.is_none() {
+        return Err(PeError::Debug("debug directory cannot be read"));
+    }
+    Ok(directory)
 }
 
 fn overlaps(a: &DebugEntry, b: &DebugEntry) -> bool {
