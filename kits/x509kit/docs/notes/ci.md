@@ -2,7 +2,7 @@
 
 The workflow is `.github/workflows/ci.yml`: a `check` job (fmt, clippy, test, doc, build on stable), an `msrv` job (the 1.85
 toolchain, `cargo build` and `cargo test`) and a `no_std` job over two targets (`thumbv7em-none-eabi` and
-`thumbv6m-none-eabi`, `cargo build --lib --target <target>`), each with `b1tninja-labs/berkit` checked out beside the
+`thumbv6m-none-eabi`, `cargo build --lib --target <target>`), each with `eligoldstien/berkit` checked out beside the
 repository (`dependencies.md`).
 
 ## The run recorded for the roadmap row
@@ -11,7 +11,7 @@ Checked on 2026-12-05 with `gh run list` and `gh run view` in the repository:
 
 | Field | Value |
 |---|---|
-| Run | <https://github.com/b1tninja-labs/x509kit/actions/runs/47496721789> |
+| Run | <https://github.com/eligoldstien/x509kit/actions/runs/47496721789> |
 | Event and branch | push to `main`, started 2026-12-05T07:58:48Z |
 | Commit | `11ed1de67394c5b883c3ec2d6a251941b030a475` (the head of `main` and of `origin/main` when it was checked) |
 | Conclusion | success |

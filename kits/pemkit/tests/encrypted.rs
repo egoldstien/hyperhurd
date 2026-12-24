@@ -136,8 +136,8 @@ fn the_extra_is_a_detached_package_over_first_party_paths_only() {
     let ci = read(".github/workflows/ci.yml");
     let job = &ci[ci.find("  extras:").expect("an extras job")..];
     for needle in [
-        "repository: b1tninja-labs/tlskit",
-        "repository: b1tninja-labs/berkit",
+        "repository: eligoldstien/tlskit",
+        "repository: eligoldstien/berkit",
         "path: pemkit",
         "path: tlskit",
         "path: berkit",

@@ -2,7 +2,7 @@
 
 `bootkit` 0.1.0 and `bootkit-cli` 0.1.0 are on crates.io (uploaded 2026-12-05), both built from commit `c65e565`,
 which removed `publish = false` from both `Cargo.toml` files on the owner's decision. crates.io records no Trusted
-Publishing data for either upload. On 2026-12-13 the public GitHub repository `b1tninja-labs/bootkit` had no tag and
+Publishing data for either upload. On 2026-12-13 the public GitHub repository `eligoldstien/bootkit` had no tag and
 `release.yml` had no run. This page records the setup so that a later release of the library is a tag push. It follows
 the family template (`rdpkit`'s `docs/publishing.md` and `.github/workflows/release.yml`, read 2026-12-05).
 
@@ -18,7 +18,7 @@ template; re-read that page before relying on a detail, since crates.io changes.
   are the template's (checkout v6, `dtolnay/rust-toolchain` stable, crates-io-auth-action v1.0.6); update a pin
   deliberately. It publishes the library only.
 - `Cargo.toml` metadata for both crates: `description`, `license` (Apache-2.0), `readme` (library), `repository`
-  (`https://github.com/b1tninja-labs/bootkit`, created 2026-12-05), five keywords at most, `categories`,
+  (`https://github.com/eligoldstien/bootkit`, created 2026-12-05), five keywords at most, `categories`,
   `rust-version` 1.85. Both crates set an `include` allow-list.
 - `ci.yml` still uses floating action tags; pin them the same way when it is next edited.
 
@@ -77,7 +77,7 @@ release needs a newer `bootkit` published first and the `version` beside its pat
 3. `publish = false` is removed (done, commit `c65e565`).
 4. `0.1.0` is on crates.io (done 2026-12-05). Trusted Publishing needs the crate to exist already; an API token is
    never stored in a repository or given to an agent.
-5. On crates.io: the crate's Settings, Trusted Publishing, Add, GitHub: owner `b1tninja-labs`, repository `bootkit`,
+5. On crates.io: the crate's Settings, Trusted Publishing, Add, GitHub: owner `eligoldstien`, repository `bootkit`,
    workflow filename `release.yml`, environment `release`.
 6. On GitHub: the environment `release` exists with a required reviewer and a deployment rule for `v*` tags (read
    2026-12-13). This is the human gate before any release.

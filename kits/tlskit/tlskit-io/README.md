@@ -1,7 +1,7 @@
 # tlskit-io
 
 Operating-system entropy, a monotonic millisecond clock and blocking TCP and UDP drivers for the sans-I/O engines of
-[`tlskit`](https://github.com/b1tninja-labs/tlskit). The core crate moves no octets, reads no clock and draws no
+[`tlskit`](https://github.com/eligoldstien/tlskit). The core crate moves no octets, reads no clock and draws no
 randomness; this crate supplies those three things with `std` and nothing else.
 
 Modules: `os` (the OS CSPRNG, the only `unsafe` in the workspace), `random` (a `tlskit::tls::Random` over it),
@@ -55,4 +55,4 @@ fn main() -> Result<(), tlskit_io::DriveError> {
 * There is no third-party peer in the test suite. Interoperability was checked by hand, once, against OpenSSL, Python `ssl`, Schannel and curl (`docs/notes/interop.md` in the repository): agreement, not a conformance certificate. The conformance matrices are in `docs/compliance`. No third-party audit has been done.
 * Report a vulnerability privately, see `SECURITY.md` in the repository.
 
-Source, notes and the full test suite: <https://github.com/b1tninja-labs/tlskit>. Apache-2.0.
+Source, notes and the full test suite: <https://github.com/eligoldstien/tlskit>. Apache-2.0.

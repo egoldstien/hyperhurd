@@ -6,7 +6,7 @@ rust-version = "1.85"
 description = "Read-only, sans-I/O PE/COFF reader: headers, sections, the certificate table and the Authenticode image digest, for .efi applications and Windows binaries"
 license = "Apache-2.0"
 readme = "README.md"
-repository = "https://github.com/b1tninja-labs/pekit"
+repository = "https://github.com/eligoldstien/pekit"
 keywords = ["pe", "coff", "authenticode", "uefi", "parser"]
 categories = ["parser-implementations", "no-std"]
 # An allow-list, so nothing new ships by accident. Not shipped: agent instructions, the plan and CI files.

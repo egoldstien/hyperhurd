@@ -17,7 +17,7 @@ supplying a URL. The Microsoft upstream is off unless
 | [docs/protocol.md](docs/protocol.md) | the symbol-store protocol, every statement tagged confirmed or unconfirmed |
 | [docs/mcp.md](docs/mcp.md) | the MCP tools, resources, prompts and JSON schemas |
 | [docs/architecture.md](docs/architecture.md) | layers, lookup order, cache, concurrency, threat model |
-| [pdbkit](../pdbkit) | the key, PE and PDB code this server depends on (separate repository, `b1tninja-labs/pdbkit`) |
+| [pdbkit](../pdbkit) | the key, PE and PDB code this server depends on (separate repository, `eligoldstien/pdbkit`) |
 | [docs/sources.md](docs/sources.md) | what was read, and what `primarysource` does not hold |
 
 ## Use

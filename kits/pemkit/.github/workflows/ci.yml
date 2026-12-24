@@ -22,7 +22,7 @@ jobs:
           path: pemkit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/berkit
+          repository: eligoldstien/berkit
           path: berkit
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -43,7 +43,7 @@ jobs:
           path: pemkit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/berkit
+          repository: eligoldstien/berkit
           path: berkit
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -61,7 +61,7 @@ jobs:
           path: pemkit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/berkit
+          repository: eligoldstien/berkit
           path: berkit
       - uses: dtolnay/rust-toolchain@1.85
       - run: cargo +1.85 build
@@ -76,11 +76,11 @@ jobs:
           path: pemkit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/berkit
+          repository: eligoldstien/berkit
           path: berkit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/tlskit
+          repository: eligoldstien/tlskit
           path: tlskit
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -109,11 +109,11 @@ jobs:
           path: pemkit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/berkit
+          repository: eligoldstien/berkit
           path: berkit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/tlskit
+          repository: eligoldstien/tlskit
           path: tlskit
       - uses: dtolnay/rust-toolchain@stable
         with:

@@ -89,10 +89,10 @@ keeps at none):
 
 | Package | Path from `tlskit-pki/` | Repository |
 |---|---|---|
-| `pemkit` | `../../pemkit` | `b1tninja-labs/pemkit` |
-| `x509kit` | `../../x509kit` | `b1tninja-labs/x509kit` |
+| `pemkit` | `../../pemkit` | `eligoldstien/pemkit` |
+| `x509kit` | `../../x509kit` | `eligoldstien/x509kit` |
 
-`berkit` (`b1tninja-labs/berkit`) is **not** a dependency of any member since branch `pkislim2` (2026-12-04): `tlskit-pki` reads keys through x509kit's
+`berkit` (`eligoldstien/berkit`) is **not** a dependency of any member since branch `pkislim2` (2026-12-04): `tlskit-pki` reads keys through x509kit's
 accessors and names DER errors as `pemkit::DerError`. It is still checked out beside this repository, because pemkit's and x509kit's own manifests name
 `../berkit/crates/berkit` and cargo loads it (`tests/smoke.rs::CI_CHECKOUTS` lists berkit, pemkit and x509kit; `SIBLINGS` lists only the two the member names).
 

@@ -179,7 +179,7 @@ jobs:
     assert!(cargo_jobs.len() >= 3, "{}", cargo_jobs.len());
     for job in cargo_jobs {
         assert!(
-            job.contains("repository: b1tninja-labs/berkit"),
+            job.contains("repository: eligoldstien/berkit"),
             "a cargo job lacks the berkit checkout: {job}"
         );
         assert!(job.contains("path: berkit"), "{job}");

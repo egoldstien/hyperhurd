@@ -124,7 +124,7 @@ Not mutation-tested: the wipe itself and its call sites (`Drop` impls, Z6, Z7: n
 | N7 | `docs/layout.md` | `\| `robustness.md` \|` to `\| `robustnes.md` \|` | killed | `every_note_is_listed_in_layout` |
 | N8 | `.github/workflows/ci.yml` | `dtolnay/rust-toolchain@1.85` to `dtolnay/rust-toolchain@1.84` | killed | `msrv_is_declared_consistently` |
 | N9 | `Cargo.toml` | `unsafe_code = "forbid"` to `unsafe_code = "deny"` | killed | `unsafe_is_forbidden_by_the_lint_table_and_absent_from_src` |
-| N10 | `.github/workflows/ci.yml` | `repository: b1tninja-labs/berkit path: berkit - uses: dtolnay/rust-to...` to `path: berkit - uses: dtolnay/rust-toolchain@1.85` | killed | `sibling_berkit_is_declared_by_relative_path_and_checked_out_in_ci` |
+| N10 | `.github/workflows/ci.yml` | `repository: eligoldstien/berkit path: berkit - uses: dtolnay/rust-to...` to `path: berkit - uses: dtolnay/rust-toolchain@1.85` | killed | `sibling_berkit_is_declared_by_relative_path_and_checked_out_in_ci` |
 | R1 | `ROADMAP.md` | `Depends on: base64::rfc4648_section_10_base64_vectors. \|` to `Depends on: key::oids_do_not_exist. \|` | killed | `dependency_check_rejects_a_forward_edge`, `roadmap_rows_match_the_test_suite` |
 | R2 | `ROADMAP.md` | `\| [ok] \| The OID constants` to `\| [wip] \| The OID constants` | killed | `roadmap_rows_match_the_test_suite` |
 | R3 | `tests/encrypted.rs` | `#[ignore = "not implemented: needs PBKDF2, HMAC and AES-CBC; owner de...` removed | killed | `pbes2_decrypts_an_encrypted_pkcs8_key`, `roadmap_rows_match_the_test_suite` |

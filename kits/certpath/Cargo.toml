@@ -6,7 +6,7 @@ rust-version = "1.85"
 description = "First-party no_std RFC 5280 certification path validator with RFC 9525 hostname checks and revocation inputs; no I/O, no third-party dependencies."
 license = "Apache-2.0"
 readme = "README.md"
-repository = "https://github.com/b1tninja-labs/certpath"
+repository = "https://github.com/eligoldstien/certpath"
 keywords = ["x509", "certificate", "pki", "rfc5280", "validation"]
 categories = ["cryptography", "no-std"]
 # What `cargo package` ships (docs/notes/packaging.md): the library source, including the generated Unicode and IDNA tables

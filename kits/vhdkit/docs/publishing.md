@@ -48,7 +48,7 @@ Done for 0.1.0, as reported by the publishing session, and exercised by the 0.1.
 for `v0.1.1`):
 
 1. On crates.io, for each of `vhdkit` and `vhdkit-cli`: Settings, Trusted Publishing: repository owner
-   `b1tninja-labs`, repository `vhdkit`, workflow `release.yml`, environment `release`.
+   `eligoldstien`, repository `vhdkit`, workflow `release.yml`, environment `release`.
 2. On GitHub: Settings, Environments: `release` exists, with required reviewers.
 
 ## A release

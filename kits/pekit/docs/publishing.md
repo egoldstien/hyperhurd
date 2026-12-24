@@ -66,7 +66,7 @@ Checks made on those lists:
    `publish = false`, only when the owner says to publish.
 3. The owner publishes `pekit` 0.1.0 once with an API token (`cargo login`, then `cargo publish`; the token is never
    stored in a repository or given to an agent), then `pekit-cli` the same way.
-4. On crates.io, for each of the two crates: Settings, Trusted Publishing, Add, GitHub: repository owner `b1tninja-labs`,
+4. On crates.io, for each of the two crates: Settings, Trusted Publishing, Add, GitHub: repository owner `eligoldstien`,
    repository `pekit`, workflow filename `release.yml`, environment `release`.
 5. On GitHub: Settings, Environments, New environment `release`, with required reviewers and a tag rule. This is the
    human gate before any release.

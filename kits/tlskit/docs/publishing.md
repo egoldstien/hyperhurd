@@ -37,7 +37,7 @@ repository owner, the repository name, the workflow file name and, optionally, a
 4. Publish `0.1.0` once per crate with an API token, in dependency order: `cargo publish -p tlskit`, then `-p tlskit-io`,
    then `-p tlskit-pki`, then `-p tlskit-cli`.
 5. On crates.io, for **each of the four crates**: Settings, Trusted Publishing, Add, GitHub: repository owner
-   `b1tninja-labs`, repository name `tlskit`, workflow filename `release.yml`, environment `release`.
+   `eligoldstien`, repository name `tlskit`, workflow filename `release.yml`, environment `release`.
 6. On GitHub: Settings, Environments, New environment `release`, with required reviewers and a deployment branch or tag
    rule. This is the human gate before any release.
 7. Revoke the first API token on crates.io (Account Settings, API Tokens) once Trusted Publishing works.

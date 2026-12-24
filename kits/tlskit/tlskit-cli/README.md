@@ -1,7 +1,7 @@
 # tlskit-cli
 
 The `tlskit` command line: a TLS and DTLS client, a lab test-peer server, a server prober and two decoders, built on
-[`tlskit`](https://github.com/b1tninja-labs/tlskit), `tlskit-io` and `tlskit-pki`. `std` only, no argument-parsing
+[`tlskit`](https://github.com/eligoldstien/tlskit), `tlskit-io` and `tlskit-pki`. `std` only, no argument-parsing
 crate, no prompt anywhere.
 
 ```text
@@ -38,4 +38,4 @@ The reference with every flag and example is `docs/cli.md` in the repository.
 * There is no third-party peer in the test suite. Interoperability was checked by hand, once, against OpenSSL, Python `ssl`, Schannel and curl (`docs/notes/interop.md` in the repository): agreement, not a conformance certificate. The conformance matrices are in `docs/compliance`. No third-party audit has been done.
 * Report a vulnerability privately, see `SECURITY.md` in the repository.
 
-Source, notes and the full test suite: <https://github.com/b1tninja-labs/tlskit>. Apache-2.0.
+Source, notes and the full test suite: <https://github.com/eligoldstien/tlskit>. Apache-2.0.

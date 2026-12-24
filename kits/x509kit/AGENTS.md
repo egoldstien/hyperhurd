@@ -7,8 +7,8 @@ before changing behaviour.
 ## Sibling checkout required
 
 The only dependency is the portfolio's own `berkit`, by path: `berkit = { path = "../berkit/crates/berkit" }`. A fresh
-clone needs `b1tninja-labs/berkit` checked out **beside** this repository, at `../berkit`, or `cargo` cannot resolve the
-workspace. CI does that for every job (`actions/checkout` of `b1tninja-labs/berkit` into `berkit/`, this repository into
+clone needs `eligoldstien/berkit` checked out **beside** this repository, at `../berkit`, or `cargo` cannot resolve the
+workspace. CI does that for every job (`actions/checkout` of `eligoldstien/berkit` into `berkit/`, this repository into
 `x509kit/`). In a git worktree the sibling must sit beside the worktree directory. `berkit` is read-only from here: edit
 it in its own repository. See `docs/notes/dependencies.md`.
 

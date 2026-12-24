@@ -16,7 +16,7 @@ permissions:
   contents: read
 env:
   # crates.io asks API clients for a descriptive User-Agent.
-  CRATES_UA: diskkit-release-workflow (https://github.com/b1tninja-labs/diskkit; read-only version check)
+  CRATES_UA: diskkit-release-workflow (https://github.com/eligoldstien/diskkit; read-only version check)
 jobs:
   verify:
     runs-on: ubuntu-latest

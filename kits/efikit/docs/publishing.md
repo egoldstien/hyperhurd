@@ -22,7 +22,7 @@ repository owner, the repository name, the workflow file name and, optionally, a
 3. Publish version 0.1.0 of **each** crate once with an API token (`cargo login`, then `cargo publish`; `efikit` first). The
    token is made by the owner, never stored in a repository, never given to an agent. Trusted Publishing is for every later
    release; a crate must already exist on crates.io.
-4. On crates.io, for each crate: Settings, Trusted Publishing, Add, GitHub: owner `b1tninja-labs`, repository `efikit`,
+4. On crates.io, for each crate: Settings, Trusted Publishing, Add, GitHub: owner `eligoldstien`, repository `efikit`,
    workflow filename `release.yml`, environment `release`.
 5. On GitHub: Settings, Environments, New environment `release`, with required reviewers and a tag rule. This is the human
    gate before any release.

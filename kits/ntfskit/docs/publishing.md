@@ -67,11 +67,11 @@ local checkouts.
 
 ## Setup for Trusted Publishing
 
-- GitHub environment `release` in `b1tninja-labs/ntfskit`: exists (seen 2026-12-13), with a required reviewer and a
+- GitHub environment `release` in `eligoldstien/ntfskit`: exists (seen 2026-12-13), with a required reviewer and a
   deployment policy allowing `v*` tags.
 - crates.io Trusted Publisher entries: **unverified**; nothing in the repository or the public API shows whether they
   exist. Each crate needs its own (`ntfskit` and `ntfskit-cli`): the crate's Settings, Trusted Publishing, Add, GitHub:
-  repository owner `b1tninja-labs`, repository `ntfskit`, workflow filename `release.yml`, environment `release`. The
+  repository owner `eligoldstien`, repository `ntfskit`, workflow filename `release.yml`, environment `release`. The
   owner checks or adds them.
 - Once Trusted Publishing works, the owner revokes the API token used for the first publish.
 

@@ -47,7 +47,7 @@ conversion and the publish order.
    With `publish = false` cargo refuses the dry run ("`x509kit` cannot be published"); the list is recorded in
    `docs/notes/packaging.md`.
 4. The owner publishes version 0.1.0 once with an API token (`cargo login`, then `cargo publish`).
-5. On crates.io: the crate's Settings, Trusted Publishing, Add, GitHub: repository owner `b1tninja-labs`, repository
+5. On crates.io: the crate's Settings, Trusted Publishing, Add, GitHub: repository owner `eligoldstien`, repository
    `x509kit`, workflow filename `release.yml`, environment `release`.
 6. On GitHub: Settings, Environments, New environment `release`, with **required reviewers** and a deployment tag
    rule. This is the human gate before any release.
@@ -80,4 +80,4 @@ separate commit only when x509kit's turn comes.
 
 ## Status
 
-Published on crates.io at 0.1.0 on 2026-12-05: x509kit, with a trusted publisher entry (owner b1tninja-labs, workflow `release.yml`, environment `release`). A published version cannot be replaced: a change that should be released needs a version bump first, and a `v*` tag runs `release.yml` (the owner approves it as the `release` reviewer). The detached extras stay `publish = false`.
+Published on crates.io at 0.1.0 on 2026-12-05: x509kit, with a trusted publisher entry (owner eligoldstien, workflow `release.yml`, environment `release`). A published version cannot be replaced: a change that should be released needs a version bump first, and a `v*` tag runs `release.yml` (the owner approves it as the `release` reviewer). The detached extras stay `publish = false`.

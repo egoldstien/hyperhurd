@@ -8,7 +8,7 @@ so the dry run was not run and `publish = false` was not touched, not even tempo
 ## Manifest fields
 
 `description` (one line, 142 characters), `license = "Apache-2.0"` (the `LICENSE` file is the Apache 2.0 text), `readme`,
-`repository = "https://github.com/b1tninja-labs/x509kit"`, `keywords = ["x509", "certificate", "crl", "der", "pki"]` (five),
+`repository = "https://github.com/eligoldstien/x509kit"`, `keywords = ["x509", "certificate", "crl", "der", "pki"]` (five),
 `categories = ["cryptography", "parser-implementations", "no-std", "encoding"]`, `rust-version = "1.85"`, `version = "0.1.0"`.
 **Unverified:** that each category is a slug crates.io currently accepts, and that the keywords are free of other
 restrictions; crates.io checks both at publish and nothing here could ask it.

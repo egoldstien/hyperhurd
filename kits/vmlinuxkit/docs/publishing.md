@@ -40,7 +40,7 @@ repository.
 2. Remove `publish = false` from both packages only when the owner says to publish.
 3. The owner publishes `vmlinuxkit` 0.1.0, then `vmlinuxkit-cli` 0.1.0, once each with an API token (`cargo login`);
    the token never enters the repository or an agent session.
-4. On crates.io, for each crate: Settings, Trusted Publishing, GitHub: owner `b1tninja-labs`, repository
+4. On crates.io, for each crate: Settings, Trusted Publishing, GitHub: owner `eligoldstien`, repository
    `vmlinuxkit`, workflow `release.yml`, environment `release`.
 5. On GitHub: Settings, Environments, `release`, with required reviewers.
 6. Revoke the first API token once Trusted Publishing works.

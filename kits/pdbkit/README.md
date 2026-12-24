@@ -12,7 +12,7 @@ now `symsrvkit`, on 2026-12-22. `ROADMAP.md` lists what is open.
 | `pdb` | the Big MSF header, stream directory, PDB information stream and DBI age: the binding key; `ReadAt`, `SeekSource` |
 
 Nothing here opens a file or a socket. The caching symbol-server proxy that uses it is `symsrvkit`
-(`https://github.com/b1tninja-labs/symsrvkit`).
+(`https://github.com/eligoldstien/symsrvkit`).
 
 ## Develop
 

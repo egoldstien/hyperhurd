@@ -5,7 +5,7 @@ edition = "2024"
 rust-version = "1.85"
 description = "The pemkit command line: inspect, convert, decrypt, fingerprint and check PEM files and private keys, with no password on the command line."
 license = "Apache-2.0"
-repository = "https://github.com/b1tninja-labs/pemkit"
+repository = "https://github.com/eligoldstien/pemkit"
 publish = false
 # The package ships its source and manifest only: no fixture, no key, no test.
 include = ["src/**/*.rs", "Cargo.toml"]

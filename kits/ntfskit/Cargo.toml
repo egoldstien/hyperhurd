@@ -6,7 +6,7 @@ rust-version = "1.85"
 description = "Read-only, sans-I/O NTFS volume reader: files and directories out of a volume, built for reading registry hives from Windows images"
 license = "Apache-2.0"
 readme = "README.md"
-repository = "https://github.com/b1tninja-labs/ntfskit"
+repository = "https://github.com/eligoldstien/ntfskit"
 keywords = ["ntfs", "filesystem", "forensics", "no-std", "parser"]
 categories = ["filesystem", "parser-implementations", "no-std"]
 # Published on crates.io (0.1.0), as is `ntfskit-cli`; `ntfskit-allocprobe` and `ntfskit-realimage` are not published.

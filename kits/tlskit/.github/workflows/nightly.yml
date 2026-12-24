@@ -30,15 +30,15 @@ jobs:
           path: tlskit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/berkit
+          repository: eligoldstien/berkit
           path: berkit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/pemkit
+          repository: eligoldstien/pemkit
           path: pemkit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/x509kit
+          repository: eligoldstien/x509kit
           path: x509kit
       - name: toolchain (stable)
         run: rustup toolchain install stable --profile minimal --no-self-update && rustup default stable

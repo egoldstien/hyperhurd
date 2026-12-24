@@ -1,6 +1,6 @@
 # tlskit-pki
 
-The adapter between [`tlskit`](https://github.com/b1tninja-labs/tlskit) and the first-party `pemkit` (PEM and private-key
+The adapter between [`tlskit`](https://github.com/eligoldstien/tlskit) and the first-party `pemkit` (PEM and private-key
 containers) and `x509kit` (the X.509 reader): a private key into tlskit's key types, a certificate's public key into
 the material `tlskit::sigverify` checks a handshake signature with, SHA-256 certificate and public-key pins, and a
 **display-only** certificate summary.
@@ -40,4 +40,4 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 * There is no third-party peer in the test suite. Interoperability was checked by hand, once, against OpenSSL, Python `ssl`, Schannel and curl (`docs/notes/interop.md` in the repository): agreement, not a conformance certificate. The conformance matrices are in `docs/compliance`. No third-party audit has been done.
 * Report a vulnerability privately, see `SECURITY.md` in the repository.
 
-Source, notes and the full test suite: <https://github.com/b1tninja-labs/tlskit>. Apache-2.0.
+Source, notes and the full test suite: <https://github.com/eligoldstien/tlskit>. Apache-2.0.

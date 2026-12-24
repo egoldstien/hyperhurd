@@ -6,7 +6,7 @@ rust-version = "1.85"
 description = "Read-only command-line tool for FAT12/16/32 volume images: partitions, info, ls, stat, cat and extract on raw, GPT, MBR and VHDX images, with JSON output."
 license = "Apache-2.0"
 readme = "README.md"
-repository = "https://github.com/b1tninja-labs/fatkit"
+repository = "https://github.com/eligoldstien/fatkit"
 keywords = ["fat", "fat32", "filesystem", "cli", "forensics"]
 categories = ["command-line-utilities", "filesystem"]
 # An allow-list, so nothing new ships by accident.

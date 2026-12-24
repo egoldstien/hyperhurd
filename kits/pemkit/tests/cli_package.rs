@@ -86,8 +86,8 @@ fn the_cli_is_a_detached_package_over_first_party_paths_only() {
     let ci = read(".github/workflows/ci.yml");
     let job = &ci[ci.find("  cli:").expect("a cli job")..];
     for needle in [
-        "repository: b1tninja-labs/tlskit",
-        "repository: b1tninja-labs/berkit",
+        "repository: eligoldstien/tlskit",
+        "repository: eligoldstien/berkit",
         "working-directory: pemkit/extras/pemkit-cli",
         "cargo fmt --check",
         "cargo clippy --all-targets -- -D warnings",

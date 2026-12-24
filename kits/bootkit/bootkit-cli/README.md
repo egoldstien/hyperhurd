@@ -1,6 +1,6 @@
 # bootkit-cli
 
-Command-line front end of [`bootkit`](https://github.com/b1tninja-labs/bootkit): it **examines** one boot artifact
+Command-line front end of [`bootkit`](https://github.com/eligoldstien/bootkit): it **examines** one boot artifact
 and prints one line of JSON (or a human view with `--text`). It never boots, emulates, runs or installs anything,
 reads only the one file you name, and uses no network.
 

@@ -32,6 +32,6 @@
   `[ok]`, 1 `[part]`, 23 ignored stubs.
 - The `isokit` command (`info`, `ls`, `cat`) behind the `cli` feature; `cli.info` is `[ok]`; 22 ignored stubs remain.
 - crates.io preparation: `repository`, keywords, categories, an `include` allow-list, `release.yml`, `docs/publishing.md`.
-- The private GitHub repository <https://github.com/b1tninja-labs/isokit> was created and pushed on 2026-12-05 at the owner's
+- The private GitHub repository <https://github.com/eligoldstien/isokit> was created and pushed on 2026-12-05 at the owner's
   word (the first attempt was refused by the session's permission classifier). Visibility is unchanged: private.
 - `publish = false` was removed for the 0.1.0 release (owner decision, 2026-12-05).

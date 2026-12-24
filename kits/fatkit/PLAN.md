@@ -17,7 +17,7 @@ well-known paths (removable-media boot file, the Windows BCD store, which is a r
 
 ## Name (checked 2026-12-04)
 
-`fatkit` is free on crates.io, under the b1tninja-labs org and in `D:\code`; it exists on npm, which this project does
+`fatkit` is free on crates.io, under the eligoldstien org and in `D:\code`; it exists on npm, which this project does
 not publish to. `publish = false` stayed until the owner decided to publish (2026-12-05); 0.1.0 is on crates.io.
 
 ## Ladder

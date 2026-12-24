@@ -6,7 +6,7 @@ rust-version = "1.85"
 description = "Read-only command-line front end of ntfskit: info, ls, stat, cat and extract on an NTFS volume image, with JSON output."
 license = "Apache-2.0"
 readme = "README.md"
-repository = "https://github.com/b1tninja-labs/ntfskit"
+repository = "https://github.com/eligoldstien/ntfskit"
 keywords = ["ntfs", "filesystem", "forensics", "cli", "disk-image"]
 categories = ["command-line-utilities", "filesystem"]
 # An allow-list, so nothing new ships by accident.

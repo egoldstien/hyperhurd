@@ -51,7 +51,7 @@ so it is not the check) and the packaged crate **verifies** (it builds from its 
 ## Trusted Publishing setup (the owner, not an agent)
 
 1. On crates.io, for **each** of the two crates: Settings, Trusted Publishing, Add, GitHub: repository owner
-   `b1tninja-labs`, repository `fatkit`, workflow filename `release.yml`, environment `release`.
+   `eligoldstien`, repository `fatkit`, workflow filename `release.yml`, environment `release`.
 2. On GitHub: Settings, Environments, New environment named `release`, with required reviewers and a tag rule. This is
    the human gate before any release.
 3. Revoke any long-lived API token used for the first publish once Trusted Publishing works.

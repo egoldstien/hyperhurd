@@ -5,7 +5,7 @@ language-neutral conformance corpus in `corpus/`. The library is `#![no_std]`, a
 dependencies: functions borrow from the input slice, and encoders write into a caller-supplied `&mut [u8]` and
 return the length written. Every public item cites the clause it implements.
 
-Repository: <https://github.com/b1tninja-labs/berkit> (public since 2026-11-14). berkit is not published to
+Repository: <https://github.com/eligoldstien/berkit> (public since 2026-11-14). berkit is not published to
 crates.io (`publish = false` in the manifest).
 
 ## Status

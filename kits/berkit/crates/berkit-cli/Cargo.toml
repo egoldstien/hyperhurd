@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 description = "The berkit command line: dump BER and DER as a tree, check DER, convert OIDs"
-repository = "https://github.com/b1tninja-labs/berkit"
+repository = "https://github.com/eligoldstien/berkit"
 
 [lib]
 name = "berkit_cli"

@@ -6,7 +6,7 @@ rust-version = "1.85"
 description = "PEM (RFC 7468) and PKCS #8, PKCS #1 and SEC1 private key reading and writing for no_std Rust, no I/O and no third-party dependency."
 license = "Apache-2.0"
 readme = "README.md"
-repository = "https://github.com/b1tninja-labs/pemkit"
+repository = "https://github.com/eligoldstien/pemkit"
 keywords = ["pem", "pkcs8", "pkcs1", "sec1", "no-std"]
 categories = ["encoding", "cryptography", "no-std"]
 # The published package is the library, its README and its licence, nothing else: no fixtures (the tests carry

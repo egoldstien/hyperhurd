@@ -24,7 +24,7 @@ their volumes in code, and real images are read from a path in an environment va
 2. Remove `publish = false` only when the owner says to publish.
 3. The owner publishes `isokit` 0.1.0 once with an API token (`cargo login`); the token never enters the repository or an
    agent session.
-4. On crates.io, for the crate: Settings, Trusted Publishing, GitHub: owner `b1tninja-labs`, repository `isokit`,
+4. On crates.io, for the crate: Settings, Trusted Publishing, GitHub: owner `eligoldstien`, repository `isokit`,
    workflow `release.yml`, environment `release`.
 5. On GitHub: Settings, Environments, `release`, with required reviewers. The repository must exist first (ROADMAP D7).
 6. Revoke the first API token once Trusted Publishing works.

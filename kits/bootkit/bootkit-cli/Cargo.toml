@@ -6,7 +6,7 @@ rust-version = "1.85"
 description = "Command-line front end of bootkit: examines one boot artifact (boot sector, boot entry, SBAT text or a PE image's .sbat section, a PE image's Machine and Subsystem, loader.conf, grub.cfg) and prints JSON or a human view. Examines only; never boots, runs or installs anything."
 license = "Apache-2.0"
 # The repository was created on 2026-12-05 (docs/publishing.md).
-repository = "https://github.com/b1tninja-labs/bootkit"
+repository = "https://github.com/eligoldstien/bootkit"
 keywords = ["boot", "bootloader", "sbat", "grub", "cli"]
 categories = ["command-line-utilities"]
 readme = "README.md"

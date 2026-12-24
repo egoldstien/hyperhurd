@@ -7,7 +7,7 @@ berkit = { path = "../berkit/crates/berkit" }
 ```
 
 `berkit` is the DER reader (`no_std`, no allocation, no dependencies) at `D:/code/berkit/crates/berkit`, public
-repository `b1tninja-labs/berkit`. This is the portfolio convention: `tlskit-der` declares
+repository `eligoldstien/berkit`. This is the portfolio convention: `tlskit-der` declares
 `../../berkit/crates/berkit` from a crate one level down. `python -m projecthub shells workspace --help` (read) describes
 a Python mechanism only (editable installs for sibling Python projects); Cargo's own `path =` key is the Rust
 equivalent, and there is no portfolio command for it.

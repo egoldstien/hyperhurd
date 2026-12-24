@@ -1,7 +1,7 @@
 # Instructions for coding agents
 
 `symsrvkit` (renamed from `symkit` on 2026-12-22) is a Rust workspace (edition 2024, MSRV 1.85). Read `docs/layout.md` before adding modules.
-Its sans-I/O key, PE and PDB code is the sibling crate `pdbkit` (`D:\code\pdbkit`, `b1tninja-labs/pdbkit`): the dependency
+Its sans-I/O key, PE and PDB code is the sibling crate `pdbkit` (`D:\code\pdbkit`, `eligoldstien/pdbkit`): the dependency
 direction is `symsrvkit` -> `pdbkit`, never the reverse, and a change to keys, PE or PDB reading is made there.
 
 ## Commands

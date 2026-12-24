@@ -6,8 +6,8 @@ specifications, with its own primitives: use it where that is acceptable, and pr
 ## Reporting a vulnerability
 
 Report privately; do not open a public issue. Use GitHub's private vulnerability reporting for the repository
-(Security, Report a vulnerability, <https://github.com/b1tninja-labs/tlskit/security/advisories/new>). The owner has to have it
-enabled for the repository: **not verified**. If the page is not there, contact the owner of `b1tninja-labs` directly. Say
+(Security, Report a vulnerability, <https://github.com/eligoldstien/tlskit/security/advisories/new>). The owner has to have it
+enabled for the repository: **not verified**. If the page is not there, contact the owner of `eligoldstien` directly. Say
 which crate and version, what input or call reproduces it, and what you expect.
 
 ## In scope

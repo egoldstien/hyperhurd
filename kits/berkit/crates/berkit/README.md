@@ -13,7 +13,7 @@ ASN.1 BER and DER reading and writing in Rust, built clause by clause from ITU-T
 
 berkit is a young library, not a vetted one, and is not yet on crates.io. It is not a certificate parser or an
 ASN.1 compiler. What is pinned by tests, and what is not, is in the repository's `README.md`, `ROADMAP.md` and
-`docs/matrix.md`: <https://github.com/b1tninja-labs/berkit>.
+`docs/matrix.md`: <https://github.com/eligoldstien/berkit>.
 
 ## Read a value, walk a SEQUENCE, write one
 

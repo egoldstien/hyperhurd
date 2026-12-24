@@ -8,7 +8,7 @@ pushed. The setup steps for the owner are in `docs/publishing.md`; `.github/work
 
 `description`, `license = "Apache-2.0"` (workspace), `readme = "README.md"` (a crate README,
 `crates/berkit/README.md`, whose examples are doc-tested through `#[cfg(doctest)]` in `lib.rs`), `repository =
-"https://github.com/b1tninja-labs/berkit"`, `keywords` (5: asn1, ber, der, x690, no-std), `categories`
+"https://github.com/eligoldstien/berkit"`, `keywords` (5: asn1, ber, der, x690, no-std), `categories`
 (parser-implementations, encoding, no-std), `rust-version = "1.85"` and `version` (both workspace, 0.1.0),
 `include = ["/src/**/*.rs", "/README.md", "/LICENSE", "/Cargo.toml"]` (the leading slash matters: without it
 `README.md` also matched `tests/data/real/README.md`, found on the first listing). `crates/berkit/LICENSE` is a copy

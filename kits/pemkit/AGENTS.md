@@ -36,7 +36,7 @@ binary, so `cargo test` there builds it). The decryption extra is a **separate p
 
 The one dependency is the first-party crate `berkit`, declared as `berkit = { path = "../berkit/crates/berkit" }`. It needs a
 **sibling checkout**: `D:\code\berkit` next to `D:\code\pemkit`. A worktree of `pemkit` elsewhere needs a `berkit` directory
-beside it (a clone of `b1tninja-labs/berkit` or a junction). CI checks `pemkit` and `berkit` out as siblings inside the
+beside it (a clone of `eligoldstien/berkit` or a junction). CI checks `pemkit` and `berkit` out as siblings inside the
 workspace and runs cargo with `working-directory: pemkit` (`docs/notes/dependencies.md`).
 
 The extra also needs **`tlskit` checked out beside this repository** (`D:/code/tlskit`; a worktree needs a `tlskit` directory

@@ -7,7 +7,7 @@ Trusted Publishing setup and `.github/workflows/release.yml` the release workflo
 ## The core package (`pemkit`)
 
 `Cargo.toml` now carries `description` (one line, 131 characters), `license = "Apache-2.0"`, `readme`, `repository =
-"https://github.com/b1tninja-labs/pemkit"`, `keywords` (`pem`, `pkcs8`, `pkcs1`, `sec1`, `no-std`: five), `categories`
+"https://github.com/eligoldstien/pemkit"`, `keywords` (`pem`, `pkcs8`, `pkcs1`, `sec1`, `no-std`: five), `categories`
 (`encoding`, `cryptography`, `no-std`), `rust-version = "1.85"` and
 
     include = ["src/**/*.rs", "README.md", "LICENSE", "Cargo.toml"]

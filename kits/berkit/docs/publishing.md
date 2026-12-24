@@ -19,7 +19,7 @@ repository owner, the repository name, the workflow file name and, optionally, a
   terminal with `cargo login`, never stored in a repository or given to an agent. Trusted Publishing is for every later
   release.
 - You must be an owner of the crate on crates.io.
-- The repository is on GitHub: <https://github.com/b1tninja-labs/berkit>.
+- The repository is on GitHub: <https://github.com/eligoldstien/berkit>.
 
 ## One-time setup, in order
 
@@ -32,7 +32,7 @@ repository owner, the repository name, the workflow file name and, optionally, a
    `src`, `README.md`, `LICENSE` and `Cargo.toml` belong (cargo adds `Cargo.toml.orig` and `.cargo_vcs_info.json`). `cargo` refuses a dry run while `publish = false` is set; see `docs/notes/packaging.md` for what was
    and was not verified.
 4. The owner publishes the first version once with an API token (`cargo login`, then `cargo publish -p berkit`).
-5. On crates.io: the crate's Settings, Trusted Publishing, Add, GitHub: repository owner `b1tninja-labs`, repository
+5. On crates.io: the crate's Settings, Trusted Publishing, Add, GitHub: repository owner `eligoldstien`, repository
    name `berkit`, workflow filename `release.yml`, environment `release`.
 6. On GitHub: Settings, Environments, New environment `release`, with required reviewers and a deployment branch or
    tag rule. This is the human gate before any release.
@@ -78,4 +78,4 @@ each crate and is removed in a separate commit only when that crate's turn comes
 
 ## Status
 
-Published on crates.io at 0.1.0 on 2026-12-05: berkit and berkit-cli, with a trusted publisher entry (owner b1tninja-labs, workflow `release.yml`, environment `release`). A published version cannot be replaced: a change that should be released needs a version bump first, and a `v*` tag runs `release.yml` (the owner approves it as the `release` reviewer). The detached extras stay `publish = false`.
+Published on crates.io at 0.1.0 on 2026-12-05: berkit and berkit-cli, with a trusted publisher entry (owner eligoldstien, workflow `release.yml`, environment `release`). A published version cannot be replaced: a change that should be released needs a version bump first, and a `v*` tag runs `release.yml` (the owner approves it as the `release` reviewer). The detached extras stay `publish = false`.

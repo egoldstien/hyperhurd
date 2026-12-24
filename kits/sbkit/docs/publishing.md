@@ -1,7 +1,7 @@
 # Publishing to crates.io
 
 Prepared 2026-12-05 from the template in rdpkit's `release.yml` and `publishing.md`. On the owner's word in chat on
-2026-12-05 ("go ahead", for the "hash and SBAT only" 0.1.0) the public repository `b1tninja-labs/sbkit` was created, the
+2026-12-05 ("go ahead", for the "hash and SBAT only" 0.1.0) the public repository `eligoldstien/sbkit` was created, the
 `release` environment set up, and the crates published with the owner's cargo token (never read by an agent). No `v*`
 tag has been pushed; a tag push triggers `release.yml`. The crates.io Trusted Publisher entry is **not** set up yet (a
 browser step the owner does).
@@ -52,10 +52,10 @@ name check on the day (`PLAN.md`: free on 2026-12-04).
    (`secure-boot`, `uefi`, `dbx`, `sbat`, `no-std`), categories (`os`, `parser-implementations`, `no-std`) and
    `rust-version` 1.85. Remove `publish = false` only when the owner says to publish. **Could not verify:** that
    crates.io accepts those category slugs (the registry's list was not fetched).
-3. The owner creates the GitHub repository `b1tninja-labs/sbkit` (not done; not an agent's decision) and pushes.
+3. The owner creates the GitHub repository `eligoldstien/sbkit` (not done; not an agent's decision) and pushes.
 4. The owner publishes `0.1.0` once with an API token from a terminal (`cargo login`, `cargo publish`); the token is
    never stored in the repository or given to an agent. Trusted Publishing works only for a crate that already exists.
-5. On crates.io, the crate's Settings, Trusted Publishing: repository owner `b1tninja-labs`, repository name `sbkit`,
+5. On crates.io, the crate's Settings, Trusted Publishing: repository owner `eligoldstien`, repository name `sbkit`,
    workflow filename `release.yml`, environment `release`.
 6. On GitHub: Settings, Environments, new environment named `release`, with required reviewers.
 7. Revoke the first API token once Trusted Publishing works.

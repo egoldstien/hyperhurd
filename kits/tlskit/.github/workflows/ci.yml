@@ -426,15 +426,15 @@ jobs:
           path: tlskit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/berkit
+          repository: eligoldstien/berkit
           path: berkit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/pemkit
+          repository: eligoldstien/pemkit
           path: pemkit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/x509kit
+          repository: eligoldstien/x509kit
           path: x509kit
       - name: toolchain (stable)
         run: rustup toolchain install stable --profile minimal --component rustfmt --component clippy --no-self-update && rustup default stable
@@ -494,15 +494,15 @@ jobs:
           path: tlskit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/berkit
+          repository: eligoldstien/berkit
           path: berkit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/pemkit
+          repository: eligoldstien/pemkit
           path: pemkit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/x509kit
+          repository: eligoldstien/x509kit
           path: x509kit
       - run: rustup toolchain install stable --profile minimal --no-self-update && rustup default stable
       - run: cargo test --release -p tlskit --test ec_x25519 rfc7748_5_2_iterated_1000000 -- --exact --nocapture
@@ -520,15 +520,15 @@ jobs:
           path: tlskit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/berkit
+          repository: eligoldstien/berkit
           path: berkit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/pemkit
+          repository: eligoldstien/pemkit
           path: pemkit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/x509kit
+          repository: eligoldstien/x509kit
           path: x509kit
       - run: >-
           rustup toolchain install stable --profile minimal --no-self-update
@@ -549,15 +549,15 @@ jobs:
           path: tlskit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/berkit
+          repository: eligoldstien/berkit
           path: berkit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/pemkit
+          repository: eligoldstien/pemkit
           path: pemkit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/x509kit
+          repository: eligoldstien/x509kit
           path: x509kit
       - run: rustup toolchain install stable --profile minimal --no-self-update && rustup default stable
       - name: every transcribed file names one and the same upstream commit
@@ -582,15 +582,15 @@ jobs:
           path: tlskit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/berkit
+          repository: eligoldstien/berkit
           path: berkit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/pemkit
+          repository: eligoldstien/pemkit
           path: pemkit
       - uses: actions/checkout@v4
         with:
-          repository: b1tninja-labs/x509kit
+          repository: eligoldstien/x509kit
           path: x509kit
       - run: rustup toolchain install 1.85 --profile minimal --no-self-update
       - run: rustc --version | grep -q '^rustc 1\.85\.'

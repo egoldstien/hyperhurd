@@ -40,7 +40,7 @@ owner, the repository name, the workflow file name and, optionally, a GitHub env
 4. `cargo package --list` and `cargo publish --dry-run` from the crate directory: look at every file that would ship (the list
    is in `docs/notes/packaging.md`: `src`, `README.md`, `LICENSE`, `Cargo.toml`, no fixture).
 5. The owner publishes version 0.1.0 once with an API token (`cargo login`, then `cargo publish`).
-6. On crates.io: the crate's Settings, Trusted Publishing, Add, GitHub: repository owner `b1tninja-labs`, repository name
+6. On crates.io: the crate's Settings, Trusted Publishing, Add, GitHub: repository owner `eligoldstien`, repository name
    `pemkit`, workflow filename `release.yml`, environment `release`.
 7. On GitHub: Settings, Environments, New environment `release`, with required reviewers and a deployment branch or tag rule.
    This is the human gate before any release.
@@ -72,4 +72,4 @@ on `tlskit` and need it indexed first.
 
 ## Status
 
-Published on crates.io at 0.1.0 on 2026-12-05: pemkit, with a trusted publisher entry (owner b1tninja-labs, workflow `release.yml`, environment `release`). A published version cannot be replaced: a change that should be released needs a version bump first, and a `v*` tag runs `release.yml` (the owner approves it as the `release` reviewer). The detached extras stay `publish = false`.
+Published on crates.io at 0.1.0 on 2026-12-05: pemkit, with a trusted publisher entry (owner eligoldstien, workflow `release.yml`, environment `release`). A published version cannot be replaced: a change that should be released needs a version bump first, and a `v*` tag runs `release.yml` (the owner approves it as the `release` reviewer). The detached extras stay `publish = false`.

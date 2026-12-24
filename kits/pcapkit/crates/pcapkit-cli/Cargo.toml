@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 description = "Command-line tool to inspect, list and convert pcap and pcapng capture files."
-repository = "https://github.com/b1tninja-labs/pcapkit"
+repository = "https://github.com/eligoldstien/pcapkit"
 
 readme = "README.md"
 keywords = ["pcap", "pcapng", "capture", "cli", "network"]

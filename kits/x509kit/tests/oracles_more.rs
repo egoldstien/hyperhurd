@@ -404,7 +404,7 @@ fn msrv_and_no_std_runs_in_ci() {
     let note = std::fs::read_to_string(format!("{root}/docs/notes/ci.md"))
         .unwrap()
         .replace("\r\n", "\n");
-    let url = "https://github.com/b1tninja-labs/x509kit/actions/runs/47496721789";
+    let url = "https://github.com/eligoldstien/x509kit/actions/runs/47496721789";
     assert!(note.contains(url));
     let sha = "11ed1de67394c5b883c3ec2d6a251941b030a475";
     assert_eq!(sha.len(), 40);

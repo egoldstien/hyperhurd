@@ -18,7 +18,7 @@ path", read them with this state in mind.
 2. Decide whether to yank 0.1.0 of any crate. Yanking hides a version from new resolution but does not delete it; it is
    not required by the release and nothing here does it.
 3. On crates.io, check that each crate you will publish through the workflow (`diskkit`, `diskkit-cli`) has a Trusted
-   Publishing entry (repository `b1tninja-labs/diskkit`, workflow `release.yml`, environment `release`). Whether the
+   Publishing entry (repository `eligoldstien/diskkit`, workflow `release.yml`, environment `release`). Whether the
    entries exist is not recorded; 0.1.0 was published with a token, so they may be absent.
 4. The GitHub `release` environment already exists with a required reviewer and a `v*` tag policy (reported by the
    owner; not re-read here).
@@ -96,7 +96,7 @@ Steps 1 to 4 were done by the owner on 2026-12-05 (the three crates exist); step
    --dry-run` is now possible, since `publish = false` is gone.
 4. The owner publishes version 0.1.0 of each crate once with an API token (`cargo login`, then `cargo publish`), made by
    the owner, used once from a terminal, never stored in a repository or given to an agent.
-5. On crates.io, for each crate: Settings, Trusted Publishing, Add, GitHub: repository owner `b1tninja-labs`, repository
+5. On crates.io, for each crate: Settings, Trusted Publishing, Add, GitHub: repository owner `eligoldstien`, repository
    name `diskkit`, workflow filename `release.yml`, environment `release`.
 6. On GitHub: Settings, Environments, New environment `release`, with required reviewers and a deployment branch or tag
    rule. This is the human gate before any release.

@@ -43,7 +43,7 @@ reason is the row id. Fill a stub in, never delete it.
   `SBKIT_REAL_DIR`; do not commit binaries without the owner and a licence check (`secureboot_objects` and edk2 are
   BSD-2-Clause-Patent; the `fwupd/dbx-firmware` `COPYING` has its own terms).
 - Not registered in `PORTFOLIO.md` or `projecthub`; the coordinator does that. The repository is
-  `b1tninja-labs/sbkit` (public); do not push or publish without the owner's word.
+  `eligoldstien/sbkit` (public); do not push or publish without the owner's word.
 
 ## The first slice and the CLI
 

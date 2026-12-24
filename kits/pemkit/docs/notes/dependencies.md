@@ -12,8 +12,8 @@ that path unless a `berkit` directory sits beside the worktree; the build worktr
 
 CI: `actions/checkout` refuses a `path` outside `$GITHUB_WORKSPACE`, so each job checks `pemkit` into `pemkit/` and `berkit`
 into `berkit/` (siblings inside the workspace) and runs cargo with `working-directory: pemkit`. `tests/nostd.rs` checks the
-declared path, the three `repository: b1tninja-labs/berkit` checkouts and the working directory. The repository
-`b1tninja-labs/berkit` is public per `tlskit`'s note; not re-checked.
+declared path, the three `repository: eligoldstien/berkit` checkouts and the working directory. The repository
+`eligoldstien/berkit` is public per `tlskit`'s note; not re-checked.
 
 `pemkit` must **not** depend on `tlskit`: it returns neutral structs, and `tlskit-der` converts them (`docs/notes/tlskit-der-move.md`).
 `nostd::nothing_in_src_names_tlskit` and `nostd::manifest_has_no_third_party_dependency` enforce it. `Cargo.lock` is committed.

@@ -13,7 +13,7 @@ web search. **Trademarks are unchecked.** A free name today is not a reservation
 | `primkit` | free | taken (primer design) | free | |
 | `cryptoprims`, `primcrypt`, `kryptokit`, `cryptocore`, `cryptbase` | free | free except `cryptbase` | free | not looked into further |
 
-No repository of `b1tninja-labs` has any of these names.
+No repository of `eligoldstien` has any of these names.
 
 The recommendation put to the owner was `cryptoprim`, with `cipherkit` second. Known cost of the choice: the collisions
 in the table, and no matching name on PyPI or npm should a binding ever be published there.

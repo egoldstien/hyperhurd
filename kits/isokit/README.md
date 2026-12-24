@@ -27,7 +27,7 @@ positioned reads on a file. `read_file_at` fills a buffer without loading a whol
 
 ## Booting structures
 
-The El Torito boot catalog is read by [`bootkit`](https://github.com/b1tninja-labs/bootkit), which parses bytes the
+The El Torito boot catalog is read by [`bootkit`](https://github.com/eligoldstien/bootkit), which parses bytes the
 caller supplies. Find the boot record in `descriptors()`, read sectors with `read_sector_at`, and pass them on.
 
 ## Command

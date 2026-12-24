@@ -562,7 +562,7 @@ fn every_workflow_that_runs_cargo_checks_out_the_siblings_beside_the_repository(
             );
             for sibling in CI_CHECKOUTS {
                 let checkout = format!(
-                    "          repository: b1tninja-labs/{sibling}\n          path: {sibling}\n"
+                    "          repository: eligoldstien/{sibling}\n          path: {sibling}\n"
                 );
                 assert!(
                     body.contains(&checkout),

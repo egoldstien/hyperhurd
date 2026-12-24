@@ -14,7 +14,7 @@ relayed 2026-12-05: prepare for the first MVP release (documents, polish, comman
 | `tlskit-pki` | The tlskit adapter over pemkit and x509kit: private keys, certificate keys, SHA-256 pins and a display-only certificate summary. Not a validator. | tls, x509, pem, certificate, pinning | cryptography, parser-implementations | `tlskit-pki/README.md` | as `tlskit-io` |
 | `tlskit-cli` | The tlskit command line: connect, listen, dtls, probe, inspect, cert. std only, no argument-parsing crate. | tls, dtls, cli, handshake, diagnostics | command-line-utilities, network-programming, cryptography | `tlskit-cli/README.md` | as `tlskit-io` |
 
-All four: `license = "Apache-2.0"` (workspace), `repository = "https://github.com/b1tninja-labs/tlskit"` (a new
+All four: `license = "Apache-2.0"` (workspace), `repository = "https://github.com/eligoldstien/tlskit"` (a new
 `[workspace.package]` key, inherited with `repository.workspace = true`), `rust-version = 1.85`, edition 2024. Each member
 has a copy of `LICENSE` (a package ships only its own directory; a symbolic link would not survive Windows) and a README
 that is also compiled as a doctest (`#[cfg(doctest)] #[doc = include_str!("../README.md")]` in the crate root, as the core
@@ -139,10 +139,10 @@ and fails while that is too old. A default `cargo publish` would not notice, bec
 does not: `x509kit` is a `path` outside the repository, which cargo looks for inside the git source and does not find
 (`no matching package named x509kit found`). Until the crates are published, such a consumer can patch both siblings:
 
-    [patch."https://github.com/b1tninja-labs/tlskit"]
-    x509kit = { git = "https://github.com/b1tninja-labs/x509kit" }
+    [patch."https://github.com/eligoldstien/tlskit"]
+    x509kit = { git = "https://github.com/eligoldstien/x509kit" }
 
-    [patch."https://github.com/b1tninja-labs/x509kit"]
-    berkit = { git = "https://github.com/b1tninja-labs/berkit" }
+    [patch."https://github.com/eligoldstien/x509kit"]
+    berkit = { git = "https://github.com/eligoldstien/berkit" }
 
 A published crate has no `path` and takes `x509kit` from the registry.

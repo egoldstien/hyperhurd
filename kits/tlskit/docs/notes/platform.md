@@ -63,5 +63,5 @@ would be evidence about interoperating with that Windows build only.
 ## What was read
 
 See `docs/sources.md`, "Platform capabilities". The Microsoft pages are in `primarysource`'s `msdocs` collection.
-The Apple and Unix documents are added by b1tninja-labs/primarysource pull request 6, not merged when this was written;
+The Apple and Unix documents are added by eligoldstien/primarysource pull request 6, not merged when this was written;
 re-cite them through `primarysource` when a row is built.

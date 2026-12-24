@@ -142,7 +142,7 @@ fn sibling_berkit_is_declared_by_relative_path_and_checked_out_in_ci() {
     let ci = read(".github/workflows/ci.yml");
     let jobs = ci.matches("runs-on:").count();
     assert!(jobs >= 3, "{jobs} jobs");
-    assert_eq!(ci.matches("repository: b1tninja-labs/berkit").count(), jobs);
+    assert_eq!(ci.matches("repository: eligoldstien/berkit").count(), jobs);
     assert_eq!(ci.matches("path: berkit").count(), jobs);
     assert_eq!(ci.matches("path: pemkit").count(), jobs);
     assert!(ci.contains("working-directory: pemkit"));
