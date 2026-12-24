@@ -23,6 +23,39 @@ commands each exited 0 on a `git archive HEAD` copy of 45b61ee.
 
 Exit codes: 0 all passed, 1 a step failed, 2 wrong directory.
 
+## sync-upstream.ps1
+
+Reports what is new in the upstream hypervkit repository since the last sync point, so the fork can stay
+in sync deliberately. The repository has no git remote (upstream is fetched by path), and its history
+diverged from upstream before the 20ba5d4 merge, so a plain `git pull` is not possible; the script never
+merges, it reports.
+
+- **Sync point**: the upstream commit last merged into `main`, found as the second parent of the newest
+  merge commit (the 20ba5d4 convention) that an `refs/hypervkit-heads/upstream-*` ref contains.
+- **Fetch** (default): `git fetch <upstream> +refs/heads/main:refs/hypervkit-heads/fetched-main`, stored
+  as `refs/hypervkit-heads/upstream-<sha7>` (the convention 20ba5d4 used), then the scratch ref is dropped.
+  Only `main` is fetched; the upstream repository's other branches are agent worktrees. `-NoFetch` reads
+  the existing refs only (no upstream access needed).
+- **Newest upstream ref**: the commit that contains every other `upstream-*` ref, chosen by ancestry,
+  never by SHA text.
+- The report lists the new upstream commits (capped at 40, with the `git log` command for the rest), the
+  fork-only commit count, and uncommitted changes (first 10). If the sync point is not an ancestor of the
+  newest upstream commit (a rewrite), it says so and prints the compare command.
+
+    scripts\sync-upstream.ps1                       # fetch D:\code\hypervkit, then report
+    scripts\sync-upstream.ps1 -NoFetch              # report from the local refs only
+    scripts\sync-upstream.ps1 -Upstream D:\other    # a different upstream path or URL
+
+Exit codes: 0 reported, 1 fetch failed, 2 wrong directory. A successful run leaves the new
+`refs/hypervkit-heads/upstream-<sha7>` ref in place; the owner merges with
+`git merge refs/hypervkit-heads/upstream-<sha7>` when ready (the merge is an owner decision, per the
+20ba5d4 precedent).
+
+First run recorded 2026-12-24: fetched `d8c613e` as `refs/hypervkit-heads/upstream-d8c613e`, 29 new
+upstream commits since the sync point `6dbd533` (the 20ba5d4 merge), 14 fork-only commits on main, and
+16 uncommitted files (the `kits/` scaffolds of another agent); exit 0. `-NoFetch` printed the same report
+without fetching.
+
 ## demo-boot.ps1
 
 Boots the host's WSL2 kernel once under hypervkit and shows the boot as it happens (712c29f): builds `target\release\hypervkit.exe` if it is missing or older than the sources, then runs
