@@ -279,7 +279,7 @@ One `#[ignore]` partition test, in `crates/hvworker-vm/tests/smp.rs`, **only wit
   (heartbeat reply 2, time sync status 0, four HvSignalEvents; the count may change if a second channel or the event path moves
   and then the assertion is rewritten from what is seen, not guessed); the report shows exits on VP 1 (per-VP counts) so a
   passing run cannot be the BSP alone.
-- Run it from `D:\code\hvworker` as `cargo test -p hvworker-vm --test smp -- --ignored --nocapture`, once, then compare the
+- Run it from `D:\code\hyperhurd` as `cargo test -p hvworker-vm --test smp -- --ignored --nocapture`, once, then compare the
   processes of the host's other VMs before and after, as every earlier run did (`docs/linux-guest-plan.md` "Host safety").
 
 ## 7. Decisions left to the owner

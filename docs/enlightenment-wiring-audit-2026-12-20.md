@@ -147,7 +147,7 @@ All of these follow the AGENTS invariant: a new Windows-shaped behaviour is a `V
 
 ## 7. Report
 
-- Doc: `D:\code\hvworker\docs\enlightenment-wiring-audit-2026-12-20.md`.
+- Doc: `D:\code\hyperhurd\docs\enlightenment-wiring-audit-2026-12-20.md`.
 - Rows by status (64): answered 42 (35 WHP, 7 monitor), refused 7, stubbed 1, not wired 14.
 - Dialect dependence today: **none** for any row (`handle.rs` never reads `dialect`; mask, exits, MSR table and hypercall handler are constants).
 - Top gaps: leaf values unrecorded (G1); frequency MSRs and TSC page not offered (G2, G3); STIMER/SINT3 untested (G4); fast `HvPostMessage` stub (G5); no dialect hook for the mask (G6). Windows detection and the hypercall page are met.
