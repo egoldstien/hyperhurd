@@ -62,6 +62,12 @@ results above were run on 2026-12-19 by the coordinating agent and passed (the l
 Nothing in this repository starts a partition unless an ignored test is run on purpose (`PLAN.md` D3). Other people's VMs run on the
 development host.
 
+## The author
+
+This workspace is kept by **Eli Goldstein**, a fictional author — a pen name, a ghostwriter persona — whose commits are signed `Eli Goldstein <eligoldstien@proton.me>`. He is a backend developer in Tel Aviv: Rust by day, distributed systems because they keep him honest, and the history of the ancient Mediterranean on the side. He takes his coffee the way he takes his systems: single-origin, carefully ground, and occasionally over-extracted. Tel Aviv is where he is — a city of start-ups and shawarma stands that never quite sleeps, which suits a project that boots its own kernels one evening and finds a Hurd banner the next.
+
+The name is a working fiction, not a brand: the persona keeps the real identity out of public commits, and every check-in in this repository is made under his name. If you ever spot a commit that looks like it was written by someone who has never touched a partition, that is probably him, too.
+
 ## Crates
 
 See `docs/layout.md` for the map. In short: `hypervkit-whv` (WHP bindings) and `hypervkit-winsys` (console modes) are the only crates with `unsafe`, `hypervkit-monitor` runs a guest,
