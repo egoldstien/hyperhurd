@@ -2,7 +2,8 @@
 .SYNOPSIS
   Runs the ignored hypervisor-partition tests one at a time, with a timeout and host checks.
 .DESCRIPTION
-  Covers crates/hvworker-vm/tests/linux.rs, crates/hvworker-sys/tests/*.rs and crates/hvworker/tests/real_net_probe.rs.
+  Covers crates/hypervkit-monitor/tests/linux.rs, crates/hypervkit-whv/tests/*.rs and the test files under crates/hypervkit/tests
+  that are listed below. A target named *_cost_real is built with --release; its figures are in its log.
   Each test is built first (cargo test --no-run), then its test executable is started alone with
   --ignored --exact <name> --nocapture, output to a log under $env:TEMP, and killed only if it
   exceeds -TimeoutSeconds. A lock file stops two instances running together.
@@ -24,20 +25,21 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 
 # Static scan: #[ignore ...] followed (within a few lines) by fn name.
-$files = @(Get-Item (Join-Path $root 'crates\hvworker-vm\tests\linux.rs') -ErrorAction SilentlyContinue) +
-         @(Get-ChildItem (Join-Path $root 'crates\hvworker-sys\tests') -Filter *.rs -ErrorAction SilentlyContinue) +
-         @(Get-Item (Join-Path $root 'crates\hvworker\tests\real_net_probe.rs') -ErrorAction SilentlyContinue) +
-         @(Get-Item (Join-Path $root 'crates\hvworker\tests\two_guests.rs') -ErrorAction SilentlyContinue) +
-         @(Get-Item (Join-Path $root 'crates\hvworker\tests\multiboot_real.rs') -ErrorAction SilentlyContinue) +
-         @(Get-Item (Join-Path $root 'crates\hvworker\tests\string_mmio_real.rs') -ErrorAction SilentlyContinue) +
-         @(Get-Item (Join-Path $root 'crates\hvworker\tests\multiboot_cli_real.rs') -ErrorAction SilentlyContinue) +
-         @(Get-Item (Join-Path $root 'crates\hvworker\tests\ap_start_real.rs') -ErrorAction SilentlyContinue) +
-         @(Get-Item (Join-Path $root 'crates\hvworker\tests\legacy_devices_real.rs') -ErrorAction SilentlyContinue) +
-         @(Get-Item (Join-Path $root 'crates\hvworker\tests\guest_reset_real.rs') -ErrorAction SilentlyContinue) +
-         @(Get-Item (Join-Path $root 'crates\hvworker\tests\ide_irq_real.rs') -ErrorAction SilentlyContinue) +
-         @(Get-Item (Join-Path $root 'crates\hvworker\tests\serial_stdin_real.rs') -ErrorAction SilentlyContinue) +
-         @(Get-Item (Join-Path $root 'crates\hvworker\tests\multiboot_smp_real.rs') -ErrorAction SilentlyContinue) +
-         @(Get-Item (Join-Path $root 'crates\hvworker\tests\hurd_rehearsal_real.rs') -ErrorAction SilentlyContinue)
+$files = @(Get-Item (Join-Path $root 'crates\hypervkit-monitor\tests\linux.rs') -ErrorAction SilentlyContinue) +
+         @(Get-ChildItem (Join-Path $root 'crates\hypervkit-whv\tests') -Filter *.rs -ErrorAction SilentlyContinue) +
+         @(Get-Item (Join-Path $root 'crates\hypervkit\tests\real_net_probe.rs') -ErrorAction SilentlyContinue) +
+         @(Get-Item (Join-Path $root 'crates\hypervkit\tests\two_guests.rs') -ErrorAction SilentlyContinue) +
+         @(Get-Item (Join-Path $root 'crates\hypervkit\tests\multiboot_real.rs') -ErrorAction SilentlyContinue) +
+         @(Get-Item (Join-Path $root 'crates\hypervkit\tests\string_mmio_real.rs') -ErrorAction SilentlyContinue) +
+         @(Get-Item (Join-Path $root 'crates\hypervkit\tests\multiboot_cli_real.rs') -ErrorAction SilentlyContinue) +
+         @(Get-Item (Join-Path $root 'crates\hypervkit\tests\ap_start_real.rs') -ErrorAction SilentlyContinue) +
+         @(Get-Item (Join-Path $root 'crates\hypervkit\tests\legacy_devices_real.rs') -ErrorAction SilentlyContinue) +
+         @(Get-Item (Join-Path $root 'crates\hypervkit\tests\guest_reset_real.rs') -ErrorAction SilentlyContinue) +
+         @(Get-Item (Join-Path $root 'crates\hypervkit\tests\ide_irq_real.rs') -ErrorAction SilentlyContinue) +
+         @(Get-Item (Join-Path $root 'crates\hypervkit\tests\serial_stdin_real.rs') -ErrorAction SilentlyContinue) +
+         @(Get-Item (Join-Path $root 'crates\hypervkit\tests\multiboot_smp_real.rs') -ErrorAction SilentlyContinue) +
+         @(Get-Item (Join-Path $root 'crates\hypervkit\tests\hurd_rehearsal_real.rs') -ErrorAction SilentlyContinue) +
+         @(Get-Item (Join-Path $root 'crates\hypervkit\tests\exit_cost_real.rs') -ErrorAction SilentlyContinue)
 $tests = @()
 foreach ($f in $files) {
     $pkg = if ($f.FullName -match '\\crates\\([^\\]+)\\tests\\') { $Matches[1] } else { continue }
@@ -66,12 +68,12 @@ if (-not $IKnowThisStartsPartitions) {
 if ($tests.Count -eq 0) { Write-Host 'No tests match.'; exit 0 }
 
 # Lock: exclusive open of a lock file, held until exit.
-$lockPath = Join-Path $env:TEMP 'hvworker-guest-tests.lock'
+$lockPath = Join-Path $env:TEMP 'hypervkit-guest-tests.lock'
 try { $lock = [IO.File]::Open($lockPath, 'OpenOrCreate', 'ReadWrite', 'None') }
 catch { Write-Error "run-guest-tests: another instance holds $lockPath; refusing."; exit 3 }
 $bytes = [Text.Encoding]::ASCII.GetBytes("pid $PID`n"); $lock.Write($bytes, 0, $bytes.Length); $lock.Flush()
 
-$logDir = Join-Path $env:TEMP ('hvworker-guest-logs-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+$logDir = Join-Path $env:TEMP ('hypervkit-guest-logs-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
 New-Item -ItemType Directory -Force $logDir | Out-Null
 
 function Get-HostSet {
@@ -102,7 +104,9 @@ try {
         if (-not $built.ContainsKey($key)) {
             Write-Host "== building $key"
             $ErrorActionPreference = 'Continue'
-            $json = & cargo test -p $t.Package --test $t.Target --no-run --message-format=json 2> (Join-Path $logDir "build-$($t.Package)-$($t.Target).log")
+            # A measurement of the monitor is of a release build; the test refuses any other.
+            $profileArgs = @(if ($t.Target -like '*_cost_real') { '--release' })
+            $json = & cargo test $profileArgs -p $t.Package --test $t.Target --no-run --message-format=json 2> (Join-Path $logDir "build-$($t.Package)-$($t.Target).log")
             $code = $LASTEXITCODE
             $ErrorActionPreference = 'Stop'
             $exe = $null

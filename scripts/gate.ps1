@@ -1,23 +1,27 @@
 ﻿<#
 .SYNOPSIS
-  Runs the four hvworker gates in order and stops at the first failure.
+  Runs the four hypervkit gates in order and stops at the first failure.
 .DESCRIPTION
   cargo fmt --check; cargo clippy --all-targets -D warnings; cargo test (non-ignored only);
   cargo doc --no-deps with RUSTDOCFLAGS='-D warnings' for that child only.
   Never runs ignored (partition) tests. No network use beyond what cargo itself needs.
-  With -IncludeViewer, then the same four gates for crates/hvworker-viewer (excluded from the workspace,
+  With -IncludeViewer, then the same four gates for crates/hypervkit-viewer (excluded from the workspace,
   own Cargo.lock) through --manifest-path, plus a build of it.
 .PARAMETER Package
   Restrict every step to these packages (-p). Default: the whole workspace.
+.PARAMETER Features
+  Then each cell of the feature matrix (docs/refactor-plan-2026-12-23.md, section 6), one package at a time with
+  --no-default-features: clippy, test, `+1.85 check`, and `check --lib` without dev-dependencies. A workspace build unifies
+  features, so a green workspace says nothing about one combination.
 .PARAMETER IncludeViewer
-  Also gate crates/hvworker-viewer, which is not a workspace member. The viewer steps always cover the
+  Also gate crates/hypervkit-viewer, which is not a workspace member. The viewer steps always cover the
   whole viewer crate, whatever -Package says.
 .EXAMPLE
   scripts\gate.ps1
-  scripts\gate.ps1 -Package hvworker-pci
+  scripts\gate.ps1 -Package hypervkit-pci
 #>
 [CmdletBinding()]
-param([string[]]$Package, [switch]$IncludeViewer)
+param([string[]]$Package, [switch]$IncludeViewer, [switch]$Features)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -27,7 +31,7 @@ if (-not (Test-Path $manifest) -or -not (Select-String -Path $manifest -Pattern 
 }
 $top = (& git -C $root rev-parse --show-toplevel 2>$null)
 if (-not $top -or ((Resolve-Path $top).Path.TrimEnd('\','/') -ne (Resolve-Path $root).Path.TrimEnd('\','/'))) {
-    Write-Error "gate: git toplevel '$top' is not the hvworker root '$root'; refusing."; exit 2
+    Write-Error "gate: git toplevel '$top' is not the hypervkit root '$root'; refusing."; exit 2
 }
 if ((Get-Location).Path.TrimEnd('\') -ne (Resolve-Path $root).Path.TrimEnd('\')) {
     Write-Error "gate: run from the repo root ($root); current directory is $((Get-Location).Path)."; exit 2
@@ -42,8 +46,37 @@ $steps = @(
     @{ Name = 'doc';    Args = @('doc') + $scope + @('--no-deps'); Env = @{ RUSTDOCFLAGS = '-D warnings' } }
 )
 
+if ($Features) {
+    # Package, then the features of the cell (empty: none).
+    $cells = @(
+        @('hypervkit-monitor', ''), @('hypervkit-monitor', 'legacy-nic'),
+        @('hypervkit-blk', ''), @('hypervkit-blk', 'file'),
+        @('hypervkit', ''), @('hypervkit', 'test-net'),
+        @('hypervkit-netport', ''), @('hypervkit-netport', 'virtio'),
+        @('hypervkit-netport', 'netvsp'), @('hypervkit-netport', 'virtio,netvsp')
+    )
+    foreach ($cell in $cells) {
+        $of = @('-p', $cell[0], '--no-default-features')
+        if ($cell[1]) { $of += @('--features', $cell[1]) }
+        $label = "$($cell[0]) [$($cell[1])]"
+        $steps += @(
+            @{ Name = "clippy $label"; Args = @('clippy') + $of + @('--all-targets', '--', '-D', 'warnings') },
+            @{ Name = "test $label";   Args = @('test') + $of },
+            @{ Name = "msrv $label";   Args = @('+1.85', 'check') + $of + @('--all-targets') },
+            @{ Name = "lib $label";    Args = @('check') + $of + @('--lib') }
+        )
+    }
+}
+
+if ($Features) {
+    # The no_std crates, built for a target with no std at all: a host target would link std without saying so.
+    $bare = 'mem', 'vmbus-protocol', 'netvsc-protocol', 'storvsc-protocol', 'agent-protocol', 'vmbus-guest', 'netvsc', 'storvsc'
+    $of = @($bare | ForEach-Object { '-p'; "hypervkit-$_" })
+    $steps += @{ Name = 'no_std'; Args = @('check') + $of + @('--lib', '--target', 'x86_64-unknown-none') }
+}
+
 if ($IncludeViewer) {
-    $vm = @('--manifest-path', 'crates/hvworker-viewer/Cargo.toml')
+    $vm = @('--manifest-path', 'crates/hypervkit-viewer/Cargo.toml')
     $steps += @(
         @{ Name = 'viewer fmt';    Args = @('fmt', '--check') + $vm },
         @{ Name = 'viewer clippy'; Args = @('clippy') + $vm + @('--all-targets', '--', '-D', 'warnings') },

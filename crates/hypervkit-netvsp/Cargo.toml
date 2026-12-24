@@ -1,0 +1,21 @@
+[package]
+name = "hypervkit-netvsp"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "hypervkit-netvsp: the host side of the synthetic network device: the NVSP handshake, RNDIS control and the Ethernet frame path over VMBus probe packets; no partition, no I/O, no unsafe"
+publish = false
+
+[dependencies]
+hypervkit-netvsc-protocol = { path = "../hypervkit-netvsc-protocol" }
+hypervkit-vmbus-protocol = { path = "../hypervkit-vmbus-protocol" }
+hypervkit-mem = { path = "../hypervkit-mem" }
+hypervkit-vmbus = { path = "../hypervkit-vmbus" }
+
+[dev-dependencies]
+hypervkit-netvsc = { path = "../hypervkit-netvsc" }
+hypervkit-vmbus-guest = { path = "../hypervkit-vmbus-guest" }
+
+[lints]
+workspace = true

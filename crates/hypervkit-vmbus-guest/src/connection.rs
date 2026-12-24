@@ -1,0 +1,410 @@
+//! The connection: the version walk, the offers, rescind, relid release, unload, GPADLs, open and close.
+
+use alloc::collections::{BTreeMap, BTreeSet};
+use alloc::vec::Vec;
+
+use hypervkit_vmbus_protocol::message::{
+    GuestMessage, HostMessage, InitiateContact, Offer, Open, SUPPORTED_VERSIONS, close,
+    gpadl_messages, gpadl_teardown, request_offers, unload,
+};
+
+/// The most offers the guest keeps. An offer for a new relid beyond this is ignored. The driver's choice.
+pub const MAX_OFFERS: usize = 256;
+
+/// What a host message meant.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Event {
+    /// The host took this version (`major << 16 | minor`); REQUEST_OFFERS is in the step's messages.
+    VersionAccepted(u32),
+    /// The host refused every version the guest offered; the connection is idle again.
+    VersionsExhausted,
+    /// An offer arrived (or replaced the one with this relid).
+    Offered(u32),
+    /// The host has sent the offers it had when asked.
+    AllOffersDelivered,
+    /// The host withdrew this relid; close what uses it, then [`Connection::release`] it.
+    Rescinded(u32),
+    /// The host forgot the connection.
+    Unloaded,
+    /// The host made this GPADL.
+    GpadlCreated(u32),
+    /// The host refused this GPADL; its pages are the guest's again.
+    GpadlFailed(u32),
+    /// The host tore this GPADL down; its pages are the guest's again.
+    GpadlTornDown(u32),
+    /// The channel of this relid is open.
+    Opened(u32),
+    /// The host refused to open the channel of this relid.
+    OpenFailed(u32),
+}
+
+/// The result of one host message: what to post to the host, in order, and what happened.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Step {
+    /// Channel messages to post.
+    pub send: Vec<Vec<u8>>,
+    /// What the host message meant, or `None` if it changed nothing.
+    pub event: Option<Event>,
+}
+
+impl Step {
+    fn of(event: Event) -> Self {
+        Self {
+            send: Vec::new(),
+            event: Some(event),
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum State {
+    Idle,
+    /// An INITIATE_CONTACT for this entry of [`SUPPORTED_VERSIONS`] is unanswered.
+    Contacting(usize),
+    Connected(u32),
+    Unloading,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Gpadl {
+    relid: u32,
+    phase: GpadlPhase,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum GpadlPhase {
+    Creating,
+    Created,
+    TearingDown,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Channel {
+    gpadl: u32,
+    open_id: u32,
+    open: bool,
+}
+
+/// The guest's end of one VMBus connection.
+#[derive(Clone, Debug)]
+pub struct Connection {
+    contact: InitiateContact,
+    newest: u32,
+    state: State,
+    offers: BTreeMap<u32, Offer>,
+    rescinded: BTreeSet<u32>,
+    all_offers_delivered: bool,
+    gpadls: BTreeMap<u32, Gpadl>,
+    channels: BTreeMap<u32, Channel>,
+    /// The last GPADL handle and open id given out; neither is reused within a connection.
+    last_gpadl: u32,
+    last_open: u32,
+}
+
+impl Connection {
+    /// An idle connection. `contact` supplies every field of INITIATE_CONTACT but the version (the target processor and
+    /// the pages are the caller's to choose); the walk starts at the newest version not above `contact.version`, or at
+    /// the newest of all if that is 0.
+    #[must_use]
+    pub fn new(contact: InitiateContact) -> Self {
+        let newest = if contact.version == 0 {
+            u32::MAX
+        } else {
+            contact.version
+        };
+        Self {
+            contact,
+            newest,
+            state: State::Idle,
+            offers: BTreeMap::new(),
+            rescinded: BTreeSet::new(),
+            all_offers_delivered: false,
+            gpadls: BTreeMap::new(),
+            channels: BTreeMap::new(),
+            last_gpadl: 0,
+            last_open: 0,
+        }
+    }
+
+    /// The version the host accepted.
+    #[must_use]
+    pub fn version(&self) -> Option<u32> {
+        match self.state {
+            State::Connected(v) => Some(v),
+            _ => None,
+        }
+    }
+
+    /// The live offers, by relid.
+    pub fn offers(&self) -> impl Iterator<Item = &Offer> {
+        self.offers.values()
+    }
+
+    /// The live offer with this relid.
+    #[must_use]
+    pub fn offer(&self, relid: u32) -> Option<&Offer> {
+        self.offers.get(&relid)
+    }
+
+    /// Whether the host has said it sent all its offers.
+    #[must_use]
+    pub fn all_offers_delivered(&self) -> bool {
+        self.all_offers_delivered
+    }
+
+    /// The first INITIATE_CONTACT. `None` unless the connection is idle and some version is not above the ceiling.
+    pub fn connect(&mut self) -> Option<Vec<u8>> {
+        if self.state != State::Idle {
+            return None;
+        }
+        self.contact_from(0)
+    }
+
+    fn contact_from(&mut self, from: usize) -> Option<Vec<u8>> {
+        // The list is newest first.
+        let index =
+            (from..SUPPORTED_VERSIONS.len()).find(|&i| SUPPORTED_VERSIONS[i] <= self.newest)?;
+        self.state = State::Contacting(index);
+        self.contact.version = SUPPORTED_VERSIONS[index];
+        Some(self.contact.to_message())
+    }
+
+    /// Takes one channel message from the host. A message that does not fit the state changes nothing.
+    pub fn handle(&mut self, message: &[u8]) -> Step {
+        let Some(parsed) = HostMessage::parse(message) else {
+            return Step::default();
+        };
+        let connected = matches!(self.state, State::Connected(_));
+        match parsed {
+            HostMessage::VersionResponse(r) => {
+                let State::Contacting(index) = self.state else {
+                    return Step::default();
+                };
+                if r.accepted {
+                    let version = SUPPORTED_VERSIONS[index];
+                    self.state = State::Connected(version);
+                    return Step {
+                        send: alloc::vec![request_offers()],
+                        event: Some(Event::VersionAccepted(version)),
+                    };
+                }
+                if let Some(next) = self.contact_from(index + 1) {
+                    Step {
+                        send: alloc::vec![next],
+                        event: None,
+                    }
+                } else {
+                    self.state = State::Idle;
+                    Step::of(Event::VersionsExhausted)
+                }
+            }
+            HostMessage::Offer(offer) if connected => {
+                let relid = offer.relid;
+                if self.offers.len() >= MAX_OFFERS && !self.offers.contains_key(&relid) {
+                    return Step::default();
+                }
+                self.rescinded.remove(&relid);
+                self.offers.insert(relid, *offer);
+                Step::of(Event::Offered(relid))
+            }
+            HostMessage::AllOffersDelivered if connected => {
+                self.all_offers_delivered = true;
+                Step::of(Event::AllOffersDelivered)
+            }
+            HostMessage::Rescind { relid } if connected => {
+                if self.offers.remove(&relid).is_none() {
+                    return Step::default();
+                }
+                self.rescinded.insert(relid);
+                Step::of(Event::Rescinded(relid))
+            }
+            HostMessage::UnloadResponse if self.state == State::Unloading => {
+                self.state = State::Idle;
+                self.offers.clear();
+                self.rescinded.clear();
+                self.all_offers_delivered = false;
+                self.gpadls.clear();
+                self.channels.clear();
+                Step::of(Event::Unloaded)
+            }
+            HostMessage::GpadlCreated(c) if connected => match self.gpadls.get_mut(&c.gpadl) {
+                Some(g) if g.phase == GpadlPhase::Creating && g.relid == c.relid => {
+                    if c.status == 0 {
+                        g.phase = GpadlPhase::Created;
+                        Step::of(Event::GpadlCreated(c.gpadl))
+                    } else {
+                        self.gpadls.remove(&c.gpadl);
+                        Step::of(Event::GpadlFailed(c.gpadl))
+                    }
+                }
+                _ => Step::default(),
+            },
+            HostMessage::GpadlTorndown { gpadl } if connected => match self.gpadls.get(&gpadl) {
+                Some(g) if g.phase == GpadlPhase::TearingDown => {
+                    self.gpadls.remove(&gpadl);
+                    Step::of(Event::GpadlTornDown(gpadl))
+                }
+                _ => Step::default(),
+            },
+            HostMessage::OpenResult(r) if connected => match self.channels.get_mut(&r.relid) {
+                Some(c) if !c.open && c.open_id == r.open_id => {
+                    if r.status == 0 {
+                        c.open = true;
+                        Step::of(Event::Opened(r.relid))
+                    } else {
+                        self.channels.remove(&r.relid);
+                        Step::of(Event::OpenFailed(r.relid))
+                    }
+                }
+                _ => Step::default(),
+            },
+            _ => Step::default(),
+        }
+    }
+
+    /// Whether the channel of `relid` is open.
+    #[must_use]
+    pub fn is_open(&self, relid: u32) -> bool {
+        self.channels.get(&relid).is_some_and(|c| c.open)
+    }
+
+    /// The handle of a new GPADL of `pfns` for an offered relid, and the header and body messages that make it.
+    /// `None` without a live offer, or for more pages than one range can describe. The GPADL may be used after
+    /// [`Event::GpadlCreated`].
+    pub fn create_gpadl(&mut self, relid: u32, pfns: &[u64]) -> Option<(u32, Vec<Vec<u8>>)> {
+        if !matches!(self.state, State::Connected(_)) || !self.offers.contains_key(&relid) {
+            return None;
+        }
+        let handle = self.last_gpadl.checked_add(1)?;
+        let messages = gpadl_messages(relid, handle, pfns)?;
+        self.last_gpadl = handle;
+        self.gpadls.insert(
+            handle,
+            Gpadl {
+                relid,
+                phase: GpadlPhase::Creating,
+            },
+        );
+        Some((handle, messages))
+    }
+
+    /// OPEN for an offered relid over a GPADL made for it. `None` unless the offer is live, the GPADL is created
+    /// and belongs to the relid, and the channel is not open or opening.
+    pub fn open(
+        &mut self,
+        relid: u32,
+        ring_gpadl: u32,
+        downstream_offset: u32,
+        user_data: &[u8],
+    ) -> Option<Vec<u8>> {
+        let usable = self
+            .gpadls
+            .get(&ring_gpadl)
+            .is_some_and(|g| g.relid == relid && g.phase == GpadlPhase::Created);
+        if !usable || !self.offers.contains_key(&relid) || self.channels.contains_key(&relid) {
+            return None;
+        }
+        let open_id = self.last_open.checked_add(1)?;
+        self.last_open = open_id;
+        self.channels.insert(
+            relid,
+            Channel {
+                gpadl: ring_gpadl,
+                open_id,
+                open: false,
+            },
+        );
+        Some(
+            Open {
+                relid,
+                open_id,
+                ring_gpadl,
+                target_vcpu: self.contact.target_vcpu,
+                downstream_offset,
+                user_data: user_data.to_vec(),
+            }
+            .to_message(),
+        )
+    }
+
+    /// CLOSE, which has no answer. `None` if the channel is neither open nor opening.
+    pub fn close(&mut self, relid: u32) -> Option<Vec<u8>> {
+        self.channels.remove(&relid)?;
+        Some(close(relid))
+    }
+
+    /// GPADL_TEARDOWN. `None` unless the GPADL is created and no channel is open over it. The pages stay the host's
+    /// until [`Event::GpadlTornDown`].
+    pub fn teardown(&mut self, handle: u32) -> Option<Vec<u8>> {
+        if self.channels.values().any(|c| c.gpadl == handle) {
+            return None;
+        }
+        let g = self.gpadls.get_mut(&handle)?;
+        if g.phase != GpadlPhase::Created {
+            return None;
+        }
+        g.phase = GpadlPhase::TearingDown;
+        Some(gpadl_teardown(g.relid, handle))
+    }
+
+    /// RELID_RELEASED for a relid the host rescinded, or for a live offer the guest refuses. `None` if the guest holds
+    /// no such relid, is not connected, or still has a channel or a GPADL for it.
+    pub fn release(&mut self, relid: u32) -> Option<Vec<u8>> {
+        let in_use =
+            self.channels.contains_key(&relid) || self.gpadls.values().any(|g| g.relid == relid);
+        if !matches!(self.state, State::Connected(_)) || in_use {
+            return None;
+        }
+        let held = self.rescinded.remove(&relid) || self.offers.remove(&relid).is_some();
+        held.then(|| GuestMessage::RelIdReleased { relid }.to_message())
+    }
+
+    /// UNLOAD. `None` if the connection is idle or already unloading.
+    pub fn unload(&mut self) -> Option<Vec<u8>> {
+        if matches!(self.state, State::Idle | State::Unloading) {
+            return None;
+        }
+        self.state = State::Unloading;
+        Some(unload())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use hypervkit_vmbus_protocol::message::{self, VersionResponse};
+
+    #[test]
+    fn a_message_out_of_state_changes_nothing() {
+        let mut c = Connection::new(InitiateContact::default());
+        let offer = Offer::new([1; 16], [2; 16], 1).to_message();
+        for early in [
+            offer.clone(),
+            message::all_offers_delivered(),
+            message::rescind(1),
+            message::unload_response(),
+            VersionResponse::new(true).to_message(),
+            Vec::new(),
+        ] {
+            assert_eq!(c.handle(&early), Step::default());
+        }
+        assert_eq!((c.version(), c.offers().count()), (None, 0));
+        assert_eq!((c.release(1), c.unload()), (None, None));
+        assert!(c.connect().is_some());
+        assert!(c.connect().is_none(), "already contacting");
+        assert_eq!(
+            c.handle(&offer),
+            Step::default(),
+            "no offers before a version"
+        );
+    }
+
+    #[test]
+    fn a_ceiling_below_every_version_contacts_nobody() {
+        let mut c = Connection::new(InitiateContact {
+            version: 1,
+            ..InitiateContact::default()
+        });
+        assert_eq!(c.connect(), None);
+    }
+}

@@ -1,0 +1,42 @@
+//! Small pieces of the guest platform the monitor and [`Vm`] build on: the guest-memory adapter for the VMBus ring code, the
+//! ACPI power-management and chipset descriptions, the RTC start time and the synthetic-features buffer.
+
+use super::{
+    PM1A_CNT_PORT, PM1A_EVT_PORT, S5_SLP_TYP, SCI_INT, SLEEP_CONTROL_PORT, SLEEP_STATUS_PORT,
+};
+pub(crate) use crate::memory::Mem;
+
+/// The 16-byte `WHV_SYNTHETIC_PROCESSOR_FEATURES_BANKS` buffer: bank count 1, then bank 0.
+/// The power-management registers every guest of a [`Vm`] is told about.
+pub(crate) fn power_management() -> hypervkit_boot::acpi::PowerManagement {
+    hypervkit_boot::acpi::PowerManagement {
+        pm1a_evt_blk: PM1A_EVT_PORT,
+        pm1a_cnt_blk: PM1A_CNT_PORT,
+        sci_int: SCI_INT,
+        slp_typ_s5: S5_SLP_TYP,
+        hw_reduced: true,
+        sleep_control: SLEEP_CONTROL_PORT,
+        sleep_status: SLEEP_STATUS_PORT,
+    }
+}
+
+/// The host's calendar time as Unix seconds, the RTC's starting point.
+pub(crate) fn wall_seconds() -> i64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |since| i64::try_from(since.as_secs()).unwrap_or(0))
+}
+
+pub(crate) fn features_buffer(bits: u64) -> [u8; 16] {
+    let mut buffer = [0u8; 16];
+    buffer[..4].copy_from_slice(&1u32.to_le_bytes());
+    buffer[8..].copy_from_slice(&bits.to_le_bytes());
+    buffer
+}
+
+/// The channel message type at the front of a posted slot (payload starts at +16).
+pub(crate) fn slot_kind(slot: &[u8]) -> u32 {
+    slot.get(16..20)
+        .and_then(|b| b.try_into().ok())
+        .map_or(0, u32::from_le_bytes)
+}
