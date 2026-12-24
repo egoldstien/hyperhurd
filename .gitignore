@@ -5,3 +5,7 @@
 # demo boot logs (scripts/demo-boot.ps1)
 /docs/demo/
 /crates/hypervkit-viewer/target
+
+# local tooling used to modify the repo (copy-kit-roots.ps1, check-kit-test-roots.ps1,
+# fix-jsoncore-placeholder.ps1); not part of the build
+/tools/
