@@ -33,7 +33,7 @@
 //! | `NetVspResponder` | no media indication, no trailing pad | `set_link`, `with_trailing_pad` | the Linux responder transcript only |
 //! | `ChipsetHost` | RTC claim only | `claims_port_here` adds the legacy devices when `with_legacy` is used | with no `with_legacy`, claims equal `claims_port` |
 //! | `IcChannel` | single-stage only | `with_engine` (engine mode) | single-stage path only |
-//! | `hvmkit --help` | (see `linux_golden_cli.rs`) | the new flags | every old help line still present, verbatim |
+//! | `hypervkit --help` | (see `linux_golden_cli.rs`) | the new flags | every old help line still present, verbatim |
 //!
 //! Any difference between the two trees that is not in this table is a regression candidate and was not found.
 //!

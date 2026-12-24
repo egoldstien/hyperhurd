@@ -1,4 +1,4 @@
-//! The built `hvmkit` binary (not the library) booting a hand-assembled Multiboot kernel on a real partition:
+//! The built `hypervkit` binary (not the library) booting a hand-assembled Multiboot kernel on a real partition:
 //! `--multiboot-kernel`, `--multiboot-module`, `--multiboot-cmdline`, `--legacy-irq`, `--ide-disk` (a small image made under
 //! the temp directory), and `--cpus 2`.
 //!
@@ -78,7 +78,7 @@ fn run_cli(dir: &Scratch, args: &[&str]) -> Outcome {
         .stdout(std::fs::File::create(&out).unwrap())
         .stderr(std::fs::File::create(&err).unwrap())
         .spawn()
-        .expect("start hvmkit");
+        .expect("start hypervkit");
     let status = loop {
         if let Some(status) = child.try_wait().expect("wait") {
             break Some(status);

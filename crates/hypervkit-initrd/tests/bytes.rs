@@ -19,7 +19,7 @@ fn pin(bytes: &[u8]) -> (usize, u64) {
 fn every_built_in_archive_has_the_recorded_bytes() {
     let built = [
         pin(&sleeper_initrd()),
-        pin(&hvc_writer_initrd(b"hello from hvmkit\n")),
+        pin(&hvc_writer_initrd(b"hello from hypervkit\n")),
         pin(&net_sender_initrd()),
         pin(&shutdown_responder_initrd()),
         pin(&kvp_daemon_initrd()),
@@ -31,7 +31,7 @@ fn every_built_in_archive_has_the_recorded_bytes() {
         built,
         [
             (372, 314_317_915_412_679_790),
-            (676, 8_617_811_126_458_564_689),
+            (680, 12_219_959_300_978_516_215),
             (680, 2_019_298_102_904_674_730),
             (1828, 7_644_399_031_285_865_967),
             (1792, 11_354_993_158_568_255_697),

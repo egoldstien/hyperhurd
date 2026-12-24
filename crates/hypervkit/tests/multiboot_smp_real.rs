@@ -1,4 +1,4 @@
-//! The built `hvmkit` binary booting a hand-assembled Multiboot kernel with `--multiboot-smp-tables` on a real partition.
+//! The built `hypervkit` binary booting a hand-assembled Multiboot kernel with `--multiboot-smp-tables` on a real partition.
 //!
 //! The kernel does what an SMP kernel's processor discovery does, in 32-bit protected mode with flat segments: it scans
 //! 0xF0000 to 0xFFFFF in 16-byte steps for the `_MP_` floating pointer, checks its 16-byte checksum, follows it to the `PCMP`
@@ -234,7 +234,7 @@ fn run_cli(dir: &Scratch, args: &[&str]) -> Outcome {
         .stdout(std::fs::File::create(&out).unwrap())
         .stderr(std::fs::File::create(&err).unwrap())
         .spawn()
-        .expect("start hvmkit");
+        .expect("start hypervkit");
     let status = loop {
         if let Some(status) = child.try_wait().expect("wait") {
             break Some(status);

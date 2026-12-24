@@ -266,7 +266,7 @@ fn the_information_structure_is_laid_out_at_the_multiboot_offsets() {
     assert_eq!(w32(&b, 64), base + 154, "boot_loader_name");
     assert!(b[68..88].iter().all(|&x| x == 0), "apm and the rest");
     assert_eq!(&b[152..154], b"c\0");
-    assert_eq!(&b[154..161], b"hvmkit\0");
+    assert_eq!(&b[154..161], b"hypervkit\0");
 }
 
 // bootinfo.rs:93, :97 MAX_CMDLINE 4095 -> 4096, MAX_LOADER_NAME 63 -> 64: the figures, and a string of exactly the cap is

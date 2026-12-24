@@ -91,13 +91,14 @@ fn the_report_text_is_golden() {
          \x20 modules: 2 (8209 bytes)\n\
          \x20   module 0: 0x00101000..0x00103001 (8193 bytes, string 6 bytes)\n\
          \x20   module 1: 0x00104000..0x00104010 (16 bytes, string 4 bytes)\n\
-         \x20 info block: 0x00105000..0x001050e0 (224 bytes), command line 12 bytes\n\
+         \x20 info block: 0x00105000..0x001050e3 (227 bytes), command line 12 bytes\n\
          \x20 gdt: 0x00007000 (32 bytes)\n\
          \x20 entry: eip 0x00100060 esp 0x00400000 eax 0x2badb002 ebx 0x00105000\n\
-         \x20 registers set on processor 0: 17\n"
+                  \x20 registers set on processor 0: 17\n"
     );
-    // 88-byte structure, two 16-byte module entries, three 24-byte memory-map entries and 32 bytes of strings.
-    assert_eq!(p.report.info_end - p.report.info_addr, 88 + 32 + 72 + 32);
+    // 88-byte structure, two 16-byte module entries, three 24-byte memory-map entries and 35 bytes of strings
+    // (12-byte command line and its NUL, the 9-byte loader name and its NUL, the two module strings and their NULs).
+    assert_eq!(p.report.info_end - p.report.info_addr, 88 + 32 + 72 + 35);
 }
 
 #[test]

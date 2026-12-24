@@ -1,4 +1,4 @@
-//! The built `hvmkit` binary booting a hand-assembled Multiboot kernel that takes the IDE interrupt: the kernel programs the
+//! The built `hypervkit` binary booting a hand-assembled Multiboot kernel that takes the IDE interrupt: the kernel programs the
 //! 8259 pair (bases 0x20 and 0x28, only the cascade and IRQ 14 unmasked), installs IDT gates for vector 0x2E (and for the two
 //! spurious vectors 0x27 and 0x2F), issues IDENTIFY and READ SECTORS (PIO) against a four-sector image the test writes under
 //! the temp directory, waits with `sti; hlt` for IRQ 14, acknowledges by a status read in the handler, sends both EOIs, reads
@@ -85,7 +85,7 @@ fn run_cli(dir: &Scratch, args: &[&str]) -> Outcome {
         .stdout(std::fs::File::create(&out).unwrap())
         .stderr(std::fs::File::create(&err).unwrap())
         .spawn()
-        .expect("start hvmkit");
+        .expect("start hypervkit");
     let status = loop {
         if let Some(status) = child.try_wait().expect("wait") {
             break Some(status);

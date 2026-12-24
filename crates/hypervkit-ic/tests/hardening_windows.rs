@@ -665,7 +665,7 @@ fn a_windows_kvp_offer_without_5_0_is_a_failed_negotiation_and_5_0_is_chosen_oth
     let guest = [V5];
     assert_eq!(negotiate::pick(&guest, &[V3, V4, V5]), Some(V5));
     assert_eq!(negotiate::pick(&guest, &[V3, V4]), None);
-    // The frame list 1.0, 3.0: hvmkit's host list picks 3.0.
+    // The frame list 1.0, 3.0: hypervkit's host list picks 3.0.
     assert_eq!(
         negotiate::pick(&[V1, V3], &negotiate::HOST_FRAME_VERSIONS),
         Some(V3)

@@ -33,7 +33,7 @@ fn the_real_guest_gets_an_arp_reply_a_dhcp_offer_and_an_echo_reply_from_the_peer
             "--verbose",
         ])
         .output()
-        .expect("start hvmkit");
+        .expect("start hypervkit");
     let stdout = String::from_utf8_lossy(&output.stdout);
     let stderr = String::from_utf8_lossy(&output.stderr);
     let seen = |prefix: &str| stdout.lines().any(|l| l.contains(prefix));

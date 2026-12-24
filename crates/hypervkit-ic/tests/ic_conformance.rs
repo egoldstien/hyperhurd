@@ -1284,7 +1284,7 @@ fn host_shutdown_request_golden_bytes_and_parse_back() {
         reason_code: 0,
         timeout_seconds: 30,
         flags: 0,
-        message: "hvmkit shutdown request".to_owned(),
+        message: "hypervkit shutdown request".to_owned(),
     };
     let packet = req.to_packet(1).unwrap();
     // 0x14 header (size 0x80c = 2060), then reason 0, timeout 30, flags 0, the text.
@@ -1299,8 +1299,8 @@ fn host_shutdown_request_golden_bytes_and_parse_back() {
         &[0, 0, 0, 0, 30, 0, 0, 0, 0, 0, 0, 0]
     );
     assert_eq!(
-        &packet[HEADER_SIZE + 12..HEADER_SIZE + 12 + 23],
-        b"hvmkit shutdown request"
+                &packet[HEADER_SIZE + 12..HEADER_SIZE + 12 + 24],
+        b"hypervkit shutdown request"
     );
     assert_eq!(packet.len(), HEADER_SIZE + shutdown::PAYLOAD_SIZE);
     let (h, p) = ic::parse_packet(&packet, None).unwrap();
@@ -1382,7 +1382,7 @@ fn u5_shutdown_flags_are_passed_through_and_only_bit_0_is_force() {
         assert_eq!(
             back.is_forced(),
             forced,
-            "U5: FLAG_FORCE is bit 0 (a constant of hvmkit's, not observed)"
+            "U5: FLAG_FORCE is bit 0 (a constant of hypervkit's, not observed)"
         );
     }
     assert_eq!(shutdown::FLAG_FORCE, 1, "U5");
@@ -1650,6 +1650,31 @@ fn unpipe(buf: &[u8]) -> Result<&[u8], &'static str> {
         return Err("size");
     }
     Ok(&buf[8..])
+}
+
+/// U3, the 2026-12-22 review correction: every Windows timesync sample the conformance suite accepts carries flag 1
+/// (synchronized), because a Windows guest steps its clock on flag 1 and ignores flag 2. This is a check on the table
+/// itself, not on the codec: a row whose sample has any other flag fails here even if the codec accepts it.
+#[test]
+fn every_windows_timesync_row_carries_flag_1() {
+    let mut checked = 0;
+    for row in windows_rows() {
+        if row.codec != Codec::TimesyncWindows || row.expect.is_err() {
+            continue;
+        }
+        let (_, payload) = ic::parse_packet(&row.bytes, None).unwrap();
+        let Some(flags) = payload.get(16) else {
+            panic!("{}: no flag byte at offset 16", row.label());
+        };
+        let flags = *flags;
+        assert_eq!(
+            flags, 1,
+            "{}: a Windows timesync sample must carry flag 1 (synchronized), found {flags}",
+            row.label()
+        );
+        checked += 1;
+    }
+    assert!(checked > 0, "no accepted Windows timesync rows to check");
 }
 
 #[test]

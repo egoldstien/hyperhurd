@@ -54,7 +54,7 @@ fn a_whole_run() {
     let mut f = Fake::new(config());
     assert_eq!(
         f.worker.greeting(),
-        r#"{"event":"hello","proto":[1],"worker":"hvmkit","build":"test"}"#
+        r#"{"event":"hello","proto":[1],"worker":"hypervkit","build":"test"}"#
     );
     assert_eq!(
         f.call(HELLO)[0].to_text(),

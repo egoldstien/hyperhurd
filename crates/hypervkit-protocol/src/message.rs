@@ -125,7 +125,7 @@ named_enum! {
 }
 
 named_enum! {
-    /// How a run ended. The names are this crate's spelling of hvmkit's `Ending` variants (`AGENTS.md` of hvworker
+    /// How a run ended. The names are this crate's spelling of hypervkit's `Ending` variants (`AGENTS.md` of hvworker
     /// lists `Deadline`, `GuestPoweredOff`, `Halt`, `Failed`, `Unhandled`, `HostStopped` and `GuestReset`).
     Ending {
         /// The deadline passed.
@@ -326,7 +326,7 @@ pub enum Event {
     Ended {
         /// How.
         ending: Ending,
-        /// The process exit code `hvmkit run` would give.
+        /// The process exit code `hypervkit run` would give.
         exit_code: u64,
     },
 }

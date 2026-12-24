@@ -1,4 +1,4 @@
-//! The Windows Hypervisor Platform layer of `hvmkit`: one of the two crates that may contain `unsafe` (`PLAN.md`, D2; the other is `hypervkit-winsys`).
+//! The Windows Hypervisor Platform layer of `hypervkit`: one of the two crates that may contain `unsafe` (`PLAN.md`, D2; the other is `hypervkit-winsys`).
 //!
 //! Declarations come from the Windows SDK's `WinHvPlatform.h` and `WinHvPlatformDefs.h` (10.0.26100.0, read from disk:
 //! `docs/sources.md`, S9).

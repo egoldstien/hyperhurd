@@ -106,7 +106,7 @@ mod tests {
     fn markers_are_printed_one_to_a_line_and_an_unknown_name_is_refused() {
         assert_eq!(
             output(&["markers", "hvc-writer"]).expect("markers"),
-            "hello from hvmkit\n"
+            "hello from hypervkit\n"
         );
         assert!(output(&["markers", "nothing"]).is_err());
         assert!(output(&["write", "sleeper"]).is_err());

@@ -720,7 +720,7 @@ fn a_windows_shutdown_channel_sends_utf16_with_the_negotiated_versions_and_reads
     let payload = payload_of(&header, &packets[0][IC_AT..]);
     let request =
         ic::shutdown::ShutdownRequest::from_payload_for(IcProfile::WindowsShaped, payload).unwrap();
-    assert_eq!(request.message, "hvmkit shutdown request");
+    assert_eq!(request.message, "hypervkit shutdown request");
     assert_eq!(&payload[12..14], &u16::from(b'h').to_le_bytes());
     // The guest answers with no payload and a status.
     guest_reply_header_only(&send, &mut memory, ic::shutdown::MESSAGE_TYPE, 0);

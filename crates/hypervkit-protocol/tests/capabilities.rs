@@ -52,5 +52,5 @@ fn the_golden_names_every_operation_once_with_its_status() {
             .count(),
         0
     );
-    assert!(golden.starts_with("{\"protocol_version\":1,\"backend\":\"hvmkit\",\"ops\":[\n"));
+    assert!(golden.starts_with("{\"protocol_version\":1,\"backend\":\"hypervkit\",\"ops\":[\n"));
 }

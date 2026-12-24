@@ -1,9 +1,9 @@
 //! Golden regression test for the default command line: the usage text and the options a run gets when no Windows flag
 //! is given.
 //!
-//! `OLD_HELP` is `hvmkit --help` (`cli::help_text()`) of `git archive 4f875d9`, captured by running this same file
+//! `OLD_HELP` is `hypervkit --help` (`cli::help_text()`) of `git archive 4f875d9`, captured by running this same file
 //! there; `DEFAULTS` is the transcript of the default options of the same tree. Both passed on 4f875d9 and on HEAD.
-//! Since then the program was renamed, and the four name lines of `OLD_HELP` say `hypervkit` where 4f875d9 said `hvmkit`.
+//! Since then the program was renamed twice (`hvmkit`, then to the persona's handle `hypervkit`), and the four name lines of `OLD_HELP` say `hypervkit` where 4f875d9 said `hvmkit`.
 //!
 //! | `hypervkit --help` | 4f875d9 | HEAD |
 //! |---|---|---|

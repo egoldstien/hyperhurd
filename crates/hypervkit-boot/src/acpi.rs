@@ -621,7 +621,7 @@ fn fadt(dsdt_address: u64, pm: Option<&PowerManagement>) -> Vec<u8> {
         table[148..160].copy_from_slice(&io_gas(pm.pm1a_evt_blk, 32, 2));
         table[172..184].copy_from_slice(&io_gas(pm.pm1a_cnt_blk, 16, 2));
     }
-    table[268..276].copy_from_slice(b"hvmkit  "); // Hypervisor Vendor Identity
+    table[268..276].copy_from_slice(b"hvmkit  "); // Hypervisor Vendor Identity (a literal, 8 bytes like the field; pinned by hardening2.rs)
     checksum_fix(&mut table, 9);
     table
 }

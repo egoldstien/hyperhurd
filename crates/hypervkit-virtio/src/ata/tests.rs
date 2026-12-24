@@ -96,7 +96,7 @@ fn identify_reports_capacity_strings_and_lba() {
     assert_eq!(
         &s[54..58],
         b"vhkm",
-        "model \"hvmkit ...\", two characters a word, high byte first"
+        "model \"hypervkit ...\", two characters a word, high byte first"
     );
     assert_eq!(st(&mut d), ST_DRDY | ST_DSC, "DRQ drops after one sector");
 }

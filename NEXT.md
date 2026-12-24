@@ -4,11 +4,11 @@ Recorded 2026-12-21, when `D:\code\hvworker` (working tree at `1afb0de`) was cop
 re-founded as `hyperhurd`. Step 2 (the monorepo import) is done; the rest is the order the work
 should go in.
 
-## 1. Finish the rename (hvworker → hyperhurd)
+## 1. Finish the rename (hvworker -> hyperhurd)
 
-The crate names, the `hvworker` binary, the `Cargo.toml` metadata and the `hvworker-*` paths in
+The crate names, the `hvworker` binary, the `Cargo.toml` metadata and the `hvworker` paths in
 `docs/` and `ROADMAP.md` still say hvworker. Decide first: rename everything (crates, binary,
-docs) or keep `hvworker-*` crate names and rename only the repository-facing ones (README, ROADMAP
+docs) or keep `hvworker` crate names and rename only the repository-facing ones (README, ROADMAP
 header, `AGENTS.md`). The rename is mechanical but touches every crate; do it as one commit with
 `cargo test --workspace` before and after.
 

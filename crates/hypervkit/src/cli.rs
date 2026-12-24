@@ -108,7 +108,7 @@ pub const KVP_DAEMON_MARGIN_SECS: u64 = 10;
 /// `console=` so that the serial port stays the console of record (the last `console=` names `/dev/console`).
 pub const FB_CONSOLE: &str = "console=tty0";
 /// What the `builtin-hvc-writer` initrd writes to the console.
-pub const HVC_WRITER_MESSAGE: &[u8] = b"hello from hvmkit\n";
+pub const HVC_WRITER_MESSAGE: &[u8] = b"hello from hypervkit\n";
 
 /// Where the kernel comes from.
 #[derive(Clone, Debug, PartialEq, Eq)]

@@ -873,7 +873,7 @@ impl IcChannel {
                     reason_code: 0,
                     timeout_seconds: 30,
                     flags: 0,
-                    message: "hvmkit shutdown request".to_owned(),
+                    message: "hypervkit shutdown request".to_owned(),
                 }
                 .to_payload_for(self.profile)
                 .ok();
@@ -1045,7 +1045,7 @@ impl EngineHost {
                     reason_code: 0,
                     timeout_seconds: 30,
                     flags: 0,
-                    message: "hvmkit shutdown request".to_owned(),
+                    message: "hypervkit shutdown request".to_owned(),
                 };
                 if let Err(error) = self.engine.request_shutdown(now_ms, &request) {
                     self.note(format!("shutdown request not sent: {error:?}"));

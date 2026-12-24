@@ -166,7 +166,7 @@ pub const NET_PROBE_DST: [u8; 6] = [0x02, 0, 0, 0, 0, 0x02];
 /// the two equal).
 pub const NET_PROBE_SRC: [u8; 6] = [0x02, 0, 0, 0, 0, 0x01];
 /// Its payload.
-const NET_PROBE_PAYLOAD: &[u8] = b"hvmkit raw frame over virtio-net";
+const NET_PROBE_PAYLOAD: &[u8] = b"hypervkit raw frame over virtio-net";
 
 /// The Ethernet frame the init of [`net_sender_initrd`] sends once a second: [`NET_PROBE_DST`], [`NET_PROBE_SRC`],
 /// [`NET_PROBE_ETHERTYPE`], the payload, zero padding to 60 bytes (the minimum without the frame check sequence).

@@ -1467,7 +1467,7 @@ fn unknown_ppi_type_is_skipped_by_size() {
     let mut m = with_spare(guest_msg(&f, &unknown), 0x24);
     put(&mut m, 0x1c, 0x21d);
     assert!(guest_validate(m.len(), &m).is_err());
-    // What hvmkit publishes carries no PPI at all, which the guest accepts (G1).
+    // What hypervkit publishes carries no PPI at all, which the guest accepts (G1).
     let mut w = World::ready(NetProfile::WindowsShaped);
     w.r.inject_frame(&f).unwrap();
     let d = w.poll_deliveries().remove(0);

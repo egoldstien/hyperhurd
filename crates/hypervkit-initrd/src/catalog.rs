@@ -12,7 +12,7 @@ use crate::{
 };
 
 /// The message of the `hvc-writer` archive of [`BUILT_INS`].
-pub const HVC_MESSAGE: &str = "hello from hvmkit\n";
+pub const HVC_MESSAGE: &str = "hello from hypervkit\n";
 
 /// One built-in archive.
 #[derive(Debug)]

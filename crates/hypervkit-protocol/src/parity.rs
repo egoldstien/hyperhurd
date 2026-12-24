@@ -1,6 +1,6 @@
 //! The parity table of `hypervkit-design.md` section 2: each of hyperward's 53 operations classified as **first**
 //! (answered by the first replacement), **later** (meaningful, blocked or not needed first) or **never** (no
-//! meaning without Hyper-V, or no mechanism in hvmkit). The classification is the design's proposal, accepted by the
+//! meaning without Hyper-V, or no mechanism in hypervkit). The classification is the design's proposal, accepted by the
 //! owner with the defaults of H0, not hyperward's.
 //!
 //! The golden list of the 53 names is not kept here: it is a copy of `OpCatalog.All` in `tests/parity.rs`, with its
@@ -16,7 +16,7 @@ pub enum Class {
     First,
     /// Meaningful later, blocked on something that does not exist yet.
     Later,
-    /// No meaning without Hyper-V, or no mechanism in hvmkit; revisit only on a stated trigger.
+    /// No meaning without Hyper-V, or no mechanism in hypervkit; revisit only on a stated trigger.
     Never,
 }
 
@@ -43,7 +43,7 @@ pub const PARITY: &[Parity] = &[
     row(
         "capabilities",
         First,
-        "the broker's own; returns OPS with backend hvmkit",
+        "the broker's own; returns OPS with backend hypervkit",
     ),
     row("audit_tail", First, "the broker's own"),
     row("list_vms", First, "stored definitions with live state"),
@@ -52,10 +52,26 @@ pub const PARITY: &[Parity] = &[
         First,
         "start and shutdown; turn_off is vm_kill; pause, resume, save, reset refused NOT_IMPLEMENTED",
     ),
-    row("list_checkpoints", Never, "no snapshot or save in hvmkit"),
-    row("create_checkpoint", Never, "no snapshot or save in hvmkit"),
-    row("apply_checkpoint", Never, "no snapshot or save in hvmkit"),
-    row("delete_checkpoint", Never, "no snapshot or save in hvmkit"),
+    row(
+        "list_checkpoints",
+        Never,
+        "no snapshot or save in hypervkit",
+    ),
+    row(
+        "create_checkpoint",
+        Never,
+        "no snapshot or save in hypervkit",
+    ),
+    row(
+        "apply_checkpoint",
+        Never,
+        "no snapshot or save in hypervkit",
+    ),
+    row(
+        "delete_checkpoint",
+        Never,
+        "no snapshot or save in hypervkit",
+    ),
     row("subscribe", First, "state, ending and counter events"),
     row("get_vm_settings", First, "the stored definition"),
     row(

@@ -1,4 +1,4 @@
-//! Documented facts of the Hyper-V synthetic interface ("Hv#1"), as recorded for `hvmkit`.
+//! Documented facts of the Hyper-V synthetic interface ("Hv#1"), as recorded for `hypervkit`.
 //!
 //! Sources, by short name (all read 2026-12-17 from local copies, not catalogue-backed; page numbers are printed
 //! page numbers taken from text extraction and unchecked against the PDF images):

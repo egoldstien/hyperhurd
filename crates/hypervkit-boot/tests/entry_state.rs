@@ -317,7 +317,7 @@ fn the_flags_the_builder_writes_pass_the_check_and_type_2_is_the_hosts_choice() 
         }];
         let b = BootInfo {
             cmdline: "x",
-            loader_name: "hvmkit",
+            loader_name: "hypervkit",
             modules: if with_mods { &m } else { &[] },
             layout: &l,
         }

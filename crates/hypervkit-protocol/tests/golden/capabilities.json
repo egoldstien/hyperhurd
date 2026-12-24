@@ -1,4 +1,4 @@
-{"protocol_version":1,"backend":"hvmkit","ops":[
+{"protocol_version":1,"backend":"hypervkit","ops":[
 {"op":"whoami","grant":null,"names_vm":false,"status":"written","unimplemented":[],"expect_state":false,"streams":false,"origin":"hyperward","args":[]},
 {"op":"capabilities","grant":null,"names_vm":false,"status":"written","unimplemented":[],"expect_state":false,"streams":false,"origin":"hyperward","args":[]},
 {"op":"audit_tail","grant":"read","names_vm":false,"status":"written","unimplemented":[],"expect_state":false,"streams":false,"origin":"hyperward","args":[{"name":"count","type":"uint","required":false,"min":1,"max":1000}]},

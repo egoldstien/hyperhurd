@@ -1,4 +1,4 @@
-//! The built `hvmkit` binary booting a hand-assembled Multiboot kernel that asks the legacy PC platform for a reset: the
+//! The built `hypervkit` binary booting a hand-assembled Multiboot kernel that asks the legacy PC platform for a reset: the
 //! 8042 command 0xFE, and bit 0 of system control port A (0x92). With `--legacy-irq` (which attaches the small PC devices)
 //! the run ends as `Ending::GuestReset` at the exit that wrote the request: the text after the write never appears, the
 //! report says `ended: guest reset` and the program prints `guest reset`. Without `--legacy-irq`, and for a write to port
@@ -52,7 +52,7 @@ fn run_cli(dir: &Scratch, args: &[&str]) -> Outcome {
         .stdout(std::fs::File::create(&out).unwrap())
         .stderr(std::fs::File::create(&err).unwrap())
         .spawn()
-        .expect("start hvmkit");
+        .expect("start hypervkit");
     let status = loop {
         if let Some(status) = child.try_wait().expect("wait") {
             break Some(status);

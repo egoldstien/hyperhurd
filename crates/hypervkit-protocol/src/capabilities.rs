@@ -1,4 +1,4 @@
-//! The `capabilities` reply: `{"protocol_version":N,"backend":"hvmkit","ops":[...]}`, built from [`crate::ops::OPS`]
+//! The `capabilities` reply: `{"protocol_version":N,"backend":"hypervkit","ops":[...]}`, built from [`crate::ops::OPS`]
 //! so the table and the reply cannot disagree. A golden copy of the text is kept in `tests/golden/capabilities.json`.
 
 use crate::json::Value;
@@ -8,7 +8,7 @@ use crate::schema::{Arg, Kind};
 /// The version of P1's request and reply shapes. Independent of every other version number.
 pub const P1_VERSION: u64 = 1;
 /// The backend name `capabilities` reports (hyperward's own broker reports a different one).
-pub const BACKEND: &str = "hvmkit";
+pub const BACKEND: &str = "hypervkit";
 
 fn kind_members(kind: Kind, members: &mut Vec<(String, Value)>) {
     let mut put = |k: &str, v: Value| members.push((k.to_owned(), v));

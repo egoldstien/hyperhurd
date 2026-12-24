@@ -6,7 +6,7 @@ rust-version.workspace = true
 license.workspace = true
 description = "hypervkit: a user-mode virtual machine monitor on the Windows Hypervisor Platform (plan only)"
 readme = "../../README.md"
-publish = false # remove once the name is confirmed free: python names.py --crates hvmkit
+publish = false # remove once the name is confirmed free: python names.py --crates hypervkit
 
 [lints]
 workspace = true

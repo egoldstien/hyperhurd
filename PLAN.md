@@ -1,6 +1,6 @@
-# hvmkit plan
+# hypervkit plan
 
-Written 2026-12-17. `hvmkit` is a working name (owner decision D1). A Rust project that hosts a virtual machine from
+Written 2026-12-17. `hypervkit` is a working name (owner decision D1). A Rust project that hosts a virtual machine from
 its own process on Windows, so that the host side of a VM (the role `vmwp.exe` plays for a Hyper-V VM) is ours for the VMs
 we create. `ROADMAP.md` holds the rows, `docs/sources.md` the sources and what was read how, `docs/plan.md` the
 position in the portfolio.
@@ -48,7 +48,7 @@ over a virtio-vsock-style channel, not Microsoft's protocol.
 ## Language and unsafe code
 
 Rust. The workspace lint table forbids `unsafe`; WHP is a C API and needs it. Proposed (D2): one small crate,
-`hvmkit-sys`, may allow `unsafe`, holds only the raw bindings and thin safe wrappers, and is covered by tests and a
+`hypervkit-sys`, may allow `unsafe`, holds only the raw bindings and thin safe wrappers, and is covered by tests and a
 review row; every other crate keeps the `forbid`.
 
 ## Owner decisions
@@ -62,5 +62,5 @@ review row; every other crate keeps the `forbid`.
 | D5 | Relation to `hyperward` (separate project that `hyperward` may drive, or folded in) | Separate project, no dependency either way |
 | D6 | Whether a virtio-only floor (no VMBus, no Microsoft integration services) is acceptable | Yes, as the fallback |
 | D7 | Whether a GitHub repository and board entries are created | No repository, no issues, no `projecthub sync`. **Still the state today;** D9 plans a private repository at its step S11, which is the owner's to create and push |
-| D8 | Where the machine profile lives and how it is consumed (six sub-decisions) | **Owner-decided 2026-12-22 ("accept all six defaults"):** a new zero-dependency crate `hypervkit-machine` at layer L3; the profile split from the later L0 traits crate (two low crates); the profile steps P1 to P4 (retype in place, extract with a re-export shim, move the bounded JSON reader out of `hvmkit-proto`, write the text form) done before M2 and M3 and without waiting for the D4 cost measurement; hypervkit takes a vendored copy pinned to an hvworker commit, tested against P4's golden corpus (**superseded by D9 below: one repository, so no vendored copy**); text form version 1, which the owner still wants to see before it is stable. Recorded as D11 of `docs/architecture-layering-2026-12-20.md`. **Not started.** |
+| D8 | Where the machine profile lives and how it is consumed (six sub-decisions) | **Owner-decided 2026-12-22 ("accept all six defaults"):** a new zero-dependency crate `hypervkit-machine` at layer L3; the profile split from the later L0 traits crate (two low crates); the profile steps P1 to P4 (retype in place, extract with a re-export shim, move the bounded JSON reader out of `hypervkit-proto`, write the text form) done before M2 and M3 and without waiting for the D4 cost measurement; hypervkit takes a vendored copy pinned to an hvworker commit, tested against P4's golden corpus (**superseded by D9 below: one repository, so no vendored copy**); text form version 1, which the owner still wants to see before it is stable. Recorded as D11 of `docs/architecture-layering-2026-12-20.md`. **Not started.** |
 | D9 | Repository, naming and layout of the whole VM stack (seven sub-decisions) | **Owner-decided 2026-12-22 ("accept hypervkit and the six defaults", after the owner said they no longer like the `hvm` prefix),** from the layout plan at `D:\temp\claude\s\783438191693\scratchpad\repo-layout-plan.md`: (1) the single base name for the whole VM stack is **`hypervkit`**: the repository, and crates `hypervkit-<role>` (this **supersedes the earlier `hvmkit` choice of D1**, so `hvmkit-machine` of D8 is `hypervkit-machine`); (2) **one repository, not two** (reverses the earlier separate-`hypervkit`-repository choice and the deferral of K1); (3) `hyperhurd` is retired as a source (its docs fold into the repository as the `multiboot-pc` profile docs; any bundle is generated from tagged releases, never an edited copy), and the owner's publish-order rule reads "kits before `hypervkit` is pushed"; (4) the bounded JSON reader stays in-tree for now (`jsoncore` later, when published); (5) `hyperward-rs` is frozen and the C# `hyperward` stays as it is; (6) no kit domain monorepos for now; (7) a Windows CI runner is added with the first push. Steps S0 to S11 and the name table are in D12 of `docs/architecture-layering-2026-12-20.md`. **Nothing is renamed, created or pushed yet.** |

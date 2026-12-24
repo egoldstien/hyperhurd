@@ -1,4 +1,4 @@
-//! `ndjson`: the NDJSON control protocol (folded in from the former `hypervkit-proto` crate), between a supervisor and one hvmkit worker process
+//! `ndjson`: the NDJSON control protocol (folded in from the former `hypervkit-proto` crate), between a supervisor and one hypervkit worker process
 //! (`docs/control-plane-design.md` sections 5, 8, 9 and 10, stage 1; owner decisions O1 to O7 in section 13).
 //!
 //! The control channel is the worker's standard input and output, held by the supervisor: UTF-8 JSON, one object per

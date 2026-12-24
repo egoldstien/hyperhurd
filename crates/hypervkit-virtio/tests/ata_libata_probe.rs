@@ -288,7 +288,7 @@ fn identify_word_zero_and_strings_classify_an_ata_disk() {
     assert_eq!(w[0] & 0x8000, 0, "bit 15 clear: not ATAPI, an ATA device");
     assert_eq!(ata_string(&w[10..20]), "HVMKIT0001");
     assert_eq!(ata_string(&w[23..27]), "0.1");
-    assert_eq!(ata_string(&w[27..47]), "hvmkit ATA disk");
+    assert_eq!(ata_string(&w[27..47]), "hypervkit ATA disk");
     assert_eq!(
         status(&mut d),
         IDLE,
