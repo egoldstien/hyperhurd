@@ -1,0 +1,23 @@
+#!/bin/sh
+# hyperhurd pre-commit hook: make the build environment explicit.
+#
+# This repository is developed on Windows (WHP, PowerShell scripts) and its
+# commits are signed by the persona in the WSL distribution "goldstien"
+# (user "egoldstien"). Run builds, tests and gates in that WSL session, or on
+# Windows where the toolchain is installed; the gate scripts under scripts/
+# are PowerShell.
+#
+# Installed via: git config core.hooksPath .githooks  (already set in .git/config)
+# Bypass in an emergency: git commit --no-verify
+repo_root="$(git rev-parse --show-toplevel)"
+
+# 1. Identity guard (only when the persona tooling is present).
+if command -v python3 >/dev/null 2>&1 && [ -f "$repo_root/../personas/eligoldstien/tools/check_identity.py" ]; then
+    python3 "$repo_root/../personas/eligoldstien/tools/check_identity.py" --staged "$repo_root" || exit 1
+fi
+
+# 2. Remind which environment this repository is meant to be used from.
+echo "hyperhurd: build and gate in the 'goldstien' WSL distro (user egoldstien),"
+echo "           or on Windows where the Rust toolchain is installed."
+echo "           WSL path: /mnt/d/code/hyperhurd"
+exit 0

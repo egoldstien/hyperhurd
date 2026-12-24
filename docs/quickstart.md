@@ -19,6 +19,10 @@ beside it; anything not verified is marked **(not verified)**. `hvmkit` is a res
 - **PowerShell 5.1** for the scripts (`scripts/README.md`: no modules, no network, no elevation).
 - A WSL2 kernel is needed only to run a guest: `--kernel wsl` looks for `C:\Program Files\WSL\tools\kernel` and nothing else
   (`WSL_KERNEL_CANDIDATES` in `crates/hvmkit/src/cli.rs`). It is read in place, never copied.
+- **The commit environment is the WSL `goldstien` distro** (user `egoldstien`): the persona's GPG key signs
+  every commit there, and the tree is visible at `/mnt/d/code/hyperhurd`. `.githooks/pre-commit` prints
+  this reminder on every commit. Builds and gates run on Windows for now (Rust is not installed in that
+  distro yet); see `NEXT.md` section 4.
 
 ## Build
 

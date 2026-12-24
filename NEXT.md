@@ -36,6 +36,13 @@ hvworker at the fork point already boots the Debian ports build of GNU Mach to i
 
 ## 4. Repository hygiene
 
+- **The environment is the WSL `goldstien` distro.** The repository is developed on Windows (WHP,
+  the PowerShell gates under `scripts/`) but its commits are signed by the persona in WSL: user
+  `egoldstien`, GPG key `A6ECC48554EED3B2A7EF1DAECC7C484FD2CE0997` (`Eli Goldstein (persona)`),
+  SSH key `~/.ssh/id_ed25519_egoldstien`, `gh` installed, and the tree visible at
+  `/mnt/d/code/hyperhurd`. `.githooks/pre-commit` states this on every commit; the directory is
+  wired up by `core.hooksPath = .githooks` in `.git/config`. Rust is **not** installed in that
+  distro yet — build and gate on Windows until it is (or install rustup there).
 - No remote yet. When a GitHub account exists for the persona, `git remote add origin` and push.
 - `gh auth login` in WSL `goldstien` is still pending (device code `9309-C718`, started 2026-12-21;
   the SSH key `id_ed25519_egoldstien` exists but is not yet registered on GitHub).
