@@ -41,8 +41,10 @@ hvworker at the fork point already boots the Debian ports build of GNU Mach to i
   `egoldstien`, GPG key `A6ECC48554EED3B2A7EF1DAECC7C484FD2CE0997` (`Eli Goldstein (persona)`),
   SSH key `~/.ssh/id_ed25519_egoldstien`, `gh` installed, and the tree visible at
   `/mnt/d/code/hyperhurd`. `.githooks/pre-commit` states this on every commit; the directory is
-  wired up by `core.hooksPath = .githooks` in `.git/config`. Rust is **not** installed in that
-  distro yet — build and gate on Windows until it is (or install rustup there).
+  wired up by `core.hooksPath = .githooks` in `.git/config`. Rust **is** installed in that
+  distro (rustup, stable 1.101.0, installed 2026-12-24 with `build-essential`; `cargo check
+  --workspace` passes there). The gate scripts under `scripts/` are PowerShell, so they still
+  run on Windows; the `cargo` gates themselves can run in WSL.
 - No remote yet. When a GitHub account exists for the persona, `git remote add origin` and push.
 - `gh auth login` in WSL `goldstien` is still pending (device code `9309-C718`, started 2026-12-21;
   the SSH key `id_ed25519_egoldstien` exists but is not yet registered on GitHub).

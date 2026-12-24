@@ -21,8 +21,8 @@ beside it; anything not verified is marked **(not verified)**. `hvmkit` is a res
   (`WSL_KERNEL_CANDIDATES` in `crates/hvmkit/src/cli.rs`). It is read in place, never copied.
 - **The commit environment is the WSL `goldstien` distro** (user `egoldstien`): the persona's GPG key signs
   every commit there, and the tree is visible at `/mnt/d/code/hyperhurd`. `.githooks/pre-commit` prints
-  this reminder on every commit. Builds and gates run on Windows for now (Rust is not installed in that
-  distro yet); see `NEXT.md` section 4.
+  this reminder on every commit. Rust is installed in that distro (rustup, stable), so the `cargo` gates
+  can run in WSL; the `scripts/*.ps1` gate scripts are PowerShell and run on Windows. See `NEXT.md` section 4.
 
 ## Build
 
